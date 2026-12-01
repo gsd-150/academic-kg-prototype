@@ -1,0 +1,1897 @@
+{
+  "version": "kg-v2-formal-sample-1",
+  "parent_manifest_sha256": "78d9afc7a26ef53a28c750993c0c32b5d0d61e9ddb0175485c837af49e56af4b",
+  "parent_eligibility_queue_sha256": "4d13d0aefd5724546751422df74d81689462de6d9a0f3b4c94976107b6b5a15c",
+  "development_gold_sha256": "1270a440db37ba4586ddedbca479680f2084c6fa4bd3ca77b6b6793c23e1087d",
+  "papers_sha256": "e0316240112fceb3614665fb7cd5a710d857ca94081037eed62ba48492517222",
+  "seed": 20261028,
+  "pilot_ids": [
+    "012a0999a137cf91188402ce816b34d0c6f1c36c",
+    "02ee932f43fa1c8d9d07c325c1ced8d66b384b95",
+    "01f829191905c66d7e56013f5d25952d6532f0a0",
+    "01d7b46e80273836620ae0ca4c2ca94ce8eb9273",
+    "0418829aa773b9bd261ca6022bc03783b1a27ff5"
+  ],
+  "quotas": {
+    "software defect prediction": [
+      10,
+      14
+    ],
+    "automated test generation": [
+      10,
+      13
+    ],
+    "software fault localization": [
+      10,
+      13
+    ]
+  },
+  "selection": {
+    "status": "draft_pending_human_eligibility",
+    "order": "sha256 of canonical JSON [seed, topic, paper_id], then paper_id",
+    "rule": "Take the earliest eligible papers per group after checking earlier ranks.",
+    "selected": [
+      {
+        "paper_id": "gs_af0ac50f8378cfe6d0ea5e3c",
+        "topic": "software defect prediction",
+        "reserve_rank": 1
+      },
+      {
+        "paper_id": "gs_ef1c1e6310aa8d637ddb31e3",
+        "topic": "software defect prediction",
+        "reserve_rank": 2
+      },
+      {
+        "paper_id": "gs_dec8c347326b1d44dbb21b5e",
+        "topic": "software defect prediction",
+        "reserve_rank": 3
+      },
+      {
+        "paper_id": "gs_c74e4928407215bee3a7b6e7",
+        "topic": "software defect prediction",
+        "reserve_rank": 4
+      },
+      {
+        "paper_id": "gs_8fff91df04edd43fe1fe98e9",
+        "topic": "software defect prediction",
+        "reserve_rank": 5
+      },
+      {
+        "paper_id": "gs_c3d0c0635f7b28ab66b80039",
+        "topic": "software defect prediction",
+        "reserve_rank": 6
+      },
+      {
+        "paper_id": "gs_d01ef0faa55168ff4c9db926",
+        "topic": "software defect prediction",
+        "reserve_rank": 7
+      },
+      {
+        "paper_id": "gs_59717b376b3e317729e6e2c0",
+        "topic": "software defect prediction",
+        "reserve_rank": 8
+      },
+      {
+        "paper_id": "gs_54d542a480053102bba2bf49",
+        "topic": "software defect prediction",
+        "reserve_rank": 9
+      },
+      {
+        "paper_id": "gs_88dbc716f3d9a878979e30d3",
+        "topic": "software defect prediction",
+        "reserve_rank": 10
+      },
+      {
+        "paper_id": "gs_bc395f65c00fbd5bcf93323b",
+        "topic": "software defect prediction",
+        "reserve_rank": 11
+      },
+      {
+        "paper_id": "gs_0d160686d87f5e24c80db641",
+        "topic": "software defect prediction",
+        "reserve_rank": 12
+      },
+      {
+        "paper_id": "gs_dae42bd3ccefad3e2947b662",
+        "topic": "software defect prediction",
+        "reserve_rank": 13
+      },
+      {
+        "paper_id": "gs_b854c41236a449ed81b7d699",
+        "topic": "software defect prediction",
+        "reserve_rank": 14
+      },
+      {
+        "paper_id": "gs_fef0b51cb770288b2d4a2408",
+        "topic": "automated test generation",
+        "reserve_rank": 1
+      },
+      {
+        "paper_id": "gs_25606f7c3720dba0055ebeff",
+        "topic": "automated test generation",
+        "reserve_rank": 2
+      },
+      {
+        "paper_id": "gs_3afacc4384abdbf8a102400b",
+        "topic": "automated test generation",
+        "reserve_rank": 3
+      },
+      {
+        "paper_id": "gs_8dc8e3eb5c307e606ab379cf",
+        "topic": "automated test generation",
+        "reserve_rank": 4
+      },
+      {
+        "paper_id": "gs_798d3a964569e79b7a182b0e",
+        "topic": "automated test generation",
+        "reserve_rank": 5
+      },
+      {
+        "paper_id": "gs_3874f778e9a4e8101ec87b53",
+        "topic": "automated test generation",
+        "reserve_rank": 6
+      },
+      {
+        "paper_id": "gs_9d95432b45e8b57dcebebbfd",
+        "topic": "automated test generation",
+        "reserve_rank": 7
+      },
+      {
+        "paper_id": "gs_20a7556f07f7065411a98736",
+        "topic": "automated test generation",
+        "reserve_rank": 8
+      },
+      {
+        "paper_id": "gs_30860f7ac52f4ebfa1bb5331",
+        "topic": "automated test generation",
+        "reserve_rank": 9
+      },
+      {
+        "paper_id": "gs_27f50a51b581e9f6b733e7e9",
+        "topic": "automated test generation",
+        "reserve_rank": 10
+      },
+      {
+        "paper_id": "gs_d476ad682edca09f24d179cf",
+        "topic": "automated test generation",
+        "reserve_rank": 11
+      },
+      {
+        "paper_id": "gs_41618d095405a3032b141c54",
+        "topic": "automated test generation",
+        "reserve_rank": 12
+      },
+      {
+        "paper_id": "gs_cc1168f68f119b60b1e60484",
+        "topic": "automated test generation",
+        "reserve_rank": 13
+      },
+      {
+        "paper_id": "gs_931761fe39d0b71b03458086",
+        "topic": "software fault localization",
+        "reserve_rank": 1
+      },
+      {
+        "paper_id": "gs_c75f9a9d5c3ff683ec850532",
+        "topic": "software fault localization",
+        "reserve_rank": 2
+      },
+      {
+        "paper_id": "gs_d2db08536a90fc234dd5f46c",
+        "topic": "software fault localization",
+        "reserve_rank": 3
+      },
+      {
+        "paper_id": "gs_682d8060f4cf01f54c09fdae",
+        "topic": "software fault localization",
+        "reserve_rank": 4
+      },
+      {
+        "paper_id": "gs_d728a4f1eff50f1576cefcdf",
+        "topic": "software fault localization",
+        "reserve_rank": 5
+      },
+      {
+        "paper_id": "gs_93824557333be30aa4ac2f7e",
+        "topic": "software fault localization",
+        "reserve_rank": 6
+      },
+      {
+        "paper_id": "gs_679c64ddaa6a9a38a5be8ca8",
+        "topic": "software fault localization",
+        "reserve_rank": 7
+      },
+      {
+        "paper_id": "gs_424e6cb88bd1c18275e1d651",
+        "topic": "software fault localization",
+        "reserve_rank": 8
+      },
+      {
+        "paper_id": "gs_ade29081c4e0ad6522143488",
+        "topic": "software fault localization",
+        "reserve_rank": 9
+      },
+      {
+        "paper_id": "gs_dbd15a52338f79b074faef4d",
+        "topic": "software fault localization",
+        "reserve_rank": 10
+      },
+      {
+        "paper_id": "gs_ffba40e4b22847f0563388c2",
+        "topic": "software fault localization",
+        "reserve_rank": 11
+      },
+      {
+        "paper_id": "gs_70c372a33fb2d3a533943cc9",
+        "topic": "software fault localization",
+        "reserve_rank": 12
+      },
+      {
+        "paper_id": "gs_a45106403f52f7adcf0424e6",
+        "topic": "software fault localization",
+        "reserve_rank": 13
+      }
+    ],
+    "reserve_ids": [
+      "gs_6b87773035ff56d4056cd2c4",
+      "gs_32efe341c0527a2f8a308e79",
+      "gs_b7f8119d38c8b6a6246c6eec",
+      "gs_1dcc6cc3e1b1f5c3eb546ec2",
+      "gs_cd374a525541ba2b96350039",
+      "gs_225e5d2ad497fa7f2904f757",
+      "gs_42a317bf35a8ded2bc06bcf8",
+      "gs_ec3e254b15c62af6a8eb26e1",
+      "gs_0716ec270950877b987a2f43",
+      "gs_1df36a9e197bfb57ba9fcdb5",
+      "gs_74c60431ff67a07f1a5524a5",
+      "gs_b437c1e2ae7b424c44ec5028",
+      "gs_53f1b0ff27330437a0b6a1ae",
+      "gs_c2717efd226468efe4b051ec",
+      "gs_f711ecd36529d25a8d8de669",
+      "gs_5029b28e037a40ea06d120b7",
+      "gs_e5a643dec278af45a46e6489",
+      "gs_3a402ef23d2a665caffc66ba",
+      "gs_e3381ddf6cd74445ab68a805",
+      "gs_fad50be591561d71102d00da",
+      "gs_8f3045591b5fbab13a1de2b5",
+      "gs_f5988e4ae0f8720bae4a47ca",
+      "gs_a7a294219d55ba536ff90f58",
+      "gs_4a17024c03becd2e2097ccce",
+      "gs_078a8c541dc050d2ddb39265",
+      "gs_df54d63bebc2c9c73abbba0b",
+      "gs_376ba0f9a551500c7d541f38",
+      "gs_0479f49da5d76df182845bb3",
+      "gs_127f40401d282060753d987b",
+      "gs_ab05917ca47bd127d294d63c"
+    ]
+  },
+  "entries": [
+    {
+      "paper_id": "0bae84ed8383f0cc29f25b7f1769bb9a94657030",
+      "topic": "software defect prediction",
+      "queries": [
+        "\"software defect prediction\""
+      ],
+      "split": "dev",
+      "paper_sha256": "ed1d8f99c92af12a5b75424a09889a2b025b090eaa80bda7b5e411d57efe60fa"
+    },
+    {
+      "paper_id": "094b866fbf40e27004a98996376a5826c5641911",
+      "topic": "software defect prediction",
+      "queries": [
+        "\"software defect prediction\""
+      ],
+      "split": "dev",
+      "paper_sha256": "145be817053269790316d2408f6b0d014fb2da22efdb0ff5dc480bd3835ebfb7"
+    },
+    {
+      "paper_id": "01d7b46e80273836620ae0ca4c2ca94ce8eb9273",
+      "topic": "software defect prediction",
+      "queries": [
+        "\"software defect prediction\""
+      ],
+      "split": "dev",
+      "paper_sha256": "0ac39f4192a6398f5ac6809f05c6f4bd7e222c803a6e807a4da7c1db3308a95a"
+    },
+    {
+      "paper_id": "0d6fcb2f75a179d841eaaec8d7f77b627c12617e",
+      "topic": "software defect prediction",
+      "queries": [
+        "\"software defect prediction\""
+      ],
+      "split": "dev",
+      "paper_sha256": "44c47afcfde81eccb5609fdc4e76a0d9417dccbbd21e8d2a5de7b54220201efb"
+    },
+    {
+      "paper_id": "012a0999a137cf91188402ce816b34d0c6f1c36c",
+      "topic": "software defect prediction",
+      "queries": [
+        "\"software defect prediction\""
+      ],
+      "split": "dev",
+      "paper_sha256": "528f50b884b28bf60d88648406e8ac0e70ee8f72558113dd8410280200e16001"
+    },
+    {
+      "paper_id": "10a463bc8a08b7dc0932374fa993d86f3315dace",
+      "topic": "software defect prediction",
+      "queries": [
+        "\"software defect prediction\""
+      ],
+      "split": "dev",
+      "paper_sha256": "71dc055451e60f1af4528b81e55d8fc81fd75d2ab8e2ef8e29ad37a0f097fc51"
+    },
+    {
+      "paper_id": "110e8c1de2533f4cfee217c858de4a1b581e233c",
+      "topic": "software defect prediction",
+      "queries": [
+        "\"software defect prediction\""
+      ],
+      "split": "dev",
+      "paper_sha256": "1a5aa11343b81de8c8e317b201e2750f58706425f47dd33be789c1b6ee48f8f1"
+    },
+    {
+      "paper_id": "1642a71d639a2839f18d76f92a6f499e1496643c",
+      "topic": "software defect prediction",
+      "queries": [
+        "\"software defect prediction\""
+      ],
+      "split": "dev",
+      "paper_sha256": "bc34325d251596dccf275dc4bea8349f21f1383ce9771eb4cb445dcb49de44d4"
+    },
+    {
+      "paper_id": "0502a9dc7e0a3f0489146c94b8ce5eb38d04edc1",
+      "topic": "software defect prediction",
+      "queries": [
+        "\"software defect prediction\""
+      ],
+      "split": "dev",
+      "paper_sha256": "7259d3035d597347163e14892a40a5c2953f7ab2ef043294c6fffa22447c0350"
+    },
+    {
+      "paper_id": "05730a1a2641070cb406823cbb8f55fc41a033ad",
+      "topic": "software defect prediction",
+      "queries": [
+        "\"software defect prediction\""
+      ],
+      "split": "dev",
+      "paper_sha256": "7ceb216726916555b4426881792d7357909696d9d77f5a6b77b1b5a48316685d"
+    },
+    {
+      "paper_id": "101862172dd0247bf2ba2ac54ef022a07307123b",
+      "topic": "automated test generation",
+      "queries": [
+        "\"test generation\" + (software | program | code)"
+      ],
+      "split": "dev",
+      "paper_sha256": "34de8d12be2fda18c68a4440df95bd3de5c7f84e82d0bbacd19cb99b9d5651b2"
+    },
+    {
+      "paper_id": "02ee932f43fa1c8d9d07c325c1ced8d66b384b95",
+      "topic": "automated test generation",
+      "queries": [
+        "\"test generation\" + (software | program | code)"
+      ],
+      "split": "dev",
+      "paper_sha256": "7e7f4f80b693f15488d8e323117c286f88c4be3262a969e6770be7892311a65e"
+    },
+    {
+      "paper_id": "0d2dd94b577ffa98a3b0db455c6062e8cb230093",
+      "topic": "automated test generation",
+      "queries": [
+        "\"test generation\" + (software | program | code)"
+      ],
+      "split": "dev",
+      "paper_sha256": "5696e4d6ac3245e3bfdea59af0218110827b037555ac4948c7ee5ce656c7f59d"
+    },
+    {
+      "paper_id": "103a8b9743131259c99b8c12350a7d8e694ce5e1",
+      "topic": "automated test generation",
+      "queries": [
+        "\"test generation\" + (software | program | code)"
+      ],
+      "split": "dev",
+      "paper_sha256": "6af214cfca12b6d137eb8e4c6287cdd1a0df177572d61251346e7d4264dfd66d"
+    },
+    {
+      "paper_id": "16cd88bb1d4fab107ebbfbe2547ab0aef0c067c0",
+      "topic": "automated test generation",
+      "queries": [
+        "\"test generation\" + (software | program | code)"
+      ],
+      "split": "dev",
+      "paper_sha256": "bf7815bf3c698c299cda94f10184ce79c5873959ca4eff4a68a48eb6508d991b"
+    },
+    {
+      "paper_id": "06d04f16968a24c791443ce9d6a5c38e2a160477",
+      "topic": "automated test generation",
+      "queries": [
+        "\"test generation\" + (software | program | code)"
+      ],
+      "split": "dev",
+      "paper_sha256": "f35e5ce81b1bda6624a464480ce939f533399c35e1fd7a4aa02f4d288f49da7b"
+    },
+    {
+      "paper_id": "08328c7ceeb4e67192cc0a6882940f6e99709d9b",
+      "topic": "automated test generation",
+      "queries": [
+        "\"test generation\" + (software | program | code)"
+      ],
+      "split": "dev",
+      "paper_sha256": "e6e19b92f851b892325ea6f1d19679513777b9f1751ad46fd4c9eb0dcb792f35"
+    },
+    {
+      "paper_id": "18ea17225d60d78fe251774485fd11a6e7c50d02",
+      "topic": "automated test generation",
+      "queries": [
+        "\"test generation\" + (software | program | code)"
+      ],
+      "split": "dev",
+      "paper_sha256": "002fe895f2e751193a2a6f6c272dc7a595f76147501d6e909ae62361a8207f2d"
+    },
+    {
+      "paper_id": "11d0b794624d2337372e198864d3ff6287cfee1c",
+      "topic": "automated test generation",
+      "queries": [
+        "\"test generation\" + (software | program | code)"
+      ],
+      "split": "dev",
+      "paper_sha256": "6377f5b2289a2617b270c85fe936a01cbeaac4eb03d7c3f7d8d62a7adc5e2164"
+    },
+    {
+      "paper_id": "0418829aa773b9bd261ca6022bc03783b1a27ff5",
+      "topic": "automated test generation",
+      "queries": [
+        "\"test generation\" + (software | program | code)"
+      ],
+      "split": "dev",
+      "paper_sha256": "c0e09e2bcb818dd23287878b974b7aa98e2dce5400ee9fc0f231fb02212955e9"
+    },
+    {
+      "paper_id": "050d4025dd2b02fa7e1a4f07075800642cc39986",
+      "topic": "software fault localization",
+      "queries": [
+        "\"fault localization\" + (software | program | code)"
+      ],
+      "split": "dev",
+      "paper_sha256": "7760628212695d0d763e402826e19f3c77594ea43c95005b9712214b616438da"
+    },
+    {
+      "paper_id": "081f5112375d8f2f5c00aba4579e835d962428e6",
+      "topic": "software fault localization",
+      "queries": [
+        "\"fault localization\" + (software | program | code)"
+      ],
+      "split": "dev",
+      "paper_sha256": "c839f0f539802afcc7edd1913c9dfdd27d7df805eac6a520dcfa67a709080414"
+    },
+    {
+      "paper_id": "05b018c7c34866d41ef62fb20f71cc1ce20d788c",
+      "topic": "software fault localization",
+      "queries": [
+        "\"fault localization\" + (software | program | code)"
+      ],
+      "split": "dev",
+      "paper_sha256": "c66390fbacc764c51c83679872c1929bef36d59ca44a5120ebc363ca885222e6"
+    },
+    {
+      "paper_id": "028f63f1475eaa1c6d6448445336bf8de472e41f",
+      "topic": "software fault localization",
+      "queries": [
+        "\"fault localization\" + (software | program | code)"
+      ],
+      "split": "dev",
+      "paper_sha256": "65a3f49fa314ebbff626e15bfefbb28304eaf29ce256a0cd83cb876a177481b1"
+    },
+    {
+      "paper_id": "1a29a008db766acb2cffb996889309ca855dd793",
+      "topic": "software fault localization",
+      "queries": [
+        "\"fault localization\" + (software | program | code)"
+      ],
+      "split": "dev",
+      "paper_sha256": "fc500d282dc9063d1f034075a05908b180bcc03aaddd0ce579880e560a0f7e34"
+    },
+    {
+      "paper_id": "01f829191905c66d7e56013f5d25952d6532f0a0",
+      "topic": "software fault localization",
+      "queries": [
+        "\"fault localization\" + (software | program | code)"
+      ],
+      "split": "dev",
+      "paper_sha256": "5c4727115c9d4a371f9781ef43210c08dd0bd1d5c0f753f648ec699458d46d7d"
+    },
+    {
+      "paper_id": "082663d8ff455106a5b05ee0b4584d7aef61ba0e",
+      "topic": "software fault localization",
+      "queries": [
+        "\"fault localization\" + (software | program | code)"
+      ],
+      "split": "dev",
+      "paper_sha256": "7c1a457ae5daee6d2a3d8ffdf76a86c30db4db63cfd66a2c7d9b63e00d68c821"
+    },
+    {
+      "paper_id": "0e0e4cb7ecadc5da4ca6508eb872c714dfe3d3d8",
+      "topic": "software fault localization",
+      "queries": [
+        "\"fault localization\" + (software | program | code)"
+      ],
+      "split": "dev",
+      "paper_sha256": "66fe9fb349335b2f0168012871d064d8c708fcb410a51857d15d60a7d4d67502"
+    },
+    {
+      "paper_id": "17d67444c4022c223eae5208c6833504bf559bec",
+      "topic": "software fault localization",
+      "queries": [
+        "\"fault localization\" + (software | program | code)"
+      ],
+      "split": "dev",
+      "paper_sha256": "dda8b2853d4bd8172b44156cc4b2ae085473077ebdf958124b53e99892e453fa"
+    },
+    {
+      "paper_id": "0834862261c81747ffc92fa427f46b6e705ab6a7",
+      "topic": "software fault localization",
+      "queries": [
+        "\"fault localization\" + (software | program | code)"
+      ],
+      "split": "dev",
+      "paper_sha256": "8415d67f091239a923d4b271f40a1cec8aa0a43326bfaf031682effcaae348c2"
+    },
+    {
+      "paper_id": "gs_af0ac50f8378cfe6d0ea5e3c",
+      "paper_sha256": "11dd376cd516b690d3cc1be24449d5dd732cb4abda560498ad4142aeab4b12b1",
+      "split": "test",
+      "topic": "software defect prediction",
+      "queries": [
+        "\"cross-project defect prediction\""
+      ],
+      "discovery": {
+        "query": "\"cross-project defect prediction\"",
+        "result_url": "https://scholar.google.com/scholar?start=10&q=%22cross-project+defect+prediction%22&hl=en&as_sdt=0,5&as_ylo=2015&as_yhi=2025",
+        "result_title": "Cross-project and within-project semisupervised software defect prediction: A unified approach",
+        "rank": 14,
+        "searched_on": "2026-11-17",
+        "result_landing_url": "https://ieeexplore.ieee.org/abstract/document/8320968/"
+      },
+      "version_review": {
+        "publication_type": "期刊论文",
+        "venue_or_repository": "IEEE Transactions on Reliability",
+        "basis": "在 ieeexplore.ieee.org 的论文记录核对题名、发表年份（2018）和完整摘要。页面标明 DOI 10.1109/TR.2018.2804922。",
+        "abstract_checked": true
+      },
+      "classification": {
+        "subtopic": "项目内与跨项目／半监督缺陷预测",
+        "target": "带少量标注的目标项目软件单元",
+        "setting": "16 个项目，利用项目内和跨项目无标签数据",
+        "approach": "CKSDL 结合核化半监督字典学习与误分类成本",
+        "evaluation": "两种设置下与现有方法比较，摘要未列具体指标",
+        "inclusion_reason": "摘要研究软件缺陷预测。预测对象为带少量标注的目标项目软件单元，以16 个项目，利用项目内和跨项目无标签数据为研究设置。",
+        "evidence": "a unified and effective solution for both CSDP and WSDP problems"
+      }
+    },
+    {
+      "paper_id": "gs_ef1c1e6310aa8d637ddb31e3",
+      "paper_sha256": "f0e3c16fa39a42d46c30dddaade31bd313c3787609052bd70987916a27a00753",
+      "split": "test",
+      "topic": "software defect prediction",
+      "queries": [
+        "\"cross-project defect prediction\""
+      ],
+      "discovery": {
+        "query": "\"cross-project defect prediction\"",
+        "result_url": "https://scholar.google.com/scholar?hl=en&as_ylo=2015&as_yhi=2025&q=%22cross-project+defect+prediction%22",
+        "result_title": "Transfer convolutional neural network for cross-project defect prediction",
+        "rank": 7,
+        "searched_on": "2026-11-17",
+        "result_landing_url": "https://www.mdpi.com/2076-3417/9/13/2660"
+      },
+      "version_review": {
+        "publication_type": "期刊论文",
+        "venue_or_repository": "Applied Sciences",
+        "basis": "在 www.mdpi.com 的论文记录核对题名、发表年份（2019）和完整摘要。页面标明 DOI 10.3390/app9132660。",
+        "abstract_checked": true
+      },
+      "classification": {
+        "subtopic": "文件级／跨项目特征迁移",
+        "target": "源文件及可迁移语义特征",
+        "setting": "10 个项目组成 90 对跨项目任务",
+        "approach": "TCNN 结合卷积语义特征和手工特征，以匹配层压缩跨域分布差异",
+        "evaluation": "相对参考方法的预测表现，摘要未列具体指标",
+        "inclusion_reason": "摘要研究软件缺陷预测。预测对象为源文件及可迁移语义特征，以10 个项目组成 90 对跨项目任务为研究设置。",
+        "evidence": "parses the source file into integer vectors"
+      }
+    },
+    {
+      "paper_id": "gs_dec8c347326b1d44dbb21b5e",
+      "paper_sha256": "4f41a4992344c7b81a5577a80b4ce031c99be70429203f5cd5813447f6eb2de0",
+      "split": "test",
+      "topic": "software defect prediction",
+      "queries": [
+        "\"just-in-time\" \"defect prediction\""
+      ],
+      "discovery": {
+        "query": "\"just-in-time\" \"defect prediction\"",
+        "result_url": "https://scholar.google.com/scholar?start=10&q=%22just-in-time%22+%22defect+prediction%22&hl=en&as_sdt=0,5&as_ylo=2015&as_yhi=2025",
+        "result_title": "Are fix-inducing changes a moving target? a longitudinal case study of just-in-time defect prediction",
+        "rank": 13,
+        "searched_on": "2026-11-17",
+        "result_landing_url": "https://ieeexplore.ieee.org/abstract/document/7898457/"
+      },
+      "version_review": {
+        "publication_type": "期刊论文",
+        "venue_or_repository": "IEEE Transactions on Software Engineering",
+        "basis": "在 ieeexplore.ieee.org 的论文记录核对题名、发表年份（2018）和完整摘要。页面标明 DOI 10.1109/TSE.2017.2693980。",
+        "abstract_checked": true
+      },
+      "classification": {
+        "subtopic": "提交级 JIT／时间漂移",
+        "target": "引发后续修复的提交及变更特征",
+        "setting": "Qt 与 OpenStack 的 37,524 次变更，纵向观察",
+        "approach": "比较不同时期的训练窗口、模型校准和特征重要性",
+        "evaluation": "AUC、Brier 校准及特征重要性漂移",
+        "inclusion_reason": "摘要研究软件缺陷预测。预测对象为引发后续修复的提交及变更特征，以Qt 与 OpenStack 的 37,524 次变更，纵向观察为研究设置。",
+        "evidence": "Through a longitudinal case study of 37,524 changes"
+      }
+    },
+    {
+      "paper_id": "gs_c74e4928407215bee3a7b6e7",
+      "paper_sha256": "b0b3ed5799ad2285d5897a83b3ee676e7443403c5b244a2747190cd6b6e7b22a",
+      "split": "test",
+      "topic": "software defect prediction",
+      "queries": [
+        "\"software defect prediction\" \"cross-version\" site:link.springer.com"
+      ],
+      "discovery": {
+        "query": "\"software defect prediction\" \"cross-version\" site:link.springer.com",
+        "result_url": "https://scholar.google.com/scholar?hl=en&as_ylo=2015&as_yhi=2025&q=%22software+defect+prediction%22+%22cross-version%22+site%3Alink.springer.com",
+        "result_title": "Defect count prediction via metric-based convolutional neural network",
+        "rank": 3,
+        "searched_on": "2026-11-17",
+        "result_landing_url": "https://link.springer.com/article/10.1007/s00521-021-06158-5"
+      },
+      "version_review": {
+        "publication_type": "期刊论文",
+        "venue_or_repository": "Neural Computing and Applications",
+        "basis": "在 link.springer.com 的论文记录核对题名、发表年份（2021）和完整摘要。页面标明 DOI 10.1007/s00521-021-06158-5。",
+        "abstract_checked": true
+      },
+      "classification": {
+        "subtopic": "模块级／缺陷数量回归",
+        "target": "软件模块中的缺陷数",
+        "setting": "14 个真实数据集，版本内与跨版本",
+        "approach": "度量输入的 MB-CNN 在卷积与密集层间加 dropout",
+        "evaluation": "与 Li 的 CNN 及十种方法比较，Friedman 和 Wilcoxon 检验",
+        "inclusion_reason": "摘要研究软件缺陷预测。预测对象为软件模块中的缺陷数，以14 个真实数据集，版本内与跨版本为研究设置。",
+        "evidence": "predicts the presented defect count in the software module"
+      }
+    },
+    {
+      "paper_id": "gs_8fff91df04edd43fe1fe98e9",
+      "paper_sha256": "cec58a977b9db251f2a03b06e5a1a2b15af68322921b07989fe8e4e8af8dd6e1",
+      "split": "test",
+      "topic": "software defect prediction",
+      "queries": [
+        "\"just-in-time\" \"defect prediction\""
+      ],
+      "discovery": {
+        "query": "\"just-in-time\" \"defect prediction\"",
+        "result_url": "https://scholar.google.com/scholar?hl=en&as_ylo=2015&as_yhi=2025&q=%22just-in-time%22+%22defect+prediction%22",
+        "result_title": "Studying just-in-time defect prediction using cross-project models",
+        "rank": 2,
+        "searched_on": "2026-11-17",
+        "result_landing_url": "https://link.springer.com/article/10.1007/s10664-015-9400-x"
+      },
+      "version_review": {
+        "publication_type": "期刊论文",
+        "venue_or_repository": "Empirical Software Engineering",
+        "basis": "在 link.springer.com 的论文记录核对题名、发表年份（2016）和完整摘要。页面标明 DOI 10.1007/s10664-015-9400-x。",
+        "abstract_checked": true
+      },
+      "classification": {
+        "subtopic": "提交级 JIT／跨项目迁移",
+        "target": "引入缺陷的代码变更",
+        "setting": "11 个开源项目，目标项目历史数据不足",
+        "approach": "按项目相似性选择模型，合并源数据或集成多个模型",
+        "evaluation": "比较跨项目预测表现，摘要未列具体指标",
+        "inclusion_reason": "摘要研究软件缺陷预测。预测对象为引入缺陷的代码变更，以11 个开源项目，目标项目历史数据不足为研究设置。",
+        "evidence": "empirically evaluate the performance of JIT models in a cross-project context"
+      }
+    },
+    {
+      "paper_id": "gs_c3d0c0635f7b28ab66b80039",
+      "paper_sha256": "96d512ef564c1a4142166aa3b637ffaff28db68b6aee6df5a177bdae6372358e",
+      "split": "test",
+      "topic": "software defect prediction",
+      "queries": [
+        "\"cross-project defect prediction\""
+      ],
+      "discovery": {
+        "query": "\"cross-project defect prediction\"",
+        "result_url": "https://scholar.google.com/scholar?start=10&q=%22cross-project+defect+prediction%22&hl=en&as_sdt=0,5&as_ylo=2015&as_yhi=2025",
+        "result_title": "Evaluating data filter on cross-project defect prediction: Comparison and improvements",
+        "rank": 16,
+        "searched_on": "2026-11-17",
+        "result_landing_url": "https://ieeexplore.ieee.org/abstract/document/8101464/"
+      },
+      "version_review": {
+        "publication_type": "期刊论文",
+        "venue_or_repository": "IEEE Access",
+        "basis": "在 ieeexplore.ieee.org 的论文记录核对题名、发表年份（2017）和完整摘要。页面标明 DOI 10.1109/ACCESS.2017.2771460。",
+        "abstract_checked": true
+      },
+      "classification": {
+        "subtopic": "跨项目数据筛选",
+        "target": "预测新项目缺陷所需的源项目数据",
+        "setting": "14 个开源项目、44 个发布版本",
+        "approach": "比较过滤策略，采用层级筛选并用朴素贝叶斯或 SVM 分类",
+        "evaluation": "不同过滤器和项目内模型的预测表现，摘要未列指标名称",
+        "inclusion_reason": "摘要研究软件缺陷预测。预测对象为预测新项目缺陷所需的源项目数据，以14 个开源项目、44 个发布版本为研究设置。",
+        "evidence": "the cross-project data must be carefully filtered"
+      }
+    },
+    {
+      "paper_id": "gs_d01ef0faa55168ff4c9db926",
+      "paper_sha256": "9dc6a73050fdb2149b0065cbdb0324898b1350f52ee17deb86d62e0268b7897c",
+      "split": "test",
+      "topic": "software defect prediction",
+      "queries": [
+        "\"cross-project defect prediction\""
+      ],
+      "discovery": {
+        "query": "\"cross-project defect prediction\"",
+        "result_url": "https://scholar.google.com/scholar?start=10&q=%22cross-project+defect+prediction%22&hl=en&as_sdt=0,5&as_ylo=2015&as_yhi=2025",
+        "result_title": "DeepCPDP: Deep learning based cross-project defect prediction",
+        "rank": 15,
+        "searched_on": "2026-11-17",
+        "result_landing_url": "https://ieeexplore.ieee.org/abstract/document/8937501/"
+      },
+      "version_review": {
+        "publication_type": "期刊论文",
+        "venue_or_repository": "IEEE Access",
+        "basis": "在 ieeexplore.ieee.org 的论文记录核对题名、发表年份（2019）和完整摘要。页面标明 DOI 10.1109/ACCESS.2019.2961129。",
+        "abstract_checked": true
+      },
+      "classification": {
+        "subtopic": "模块级／跨项目代码表征",
+        "target": "从源码抽取的程序模块",
+        "setting": "十个不同应用领域的大型项目",
+        "approach": "SimAST、无监督嵌入、注意力 BiLSTM 及逻辑回归",
+        "evaluation": "AUC、Scott–Knott 分析和组件消融",
+        "inclusion_reason": "摘要研究软件缺陷预测。预测对象为从源码抽取的程序模块，以十个不同应用领域的大型项目为研究设置。",
+        "evidence": "represent source code of each extracted program module"
+      }
+    },
+    {
+      "paper_id": "gs_59717b376b3e317729e6e2c0",
+      "paper_sha256": "5ea869ab08b09ec9f2921e2aab0c3ae1e99598bc4900467055fca77f5c0423a8",
+      "split": "test",
+      "topic": "software defect prediction",
+      "queries": [
+        "\"just-in-time\" \"defect prediction\""
+      ],
+      "discovery": {
+        "query": "\"just-in-time\" \"defect prediction\"",
+        "result_url": "https://scholar.google.com/scholar?start=10&q=%22just-in-time%22+%22defect+prediction%22&hl=en&as_sdt=0,5&as_ylo=2015&as_yhi=2025",
+        "result_title": "The impact of mislabeled changes by szz on just-in-time defect prediction",
+        "rank": 11,
+        "searched_on": "2026-11-17",
+        "result_landing_url": "https://ieeexplore.ieee.org/abstract/document/8765743/"
+      },
+      "version_review": {
+        "publication_type": "期刊论文",
+        "venue_or_repository": "IEEE Transactions on Software Engineering",
+        "basis": "在 ieeexplore.ieee.org 的论文记录核对题名、发表年份（2021）和完整摘要。页面标明 DOI 10.1109/TSE.2019.2929761。",
+        "abstract_checked": true
+      },
+      "classification": {
+        "subtopic": "提交级 JIT／训练标签噪声",
+        "target": "引入故障的提交与 SZZ 标签",
+        "setting": "十个 Apache 项目，126,526 条变更",
+        "approach": "四种 SZZ 标签训练同类预测器，统一用 RA-SZZ 测试",
+        "evaluation": "AUC、F1、G-mean、Recall@20%、审查行数与特征重要性",
+        "inclusion_reason": "摘要研究软件缺陷预测。预测对象为引入故障的提交与 SZZ 标签，以十个 Apache 项目，126,526 条变更为研究设置。",
+        "evidence": "impact of the mislabeled changes by different SZZ variants"
+      }
+    },
+    {
+      "paper_id": "gs_54d542a480053102bba2bf49",
+      "paper_sha256": "70adad44a43f81c9c5963830f0b24f0490f14267ba26e78908cca8a6037458a0",
+      "split": "test",
+      "topic": "software defect prediction",
+      "queries": [
+        "\"software defect prediction\""
+      ],
+      "discovery": {
+        "query": "\"software defect prediction\"",
+        "result_url": "https://scholar.google.com/scholar?hl=en&as_ylo=2015&as_yhi=2025&q=%22software+defect+prediction%22&ntpr=&sgst=1794918424_AUjE6Y544ywKWHf7BYTCFG_fgCaA9CR7-hus4QJ3bJvBtbLfOQ",
+        "result_title": "Software defect prediction using Machine learning",
+        "rank": 5,
+        "searched_on": "2026-11-17",
+        "result_landing_url": "https://ieeexplore.ieee.org/abstract/document/10498707/"
+      },
+      "version_review": {
+        "publication_type": "会议或研讨会论文",
+        "venue_or_repository": "2024 11th International Conference on Computing for Sustainable Global Development (INDIACom)",
+        "basis": "在 ieeexplore.ieee.org 的论文记录核对题名、发表年份（2024）和完整摘要。页面标明 DOI 10.23919/INDIACom61295.2024.10498707。",
+        "abstract_checked": true
+      },
+      "classification": {
+        "subtopic": "模块级／集成与类别平衡",
+        "target": "缺陷软件模块",
+        "setting": "摘要未说明数据集名称",
+        "approach": "比较 GNB、Bernoulli NB、RF、MLP 及 PCA 与类别平衡集成",
+        "evaluation": "Accuracy、Precision、Recall",
+        "inclusion_reason": "摘要研究软件缺陷预测。预测对象为缺陷软件模块，以摘要未说明数据集名称为研究设置。",
+        "evidence": "defective software modules"
+      }
+    },
+    {
+      "paper_id": "gs_88dbc716f3d9a878979e30d3",
+      "paper_sha256": "c8be07070b4c7b47c23a98c096b8f5526f767a1b16e44094d190f85f7b6df0ee",
+      "split": "test",
+      "topic": "software defect prediction",
+      "queries": [
+        "\"cross-project defect prediction\""
+      ],
+      "discovery": {
+        "query": "\"cross-project defect prediction\"",
+        "result_url": "https://scholar.google.com/scholar?start=10&q=%22cross-project+defect+prediction%22&hl=en&as_sdt=0,5&as_ylo=2015&as_yhi=2025",
+        "result_title": "Improving cross-project software defect prediction method through transformation and feature selection approach",
+        "rank": 12,
+        "searched_on": "2026-11-17",
+        "result_landing_url": "https://ieeexplore.ieee.org/abstract/document/9996402/"
+      },
+      "version_review": {
+        "publication_type": "期刊论文",
+        "venue_or_repository": "IEEE Access",
+        "basis": "在 ieeexplore.ieee.org 的论文记录核对题名、发表年份（2023）和完整摘要。页面标明 DOI 10.1109/ACCESS.2022.3231456。",
+        "abstract_checked": true
+      },
+      "classification": {
+        "subtopic": "跨项目迁移／降维与过滤",
+        "target": "目标项目缺陷状态与高维度特征",
+        "setting": "AEEEM 跨项目比较实验",
+        "approach": "数据变换和特征选择，随后用随机森林分类",
+        "evaluation": "F1，与四种跨项目方法对比",
+        "inclusion_reason": "摘要研究软件缺陷预测。预测对象为目标项目缺陷状态与高维度特征，以AEEEM 跨项目比较实验为研究设置。",
+        "evidence": "used to predict the defect status of another project"
+      }
+    },
+    {
+      "paper_id": "gs_bc395f65c00fbd5bcf93323b",
+      "paper_sha256": "bac7830bdc46dcd6f25b6450fd5b57b033cb1b05c1fc85a0c921919bf038a7a3",
+      "split": "test",
+      "topic": "software defect prediction",
+      "queries": [
+        "\"just-in-time\" \"defect prediction\""
+      ],
+      "discovery": {
+        "query": "\"just-in-time\" \"defect prediction\"",
+        "result_url": "https://scholar.google.com/scholar?hl=en&as_ylo=2015&as_yhi=2025&q=%22just-in-time%22+%22defect+prediction%22",
+        "result_title": "Jitline: A simpler, better, faster, finer-grained just-in-time defect prediction",
+        "rank": 8,
+        "searched_on": "2026-11-17",
+        "result_landing_url": "https://ieeexplore.ieee.org/abstract/document/9463103/"
+      },
+      "version_review": {
+        "publication_type": "会议或研讨会论文",
+        "venue_or_repository": "2021 IEEE/ACM 18th International Conference on Mining Software Repositories (MSR)",
+        "basis": "在 ieeexplore.ieee.org 的论文记录核对题名、发表年份（2021）和完整摘要。页面标明 DOI 10.1109/MSR52588.2021.00049。",
+        "abstract_checked": true
+      },
+      "classification": {
+        "subtopic": "提交级 JIT／变更行风险",
+        "target": "提交及与缺陷提交有关的代码行",
+        "setting": "OpenStack 和 Qt，37,524 个提交",
+        "approach": "JITLine 联合提交分类和代码行风险排序，复现 CC2Vec",
+        "evaluation": "F-measure、PCI@20%LOC、运行时间和 Top-10 Accuracy",
+        "inclusion_reason": "摘要研究软件缺陷预测。预测对象为提交及与缺陷提交有关的代码行，以OpenStack 和 Qt，37,524 个提交为研究设置。",
+        "evidence": "predicting defect-introducing commits and identifying lines"
+      }
+    },
+    {
+      "paper_id": "gs_0d160686d87f5e24c80db641",
+      "paper_sha256": "69ecbd8f967758fba7188c61eff6f71da3c6f4959db00a5bcd569024865fd0c6",
+      "split": "test",
+      "topic": "software defect prediction",
+      "queries": [
+        "\"cross-project defect prediction\""
+      ],
+      "discovery": {
+        "query": "\"cross-project defect prediction\"",
+        "result_url": "https://scholar.google.com/scholar?start=10&q=%22cross-project+defect+prediction%22&hl=en&as_sdt=0,5&as_ylo=2015&as_yhi=2025",
+        "result_title": "Improving transfer learning for software cross-project defect prediction: Osayande O et al.",
+        "rank": 17,
+        "searched_on": "2026-11-17",
+        "result_landing_url": "https://link.springer.com/article/10.1007/s10489-024-05459-1"
+      },
+      "version_review": {
+        "publication_type": "期刊论文",
+        "venue_or_repository": "Applied Intelligence",
+        "basis": "在 link.springer.com 的论文记录核对题名、发表年份（2024）和完整摘要。页面标明 DOI 10.1007/s10489-024-05459-1。",
+        "abstract_checked": true
+      },
+      "classification": {
+        "subtopic": "跨项目迁移／分布适配",
+        "target": "目标项目缺陷分类及源目标分布不匹配",
+        "setting": "四个数据集的 18 个项目，改变目标数据比例",
+        "approach": "改进 W-BDA，考虑不同域分布及类别不平衡",
+        "evaluation": "Balanced Accuracy、AUC、F-measure、G-Measure",
+        "inclusion_reason": "摘要研究软件缺陷预测。预测对象为目标项目缺陷分类及源目标分布不匹配，以四个数据集的 18 个项目，改变目标数据比例为研究设置。",
+        "evidence": "investigation studying the effects of increasing the target data"
+      }
+    },
+    {
+      "paper_id": "gs_dae42bd3ccefad3e2947b662",
+      "paper_sha256": "e4728d99d352624d140fbb51b46c683e265a031e80d00815909264d242b95b40",
+      "split": "test",
+      "topic": "software defect prediction",
+      "queries": [
+        "\"cross-project defect prediction\""
+      ],
+      "discovery": {
+        "query": "\"cross-project defect prediction\"",
+        "result_url": "https://scholar.google.com/scholar?start=10&q=%22cross-project+defect+prediction%22&hl=en&as_sdt=0,5&as_ylo=2015&as_yhi=2025",
+        "result_title": "Data transformation in cross-project defect prediction",
+        "rank": 18,
+        "searched_on": "2026-11-17",
+        "result_landing_url": "https://link.springer.com/article/10.1007/s10664-017-9516-2"
+      },
+      "version_review": {
+        "publication_type": "期刊论文",
+        "venue_or_repository": "Empirical Software Engineering",
+        "basis": "在 link.springer.com 的论文记录核对题名、发表年份（2017）和完整摘要。页面标明 DOI 10.1007/s10664-017-9516-2。",
+        "abstract_checked": true
+      },
+      "classification": {
+        "subtopic": "跨项目数据变换与源项目选择",
+        "target": "基于软件度量的缺陷单元",
+        "setting": "AEEEM、ReLink 和 PROMISE 的跨项目训练与测试",
+        "approach": "以对数、秩和 Box-Cox 变换构建 MT／MT+，并选择源项目",
+        "evaluation": "与对数变换随机森林比较 F-measure",
+        "inclusion_reason": "摘要研究软件缺陷预测。预测对象为基于软件度量的缺陷单元，以AEEEM、ReLink 和 PROMISE 的跨项目训练与测试为研究设置。",
+        "evidence": "utilize multiple transformations for cross-project defect prediction"
+      }
+    },
+    {
+      "paper_id": "gs_b854c41236a449ed81b7d699",
+      "paper_sha256": "2df00497eb240baa566e722a418c4ed6d7fec28e451093312c26b1ddf51dbcce",
+      "split": "test",
+      "topic": "software defect prediction",
+      "queries": [
+        "\"just-in-time\" \"defect prediction\""
+      ],
+      "discovery": {
+        "query": "\"just-in-time\" \"defect prediction\"",
+        "result_url": "https://scholar.google.com/scholar?hl=en&as_ylo=2015&as_yhi=2025&q=%22just-in-time%22+%22defect+prediction%22",
+        "result_title": "Revisiting supervised and unsupervised models for effort-aware just-in-time defect prediction",
+        "rank": 6,
+        "searched_on": "2026-11-17",
+        "result_landing_url": "https://link.springer.com/article/10.1007/s10664-018-9661-2"
+      },
+      "version_review": {
+        "publication_type": "期刊论文",
+        "venue_or_repository": "Empirical Software Engineering",
+        "basis": "在 link.springer.com 的论文记录核对题名、发表年份（2019）和完整摘要。页面标明 DOI 10.1007/s10664-018-9661-2。",
+        "abstract_checked": true
+      },
+      "classification": {
+        "subtopic": "提交级 JIT／审查成本",
+        "target": "有限代码审查预算下的缺陷变更排序",
+        "setting": "按时间、重复十折和跨项目验证",
+        "approach": "复现 LT／EALR 并提出监督模型 CBS+",
+        "evaluation": "F1、找到的缺陷变更、上下文切换数和首次成功前误报",
+        "inclusion_reason": "摘要研究软件缺陷预测。预测对象为有限代码审查预算下的缺陷变更排序，以按时间、重复十折和跨项目验证为研究设置。",
+        "evidence": "finding more defective software changes with limited code inspection cost"
+      }
+    },
+    {
+      "paper_id": "gs_fef0b51cb770288b2d4a2408",
+      "paper_sha256": "66b508b9cdb152395088716c4f233318d9bf39168b58c40947ac3cd3ffa5a62f",
+      "split": "test",
+      "topic": "automated test generation",
+      "queries": [
+        "\"model-based\" \"test generation\""
+      ],
+      "discovery": {
+        "query": "\"model-based\" \"test generation\"",
+        "result_url": "https://scholar.google.com/scholar?start=10&q=%22model-based%22+%22test+generation%22&hl=en&as_sdt=0,5&as_ylo=2015&as_yhi=2025",
+        "result_title": "Industrial evaluation of test suite generation strategies for model-based testing",
+        "rank": 14,
+        "searched_on": "2026-11-17",
+        "result_landing_url": "https://ieeexplore.ieee.org/abstract/document/7528964/"
+      },
+      "version_review": {
+        "publication_type": "会议或研讨会论文",
+        "venue_or_repository": "2016 IEEE Ninth International Conference on Software Testing, Verification and Validation Workshops (ICSTW)",
+        "basis": "在 ieeexplore.ieee.org 的论文记录核对题名、发表年份（2016）和完整摘要。页面标明 DOI 10.1109/ICSTW.2016.42。",
+        "abstract_checked": true
+      },
+      "classification": {
+        "subtopic": "工业系统／测试套件生成策略实证",
+        "target": "商用电信软件功能",
+        "setting": "已发布的系统及其真实故障",
+        "approach": "扩展有限状态机按不同覆盖标准生成套件，对照随机和人工套件",
+        "evaluation": "故障检测、源码覆盖、生成及执行时间",
+        "inclusion_reason": "摘要提出或实证评估自动生成软件测试。对象为商用电信软件功能，使用扩展有限状态机按不同覆盖标准生成套件，对照随机和人工套件。",
+        "evidence": "generate test suites using several different (model) coverage criteria"
+      }
+    },
+    {
+      "paper_id": "gs_25606f7c3720dba0055ebeff",
+      "paper_sha256": "760a0ea72d0ac1fc4c8c7a2bf37a342d40b3326574bc4a51b357e290275bc516",
+      "split": "test",
+      "topic": "automated test generation",
+      "queries": [
+        "\"model-based\" \"test generation\""
+      ],
+      "discovery": {
+        "query": "\"model-based\" \"test generation\"",
+        "result_url": "https://scholar.google.com/scholar?hl=en&as_ylo=2015&as_yhi=2025&q=%22model-based%22+%22test+generation%22",
+        "result_title": "Feature-based testing by using model synthesis, test generation and parameterizable test prioritization",
+        "rank": 9,
+        "searched_on": "2026-11-17",
+        "result_landing_url": "https://ieeexplore.ieee.org/abstract/document/8411744/"
+      },
+      "version_review": {
+        "publication_type": "会议或研讨会论文",
+        "venue_or_repository": "2018 IEEE International Conference on Software Testing, Verification and Validation Workshops (ICSTW)",
+        "basis": "在 ieeexplore.ieee.org 的论文记录核对题名、发表年份（2018）和完整摘要。页面标明 DOI 10.1109/ICSTW.2018.00041。",
+        "abstract_checked": true
+      },
+      "classification": {
+        "subtopic": "按功能模型生成和排序用例",
+        "target": "工业自动化系统的测试套件",
+        "setting": "工业自动化示例，面向敏捷开发",
+        "approach": "融合模型合成、模型驱动生成及基于需求和覆盖的可参数化优先级",
+        "evaluation": "以示例展示，摘要未报告量化指标",
+        "inclusion_reason": "摘要提出或实证评估自动生成软件测试。对象为工业自动化系统的测试套件，使用融合模型合成、模型驱动生成及基于需求和覆盖的可参数化优先级。",
+        "evidence": "model-based test generation, as well as coverage-based and requirement-based test prioritization"
+      }
+    },
+    {
+      "paper_id": "gs_3afacc4384abdbf8a102400b",
+      "paper_sha256": "23fb6013e47425410418f768d55020f6a6c6e534752b61149b3d475ffc4f08cc",
+      "split": "test",
+      "topic": "automated test generation",
+      "queries": [
+        "\"automated test generation\" software site:link.springer.com"
+      ],
+      "discovery": {
+        "query": "\"automated test generation\" software site:link.springer.com",
+        "result_url": "https://scholar.google.com/scholar?hl=en&as_ylo=2015&as_yhi=2025&q=%22automated+test+generation%22+software+site%3Alink.springer.com",
+        "result_title": "Automated test data generation and stubbing method for C/C++ embedded projects",
+        "rank": 6,
+        "searched_on": "2026-11-17",
+        "result_landing_url": "https://link.springer.com/article/10.1007/s10515-024-00449-6"
+      },
+      "version_review": {
+        "publication_type": "期刊论文",
+        "venue_or_repository": "Automated Software Engineering",
+        "basis": "在 link.springer.com 的论文记录核对题名、发表年份（2024）和完整摘要。页面标明 DOI 10.1007/s10515-024-00449-6。",
+        "abstract_checked": true
+      },
+      "classification": {
+        "subtopic": "嵌入式单元测试／数据与桩生成",
+        "target": "C/C++ 函数的测试输入及替身代码",
+        "setting": "工业项目和开源项目，含源码或库不完整条件",
+        "approach": "AUTS 结合具体和符号执行，改进路径搜索、数据取值及桩生成",
+        "evaluation": "生成测试数据带来的代码覆盖",
+        "inclusion_reason": "摘要提出或实证评估自动生成软件测试。对象为C/C++ 函数的测试输入及替身代码，使用AUTS 结合具体和符号执行，改进路径搜索、数据取值及桩生成。",
+        "evidence": "for automated test data and stub generation"
+      }
+    },
+    {
+      "paper_id": "gs_8dc8e3eb5c307e606ab379cf",
+      "paper_sha256": "b0de8bcb607d64bf77853093bd81ea869ae8a75990fe784696f8b66d1c5bada0",
+      "split": "test",
+      "topic": "automated test generation",
+      "queries": [
+        "\"automated test generation\" software site:link.springer.com"
+      ],
+      "discovery": {
+        "query": "\"automated test generation\" software site:link.springer.com",
+        "result_url": "https://scholar.google.com/scholar?hl=en&as_ylo=2015&as_yhi=2025&q=%22automated+test+generation%22+software+site%3Alink.springer.com",
+        "result_title": "Automated test generation for Scratch programs",
+        "rank": 4,
+        "searched_on": "2026-11-17",
+        "result_landing_url": "https://link.springer.com/article/10.1007/s10664-022-10255-x"
+      },
+      "version_review": {
+        "publication_type": "期刊论文",
+        "venue_or_repository": "Empirical Software Engineering",
+        "basis": "在 link.springer.com 的论文记录核对题名、发表年份（2023）和完整摘要。页面标明 DOI 10.1007/s10664-022-10255-x。",
+        "abstract_checked": true
+      },
+      "classification": {
+        "subtopic": "交互程序／搜索生成",
+        "target": "Scratch 图形、动画与输入事件测试",
+        "setting": "编程练习、1,000 个随机和 1,000 个热门 Scratch 程序",
+        "approach": "扩展 Whisker，处理不确定性及交互延迟，使用多目标搜索",
+        "evaluation": "执行加速、代码覆盖和故障行为检出能力",
+        "inclusion_reason": "摘要提出或实证评估自动生成软件测试。对象为Scratch 图形、动画与输入事件测试，使用扩展 Whisker，处理不确定性及交互延迟，使用多目标搜索。",
+        "evidence": "how to automatically generate Whisker tests"
+      }
+    },
+    {
+      "paper_id": "gs_798d3a964569e79b7a182b0e",
+      "paper_sha256": "3e200cba9be42c0fa35e530df3d5a05deef7b43fdc2bc49bdb6678abffca2a6c",
+      "split": "test",
+      "topic": "automated test generation",
+      "queries": [
+        "\"unit test generation\""
+      ],
+      "discovery": {
+        "query": "\"unit test generation\"",
+        "result_url": "https://scholar.google.com/scholar?start=10&q=%22unit+test+generation%22&hl=en&as_sdt=0,5&as_ylo=2015&as_yhi=2025",
+        "result_title": "Automatic unit test generation for machine learning libraries: How far are we?",
+        "rank": 20,
+        "searched_on": "2026-11-17",
+        "result_landing_url": "https://ieeexplore.ieee.org/abstract/document/9402041/"
+      },
+      "version_review": {
+        "publication_type": "会议或研讨会论文",
+        "venue_or_repository": "2021 IEEE/ACM 43rd International Conference on Software Engineering (ICSE)",
+        "basis": "在 ieeexplore.ieee.org 的论文记录核对题名、发表年份（2021）和完整摘要。页面标明 DOI 10.1109/ICSE43902.2021.00138。",
+        "abstract_checked": true
+      },
+      "classification": {
+        "subtopic": "单元测试生成／机器学习库实证",
+        "target": "机器学习库中的程序单元",
+        "setting": "五个广泛使用的机器学习库",
+        "approach": "比较 EvoSuite 与 Randoop，分析共同未覆盖模式",
+        "evaluation": "代码覆盖与变异得分",
+        "inclusion_reason": "摘要提出或实证评估自动生成软件测试。对象为机器学习库中的程序单元，使用比较 EvoSuite 与 Randoop，分析共同未覆盖模式。",
+        "evidence": "effectiveness of existing unit test generation techniques on machine learning libraries"
+      }
+    },
+    {
+      "paper_id": "gs_3874f778e9a4e8101ec87b53",
+      "paper_sha256": "ef1facc61207b44287ab465b5f7895c300f9d945a9507782e7756377af10ccef",
+      "split": "test",
+      "topic": "automated test generation",
+      "queries": [
+        "\"test case generation\" \"combinatorial\" site:ieeexplore.ieee.org"
+      ],
+      "discovery": {
+        "query": "\"test case generation\" \"combinatorial\" site:ieeexplore.ieee.org",
+        "result_url": "https://scholar.google.com/scholar?hl=en&as_ylo=2015&as_yhi=2025&q=%22test+case+generation%22+%22combinatorial%22+site%3Aieeexplore.ieee.org",
+        "result_title": "Combinatorial test suites generation strategy utilizing the whale optimization algorithm",
+        "rank": 2,
+        "searched_on": "2026-11-17",
+        "result_landing_url": "https://ieeexplore.ieee.org/abstract/document/9234407/"
+      },
+      "version_review": {
+        "publication_type": "期刊论文",
+        "venue_or_repository": "IEEE Access",
+        "basis": "在 ieeexplore.ieee.org 的论文记录核对题名、发表年份（2020）和完整摘要。页面标明 DOI 10.1109/ACCESS.2020.3032851。",
+        "abstract_checked": true
+      },
+      "classification": {
+        "subtopic": "配置组合测试／约束与启发式搜索",
+        "target": "软件参数的 t-way 组合覆盖",
+        "setting": "与单解、群体启发式生成策略比较",
+        "approach": "在鲸鱼优化算法中结合组合覆盖与约束支持",
+        "evaluation": "生成结果竞争力，摘要未列指标名称",
+        "inclusion_reason": "摘要提出或实证评估自动生成软件测试。对象为软件参数的 t-way 组合覆盖，使用在鲸鱼优化算法中结合组合覆盖与约束支持。",
+        "evidence": "t-way test suite generation with constraint support"
+      }
+    },
+    {
+      "paper_id": "gs_9d95432b45e8b57dcebebbfd",
+      "paper_sha256": "540fc35adac8018895b0c1ef90fd039312612397febfd7afaa1e454212f8fa4b",
+      "split": "test",
+      "topic": "automated test generation",
+      "queries": [
+        "\"test case generation\" \"combinatorial\" site:ieeexplore.ieee.org"
+      ],
+      "discovery": {
+        "query": "\"test case generation\" \"combinatorial\" site:ieeexplore.ieee.org",
+        "result_url": "https://scholar.google.com/scholar?hl=en&as_ylo=2015&as_yhi=2025&q=%22test+case+generation%22+%22combinatorial%22+site%3Aieeexplore.ieee.org",
+        "result_title": "Effective test generation for combinatorial decision coverage",
+        "rank": 3,
+        "searched_on": "2026-11-17",
+        "result_landing_url": "https://ieeexplore.ieee.org/abstract/document/7573723/"
+      },
+      "version_review": {
+        "publication_type": "会议或研讨会论文",
+        "venue_or_repository": "2016 IEEE International Conference on Software Quality, Reliability and Security Companion (QRS-C)",
+        "basis": "在 ieeexplore.ieee.org 的论文记录核对题名、发表年份（2016）和完整摘要。页面标明 DOI 10.1109/QRS-C.2016.11。",
+        "abstract_checked": true
+      },
+      "classification": {
+        "subtopic": "结构覆盖／组合决策用例",
+        "target": "程序决策结果的 t-way 组合",
+        "setting": "三个图像编辑应用版本",
+        "approach": "修改 S2E 收集符号约束，ACTS 组合决策结果，按路径条件生成测试",
+        "evaluation": "语句、决策、all-use 覆盖和检出能力",
+        "inclusion_reason": "摘要提出或实证评估自动生成软件测试。对象为程序决策结果的 t-way 组合，使用修改 S2E 收集符号约束，ACTS 组合决策结果，按路径条件生成测试。",
+        "evidence": "a novel coverage criterion, namely combinatorial decision coverage"
+      }
+    },
+    {
+      "paper_id": "gs_20a7556f07f7065411a98736",
+      "paper_sha256": "4711507c956bb922b31f729bb3923dfac2d85ad9409e4fbd138b18b481006431",
+      "split": "test",
+      "topic": "automated test generation",
+      "queries": [
+        "\"automated test generation\" software site:link.springer.com"
+      ],
+      "discovery": {
+        "query": "\"automated test generation\" software site:link.springer.com",
+        "result_url": "https://scholar.google.com/scholar?hl=en&as_ylo=2015&as_yhi=2025&q=%22automated+test+generation%22+software+site%3Alink.springer.com",
+        "result_title": "An empirical study on automated test generation tools for java: Effectiveness and challenges",
+        "rank": 2,
+        "searched_on": "2026-11-17",
+        "result_landing_url": "https://link.springer.com/article/10.1007/s11390-023-1935-5"
+      },
+      "version_review": {
+        "publication_type": "期刊论文",
+        "venue_or_repository": "Journal of Computer Science and Technology",
+        "basis": "在 link.springer.com 的论文记录核对题名、发表年份（2024）和完整摘要。页面标明 DOI 10.1007/s11390-023-1935-5。",
+        "abstract_checked": true
+      },
+      "classification": {
+        "subtopic": "Java 自动生成工具的比较",
+        "target": "Java 生成测试、测试套件与断言",
+        "setting": "由自动执行和数据收集工作流评估六种工具",
+        "approach": "比较 EvoSuite、Randoop、JDoop、JTeXpert、T3、Tardis 与混合方法",
+        "evaluation": "代码覆盖、变异得分、套件规模、可读性及真实故障检出",
+        "inclusion_reason": "摘要提出或实证评估自动生成软件测试。对象为Java 生成测试、测试套件与断言，使用比较 EvoSuite、Randoop、JDoop、JTeXpert、T3、Tardis 与混合方法。",
+        "evidence": "automatically run tools for test generation"
+      }
+    },
+    {
+      "paper_id": "gs_30860f7ac52f4ebfa1bb5331",
+      "paper_sha256": "56adf49fa7ff2e785db7ad8bafde0f07bd7bf4d13f4020be143b491fc8538f5e",
+      "split": "test",
+      "topic": "automated test generation",
+      "queries": [
+        "\"test generation\" \"symbolic execution\" site:ieeexplore.ieee.org"
+      ],
+      "discovery": {
+        "query": "\"test generation\" \"symbolic execution\" site:ieeexplore.ieee.org",
+        "result_url": "https://scholar.google.com/scholar?hl=en&as_ylo=2015&as_yhi=2025&q=%22test+generation%22+%22symbolic+execution%22+site%3Aieeexplore.ieee.org",
+        "result_title": "Automated test cases generator for iec 61131-3 structured text based dynamic symbolic execution",
+        "rank": 8,
+        "searched_on": "2026-11-17",
+        "result_landing_url": "https://ieeexplore.ieee.org/abstract/document/10384480/"
+      },
+      "version_review": {
+        "publication_type": "期刊论文",
+        "venue_or_repository": "IEEE Transactions on Computers",
+        "basis": "在 ieeexplore.ieee.org 的论文记录核对题名、发表年份（2024）和完整摘要。页面标明 DOI 10.1109/TC.2024.3351285。",
+        "abstract_checked": true
+      },
+      "classification": {
+        "subtopic": "工业控制单元测试／动态符号执行",
+        "target": "PLC Structured Text 单元测试",
+        "setting": "20 个 PLC 程序和 11 个共同评测程序",
+        "approach": "PLCAutoTester 利用动态符号执行和 PLC 状态生成用例",
+        "evaluation": "语句、分支和 MC/DC 覆盖，生成时间与用例数",
+        "inclusion_reason": "摘要提出或实证评估自动生成软件测试。对象为PLC Structured Text 单元测试，使用PLCAutoTester 利用动态符号执行和 PLC 状态生成用例。",
+        "evidence": "automatic unit test case generation framework for ST programs"
+      }
+    },
+    {
+      "paper_id": "gs_27f50a51b581e9f6b733e7e9",
+      "paper_sha256": "5205c718f9224842adedeaade753a083c49af2cab6db4e9412c50e967c775a04",
+      "split": "test",
+      "topic": "automated test generation",
+      "queries": [
+        "\"test case generation\" \"combinatorial\" site:ieeexplore.ieee.org"
+      ],
+      "discovery": {
+        "query": "\"test case generation\" \"combinatorial\" site:ieeexplore.ieee.org",
+        "result_url": "https://scholar.google.com/scholar?hl=en&as_ylo=2015&as_yhi=2025&q=%22test+case+generation%22+%22combinatorial%22+site%3Aieeexplore.ieee.org",
+        "result_title": "A novel approach for combinatorial test case generation using multi objective optimization",
+        "rank": 6,
+        "searched_on": "2026-11-17",
+        "result_landing_url": "https://ieeexplore.ieee.org/abstract/document/8167914/"
+      },
+      "version_review": {
+        "publication_type": "会议或研讨会论文",
+        "venue_or_repository": "2017 7th International Conference on Computer and Knowledge Engineering (ICCKE)",
+        "basis": "在 ieeexplore.ieee.org 的论文记录核对题名、发表年份（2017）和完整摘要。页面标明 DOI 10.1109/ICCKE.2017.8167914。",
+        "abstract_checked": true
+      },
+      "classification": {
+        "subtopic": "配置或交互组合／多目标优化",
+        "target": "高配置软件或 GUI 的参数交互",
+        "setting": "考虑优先级及约束的实验",
+        "approach": "将组合用例生成作为多目标优化，同时考虑规模、顺序和参数价值",
+        "evaluation": "测试套件规模、用例优先度和高优先值出现频率",
+        "inclusion_reason": "摘要提出或实证评估自动生成软件测试。对象为高配置软件或 GUI 的参数交互，使用将组合用例生成作为多目标优化，同时考虑规模、顺序和参数价值。",
+        "evidence": "generate combinatorial test cases by considering all metrics"
+      }
+    },
+    {
+      "paper_id": "gs_d476ad682edca09f24d179cf",
+      "paper_sha256": "b0f5489dba1b5c18bf06670600a6dd2d07cfbce88e4c75bc5896b4bc831420ce",
+      "split": "test",
+      "topic": "automated test generation",
+      "queries": [
+        "\"unit test generation\""
+      ],
+      "discovery": {
+        "query": "\"unit test generation\"",
+        "result_url": "https://scholar.google.com/scholar?hl=en&as_ylo=2015&as_yhi=2025&q=%22unit+test+generation%22",
+        "result_title": "Clarifying semantics of in-context examples for unit test generation",
+        "rank": 10,
+        "searched_on": "2026-11-17",
+        "result_landing_url": "https://ieeexplore.ieee.org/abstract/document/11334234/"
+      },
+      "version_review": {
+        "publication_type": "会议或研讨会论文",
+        "venue_or_repository": "2025 40th IEEE/ACM International Conference on Automated Software Engineering (ASE)",
+        "basis": "在 ieeexplore.ieee.org 的论文记录核对题名、发表年份（2025）和完整摘要。页面标明 DOI 10.1109/ASE63991.2025.00250。",
+        "abstract_checked": true
+      },
+      "classification": {
+        "subtopic": "单元测试／上下文示例质量",
+        "target": "面向生成的单元测试示例及其生成效果",
+        "setting": "四个开源和三个工业项目加参与者研究",
+        "approach": "CLAST 将复杂测试拆分并通过程序分析与 LLM 改写，作为 RAGGen 和 TELPA 示例",
+        "evaluation": "编译率、通过率、覆盖、变异得分及人工偏好",
+        "inclusion_reason": "摘要提出或实证评估自动生成软件测试。对象为面向生成的单元测试示例及其生成效果，使用CLAST 将复杂测试拆分并通过程序分析与 LLM 改写，作为 RAGGen 和 TELPA 示例。",
+        "evidence": "incorporating CLAST-refined tests as examples"
+      }
+    },
+    {
+      "paper_id": "gs_41618d095405a3032b141c54",
+      "paper_sha256": "4e510d94dce112601a08f7da58588342e663f9b044897833ef0a7c3641a5297d",
+      "split": "test",
+      "topic": "automated test generation",
+      "queries": [
+        "\"model-based\" \"test generation\""
+      ],
+      "discovery": {
+        "query": "\"model-based\" \"test generation\"",
+        "result_url": "https://scholar.google.com/scholar?start=10&q=%22model-based%22+%22test+generation%22&hl=en&as_sdt=0,5&as_ylo=2015&as_yhi=2025",
+        "result_title": "Decomposition-based approach for model-based test generation",
+        "rank": 15,
+        "searched_on": "2026-11-17",
+        "result_landing_url": "https://ieeexplore.ieee.org/abstract/document/8170269/"
+      },
+      "version_review": {
+        "publication_type": "期刊论文",
+        "venue_or_repository": "IEEE Transactions on Software Engineering",
+        "basis": "在 ieeexplore.ieee.org 的论文记录核对题名、发表年份（2019）和完整摘要。页面标明 DOI 10.1109/TSE.2017.2781231。",
+        "abstract_checked": true
+      },
+      "classification": {
+        "subtopic": "系统模型测试／子模型分解",
+        "target": "面向指定测试需求的系统级用例",
+        "setting": "模型检查遭遇状态爆炸的条件",
+        "approach": "用变量依赖分解子系统，对子模型生成测试再合并",
+        "evaluation": "覆盖和耗时",
+        "inclusion_reason": "摘要提出或实证评估自动生成软件测试。对象为面向指定测试需求的系统级用例，使用用变量依赖分解子系统，对子模型生成测试再合并。",
+        "evidence": "generates tests for the whole system model by merging tests"
+      }
+    },
+    {
+      "paper_id": "gs_cc1168f68f119b60b1e60484",
+      "paper_sha256": "df57aebe883e01e065e5894fe585ffc0215f1686ea0fe6dbe916378a4481d050",
+      "split": "test",
+      "topic": "automated test generation",
+      "queries": [
+        "\"unit test generation\""
+      ],
+      "discovery": {
+        "query": "\"unit test generation\"",
+        "result_url": "https://scholar.google.com/scholar?start=10&q=%22unit+test+generation%22&hl=en&as_sdt=0,5&as_ylo=2015&as_yhi=2025",
+        "result_title": "An industrial evaluation of unit test generation: Finding real faults in a financial application",
+        "rank": 13,
+        "searched_on": "2026-11-17",
+        "result_landing_url": "https://ieeexplore.ieee.org/abstract/document/7965450/"
+      },
+      "version_review": {
+        "publication_type": "会议或研讨会论文",
+        "venue_or_repository": "2017 IEEE/ACM 39th International Conference on Software Engineering: Software Engineering in Practice Track (ICSE-SEIP)",
+        "basis": "在 ieeexplore.ieee.org 的论文记录核对题名、发表年份（2017）和完整摘要。页面标明 DOI 10.1109/ICSE-SEIP.2017.27。",
+        "abstract_checked": true
+      },
+      "classification": {
+        "subtopic": "单元测试生成／工业故障检测",
+        "target": "Java 寿险和养老金计算引擎",
+        "setting": "从工业产品版本历史取 25 个真实故障",
+        "approach": "比较 EvoSuite 搜索生成与 Randoop 反馈随机生成，并调研开发者",
+        "evaluation": "真实故障检测率、未检出故障类别和适用性",
+        "inclusion_reason": "摘要提出或实证评估自动生成软件测试。对象为Java 寿险和养老金计算引擎，使用比较 EvoSuite 搜索生成与 Randoop 反馈随机生成，并调研开发者。",
+        "evidence": "extracted 25 real faults from the version history"
+      }
+    },
+    {
+      "paper_id": "gs_931761fe39d0b71b03458086",
+      "paper_sha256": "52dc454c79ff4b8ebc5268c1fd63f7aa0b7b83c60576901f9c924e3ce9d23182",
+      "split": "test",
+      "topic": "software fault localization",
+      "queries": [
+        "\"spectrum-based fault localization\""
+      ],
+      "discovery": {
+        "query": "\"spectrum-based fault localization\"",
+        "result_url": "https://scholar.google.com/scholar?start=10&q=%22spectrum-based+fault+localization%22&hl=en&as_sdt=0,5&as_ylo=2015&as_yhi=2025",
+        "result_title": "Real world projects, real faults: evaluating spectrum based fault localization techniques on Python projects",
+        "rank": 12,
+        "searched_on": "2026-11-17",
+        "result_landing_url": "https://link.springer.com/article/10.1007/s10664-022-10189-4"
+      },
+      "version_review": {
+        "publication_type": "期刊论文",
+        "venue_or_repository": "Empirical Software Engineering",
+        "basis": "在 link.springer.com 的论文记录核对题名、发表年份（2022）和完整摘要。页面标明 DOI 10.1007/s10664-022-10189-4。",
+        "abstract_checked": true
+      },
+      "classification": {
+        "subtopic": "程序谱比较／真实 Python 缺陷",
+        "target": "Python 项目内故障代码元素",
+        "setting": "BugsInPy，并对照早期 Java 和 C 报告",
+        "approach": "比较 Tarantula、Ochiai、OP、Barinel、DStar",
+        "evaluation": "多个定位指标与调试情形，摘要未列指标名称",
+        "inclusion_reason": "摘要提出或实证评估软件程序缺陷定位。对象为Python 项目内故障代码元素，使用比较 Tarantula、Ochiai、OP、Barinel、DStar。",
+        "evidence": "identify faulty code within a program"
+      }
+    },
+    {
+      "paper_id": "gs_c75f9a9d5c3ff683ec850532",
+      "paper_sha256": "ed383347b9fb2bd857627d5a855830efb6c3a84a47ab904acec89eaf0a5d745e",
+      "split": "test",
+      "topic": "software fault localization",
+      "queries": [
+        "\"fault localization\" software"
+      ],
+      "discovery": {
+        "query": "\"fault localization\" software",
+        "result_url": "https://scholar.google.com/scholar?start=10&q=%22fault+localization%22+software&hl=en&as_sdt=0,5&as_ylo=2015&as_yhi=2025",
+        "result_title": "Effective software fault localization using predicted execution results",
+        "rank": 14,
+        "searched_on": "2026-11-17",
+        "result_landing_url": "https://link.springer.com/article/10.1007/s11219-015-9295-1"
+      },
+      "version_review": {
+        "publication_type": "期刊论文",
+        "venue_or_repository": "Software Quality Journal",
+        "basis": "在 link.springer.com 的论文记录核对题名、发表年份（2017）和完整摘要。页面标明 DOI 10.1007/s11219-015-9295-1。",
+        "abstract_checked": true
+      },
+      "classification": {
+        "subtopic": "语句级／预测执行结果辅助定位",
+        "target": "缺少完整测试 oracle 的程序语句",
+        "setting": "22 个程序、1,203 个故障版本与七种定位方法",
+        "approach": "Hamming 距离或 K-means 预测执行结果，结合语句覆盖排名",
+        "evaluation": "找到第一条故障语句所需检查量",
+        "inclusion_reason": "摘要提出或实证评估软件程序缺陷定位。对象为缺少完整测试 oracle 的程序语句，使用Hamming 距离或 K-means 预测执行结果，结合语句覆盖排名。",
+        "evidence": "compute the suspiciousness of each statement"
+      }
+    },
+    {
+      "paper_id": "gs_d2db08536a90fc234dd5f46c",
+      "paper_sha256": "ee9b7ee1b711bf9f092aae4fb96cc2b1f8690d3430123bda45d3a1ffe5ad8e13",
+      "split": "test",
+      "topic": "software fault localization",
+      "queries": [
+        "\"mutation-based fault localization\""
+      ],
+      "discovery": {
+        "query": "\"mutation-based fault localization\"",
+        "result_url": "https://scholar.google.com/scholar?start=10&q=%22mutation-based+fault+localization%22&hl=en&as_sdt=0,5&as_ylo=2015&as_yhi=2025",
+        "result_title": "Assessing and comparing mutation-based fault localization techniques",
+        "rank": 17,
+        "searched_on": "2026-11-17",
+        "result_landing_url": "https://arxiv.org/abs/1607.05512"
+      },
+      "version_review": {
+        "publication_type": "arXiv 预印本",
+        "venue_or_repository": "arxiv.org",
+        "basis": "在 arxiv.org 的论文记录核对题名、发表年份（2016）和完整摘要。以仓储页面所示版本为准。",
+        "abstract_checked": true
+      },
+      "classification": {
+        "subtopic": "语句级／变异定位比较",
+        "target": "真实程序中的故障语句",
+        "setting": "真实程序及真实故障",
+        "approach": "比较 Metallaxis 与 MUSE",
+        "evaluation": "寻找故障需检查的语句比例、按检查语句预算的故障覆盖",
+        "inclusion_reason": "摘要提出或实证评估软件程序缺陷定位。对象为真实程序中的故障语句，使用比较 Metallaxis 与 MUSE。",
+        "evidence": "compare the two main mutation-based fault localization methods"
+      }
+    },
+    {
+      "paper_id": "gs_682d8060f4cf01f54c09fdae",
+      "paper_sha256": "2cfb5807922502ad7405cb26cfadbfaebebe971f8fd326f41294efb58ad54855",
+      "split": "test",
+      "topic": "software fault localization",
+      "queries": [
+        "\"mutation-based fault localization\""
+      ],
+      "discovery": {
+        "query": "\"mutation-based fault localization\"",
+        "result_url": "https://scholar.google.com/scholar?start=10&q=%22mutation-based+fault+localization%22&hl=en&as_sdt=0,5&as_ylo=2015&as_yhi=2025",
+        "result_title": "Ietcr: An information entropy based test case reduction strategy for mutation-based fault localization",
+        "rank": 15,
+        "searched_on": "2026-11-17",
+        "result_landing_url": "https://ieeexplore.ieee.org/abstract/document/9122504/"
+      },
+      "version_review": {
+        "publication_type": "期刊论文",
+        "venue_or_repository": "IEEE Access",
+        "basis": "在 ieeexplore.ieee.org 的论文记录核对题名、发表年份（2020）和完整摘要。页面标明 DOI 10.1109/ACCESS.2020.3004145。",
+        "abstract_checked": true
+      },
+      "classification": {
+        "subtopic": "变异定位／测试集合缩减",
+        "target": "故障程序的变异分析和测试集合",
+        "setting": "六个真实程序、112 个故障版本",
+        "approach": "用信息熵增量挑选子集执行变异体",
+        "evaluation": "变异分析减少率、定位精度和 Wilcoxon 检验",
+        "inclusion_reason": "摘要提出或实证评估软件程序缺陷定位。对象为故障程序的变异分析和测试集合，使用用信息熵增量挑选子集执行变异体。",
+        "evidence": "information entropy based test case reduction"
+      }
+    },
+    {
+      "paper_id": "gs_d728a4f1eff50f1576cefcdf",
+      "paper_sha256": "4d8b3f10ac6ef6398df35b9df876398667bffd7e694717f91631782a5485afb9",
+      "split": "test",
+      "topic": "software fault localization",
+      "queries": [
+        "\"mutation-based fault localization\""
+      ],
+      "discovery": {
+        "query": "\"mutation-based fault localization\"",
+        "result_url": "https://scholar.google.com/scholar?start=10&q=%22mutation-based+fault+localization%22&hl=en&as_sdt=0,5&as_ylo=2015&as_yhi=2025",
+        "result_title": "Ftmes: A failed-test-oriented mutant execution strategy for mutation-based fault localization",
+        "rank": 18,
+        "searched_on": "2026-11-17",
+        "result_landing_url": "https://ieeexplore.ieee.org/abstract/document/8539078/"
+      },
+      "version_review": {
+        "publication_type": "会议或研讨会论文",
+        "venue_or_repository": "2018 IEEE 29th International Symposium on Software Reliability Engineering (ISSRE)",
+        "basis": "在 ieeexplore.ieee.org 的论文记录核对题名、发表年份（2018）和完整摘要。页面标明 DOI 10.1109/ISSRE.2018.00026。",
+        "abstract_checked": true
+      },
+      "classification": {
+        "subtopic": "变异定位／失败测试优先",
+        "target": "含实际故障的程序变异体",
+        "setting": "221 个真实故障与八种基线",
+        "approach": "FTMES 优先按失败测试安排变异体执行",
+        "evaluation": "计算费用和定位准确性",
+        "inclusion_reason": "摘要提出或实证评估软件程序缺陷定位。对象为含实际故障的程序变异体，使用FTMES 优先按失败测试安排变异体执行。",
+        "evidence": "Failed-Test Oriented Mutant Execution Strategy"
+      }
+    },
+    {
+      "paper_id": "gs_93824557333be30aa4ac2f7e",
+      "paper_sha256": "f57c3f511943c5fbc7e011ab63ac30783767e649062bf3d9d2112b860ac4808a",
+      "split": "test",
+      "topic": "software fault localization",
+      "queries": [
+        "\"mutation-based fault localization\""
+      ],
+      "discovery": {
+        "query": "\"mutation-based fault localization\"",
+        "result_url": "https://scholar.google.com/scholar?hl=en&as_ylo=2015&as_yhi=2025&q=%22mutation-based+fault+localization%22",
+        "result_title": "Can higher-order mutants improve the performance of mutation-based fault localization?",
+        "rank": 7,
+        "searched_on": "2026-11-17",
+        "result_landing_url": "https://ieeexplore.ieee.org/abstract/document/9759520/"
+      },
+      "version_review": {
+        "publication_type": "期刊论文",
+        "venue_or_repository": "IEEE Transactions on Reliability",
+        "basis": "在 ieeexplore.ieee.org 的论文记录核对题名、发表年份（2022）和完整摘要。页面标明 DOI 10.1109/TR.2022.3162039。",
+        "abstract_checked": true
+      },
+      "classification": {
+        "subtopic": "单故障及多故障／高阶变异",
+        "target": "包含一个或多个实际故障的程序",
+        "setting": "两个真实故障基准",
+        "approach": "比较一阶、二阶及三阶变异体提供的可疑度证据",
+        "evaluation": "故障定位表现和计算成本",
+        "inclusion_reason": "摘要提出或实证评估软件程序缺陷定位。对象为包含一个或多个实际故障的程序，使用比较一阶、二阶及三阶变异体提供的可疑度证据。",
+        "evidence": "investigate the impact of HOMs on the performance of MBFL"
+      }
+    },
+    {
+      "paper_id": "gs_679c64ddaa6a9a38a5be8ca8",
+      "paper_sha256": "3d9d27be11660aab3626c81ce643e8d7be60bfe65a99ec407c1ca21ecaefaec2",
+      "split": "test",
+      "topic": "software fault localization",
+      "queries": [
+        "\"mutation-based fault localization\""
+      ],
+      "discovery": {
+        "query": "\"mutation-based fault localization\"",
+        "result_url": "https://scholar.google.com/scholar?hl=en&as_ylo=2015&as_yhi=2025&q=%22mutation-based+fault+localization%22",
+        "result_title": "Neural-MBFL: Improving mutation-based fault localization by neural mutation",
+        "rank": 8,
+        "searched_on": "2026-11-17",
+        "result_landing_url": "https://ieeexplore.ieee.org/abstract/document/10633589/"
+      },
+      "version_review": {
+        "publication_type": "会议或研讨会论文",
+        "venue_or_repository": "2024 IEEE 48th Annual Computers, Software, and Applications Conference (COMPSAC)",
+        "basis": "在 ieeexplore.ieee.org 的论文记录核对题名、发表年份（2024）和完整摘要。页面标明 DOI 10.1109/COMPSAC61105.2024.00168。",
+        "abstract_checked": true
+      },
+      "classification": {
+        "subtopic": "程序位置／预训练模型生成变异体",
+        "target": "基于语义上下文的变异与故障代码排名",
+        "setting": "Defects4J 的 393 个程序",
+        "approach": "用预训练代码模型替代部分传统变异，比较修复模式",
+        "evaluation": "Top-N、MAP 和独特定位故障",
+        "inclusion_reason": "摘要提出或实证评估软件程序缺陷定位。对象为基于语义上下文的变异与故障代码排名，使用用预训练代码模型替代部分传统变异，比较修复模式。",
+        "evidence": "can generate semantical mutants"
+      }
+    },
+    {
+      "paper_id": "gs_424e6cb88bd1c18275e1d651",
+      "paper_sha256": "36565a5f3e92eb47a9ca12cc4f78483831d94c41dc59a55e00e2b21bf9154e50",
+      "split": "test",
+      "topic": "software fault localization",
+      "queries": [
+        "\"spectrum-based fault localization\""
+      ],
+      "discovery": {
+        "query": "\"spectrum-based fault localization\"",
+        "result_url": "https://scholar.google.com/scholar?start=10&q=%22spectrum-based+fault+localization%22&hl=en&as_sdt=0,5&as_ylo=2015&as_yhi=2025",
+        "result_title": "Enhancing spectrum-based fault localization using fault influence propagation",
+        "rank": 11,
+        "searched_on": "2026-11-17",
+        "result_landing_url": "https://ieeexplore.ieee.org/abstract/document/8954719/"
+      },
+      "version_review": {
+        "publication_type": "期刊论文",
+        "venue_or_repository": "IEEE Access",
+        "basis": "在 ieeexplore.ieee.org 的论文记录核对题名、发表年份（2020）和完整摘要。页面标明 DOI 10.1109/ACCESS.2020.2965139。",
+        "abstract_checked": true
+      },
+      "classification": {
+        "subtopic": "方法级／程序谱及影响传播",
+        "target": "程序方法及其调用关系",
+        "setting": "Defects4J，33 个基线程序谱定位器",
+        "approach": "执行追踪生成 FIN，PageRank 传播可疑度，并用失败测试缩小候选",
+        "evaluation": "acc@1、acc@3、acc@5、MAP、MWE",
+        "inclusion_reason": "摘要提出或实证评估软件程序缺陷定位。对象为程序方法及其调用关系，使用执行追踪生成 FIN，PageRank 传播可疑度，并用失败测试缩小候选。",
+        "evidence": "suspiciousness score PR-Susp of the real faulty method"
+      }
+    },
+    {
+      "paper_id": "gs_ade29081c4e0ad6522143488",
+      "paper_sha256": "2e98c5ab47fde4e889a1b3dc3978d44e285b11ab077211733d78d7d6f89f2357",
+      "split": "test",
+      "topic": "software fault localization",
+      "queries": [
+        "\"fault localization\" software"
+      ],
+      "discovery": {
+        "query": "\"fault localization\" software",
+        "result_url": "https://scholar.google.com/scholar?start=10&q=%22fault+localization%22+software&hl=en&as_sdt=0,5&as_ylo=2015&as_yhi=2025",
+        "result_title": "Enhancing fault localization in industrial software systems via contrastive learning",
+        "rank": 18,
+        "searched_on": "2026-11-17",
+        "result_landing_url": "https://ieeexplore.ieee.org/abstract/document/11029934/"
+      },
+      "version_review": {
+        "publication_type": "会议或研讨会论文",
+        "venue_or_repository": "2025 IEEE/ACM 47th International Conference on Software Engineering (ICSE)",
+        "basis": "在 ieeexplore.ieee.org 的论文记录核对题名、发表年份（2025）和完整摘要。页面标明 DOI 10.1109/ICSE55347.2025.00009。",
+        "abstract_checked": true
+      },
+      "classification": {
+        "subtopic": "文件级／日志与对比学习",
+        "target": "工业软件文件及关联测试日志",
+        "setting": "与 38 种方法比较，另有一个月实际部署",
+        "approach": "Falcon 将日志表示成图，利用自适应图增强及对比学习",
+        "evaluation": "文件级 Top-1 定位表现",
+        "inclusion_reason": "摘要提出或实证评估软件程序缺陷定位。对象为工业软件文件及关联测试日志，使用Falcon 将日志表示成图，利用自适应图增强及对比学习。",
+        "evidence": "71 out of 90 faults with a file-level Top-1 accuracy"
+      }
+    },
+    {
+      "paper_id": "gs_dbd15a52338f79b074faef4d",
+      "paper_sha256": "2c1c03abcb86857129dd4cac5d94e53c9e01fa67637ae58caf7e95618c4cfcde",
+      "split": "test",
+      "topic": "software fault localization",
+      "queries": [
+        "\"mutation-based fault localization\""
+      ],
+      "discovery": {
+        "query": "\"mutation-based fault localization\"",
+        "result_url": "https://scholar.google.com/scholar?start=10&q=%22mutation-based+fault+localization%22&hl=en&as_sdt=0,5&as_ylo=2015&as_yhi=2025",
+        "result_title": "Statement-oriented mutant reduction strategy for mutation based fault localization",
+        "rank": 20,
+        "searched_on": "2026-11-17",
+        "result_landing_url": "https://ieeexplore.ieee.org/abstract/document/8009916/"
+      },
+      "version_review": {
+        "publication_type": "会议或研讨会论文",
+        "venue_or_repository": "2017 IEEE International Conference on Software Quality, Reliability and Security (QRS)",
+        "basis": "在 ieeexplore.ieee.org 的论文记录核对题名、发表年份（2017）和完整摘要。页面标明 DOI 10.1109/QRS.2017.23。",
+        "abstract_checked": true
+      },
+      "classification": {
+        "subtopic": "语句级变异定位／变异体缩减",
+        "target": "失败测试覆盖的可疑语句",
+        "setting": "七个程序的 112 个故障版本",
+        "approach": "SOME 优先在失败覆盖语句取多样变异体",
+        "evaluation": "变异执行成本、定位精度",
+        "inclusion_reason": "摘要提出或实证评估软件程序缺陷定位。对象为失败测试覆盖的可疑语句，使用SOME 优先在失败覆盖语句取多样变异体。",
+        "evidence": "selects a proportion of mutants at the statement level"
+      }
+    },
+    {
+      "paper_id": "gs_ffba40e4b22847f0563388c2",
+      "paper_sha256": "69aee81cc900d8f0eff2e45ab5933f85e221ae8c3ebe9c65a1b96976a2032b65",
+      "split": "test",
+      "topic": "software fault localization",
+      "queries": [
+        "\"mutation-based fault localization\""
+      ],
+      "discovery": {
+        "query": "\"mutation-based fault localization\"",
+        "result_url": "https://scholar.google.com/scholar?hl=en&as_ylo=2015&as_yhi=2025&q=%22mutation-based+fault+localization%22",
+        "result_title": "Gmbfl: Optimizing mutation-based fault localization via graph representation",
+        "rank": 3,
+        "searched_on": "2026-11-17",
+        "result_landing_url": "https://ieeexplore.ieee.org/abstract/document/10336305/"
+      },
+      "version_review": {
+        "publication_type": "会议或研讨会论文",
+        "venue_or_repository": "2023 IEEE International Conference on Software Maintenance and Evolution (ICSME)",
+        "basis": "在 ieeexplore.ieee.org 的论文记录核对题名、发表年份（2023）和完整摘要。页面标明 DOI 10.1109/ICSME58846.2023.00033。",
+        "abstract_checked": true
+      },
+      "classification": {
+        "subtopic": "程序位置／图学习与变异定位",
+        "target": "真实故障程序的可疑代码位置",
+        "setting": "Defects4J 的 243 个故障程序",
+        "approach": "GMBFL 以细粒度图合并多类程序证据，用图神经网络计算可疑度",
+        "evaluation": "Top-1，及与学习、程序谱和变异基线的比较",
+        "inclusion_reason": "摘要提出或实证评估软件程序缺陷定位。对象为真实故障程序的可疑代码位置，使用GMBFL 以细粒度图合并多类程序证据，用图神经网络计算可疑度。",
+        "evidence": "fine-grained graph-based representation"
+      }
+    },
+    {
+      "paper_id": "gs_70c372a33fb2d3a533943cc9",
+      "paper_sha256": "ff74e9b351366a6ee84dc4c5fab79f3a5f8c852482f1b5479114b72546519110",
+      "split": "test",
+      "topic": "software fault localization",
+      "queries": [
+        "\"fault localization\" software site:link.springer.com"
+      ],
+      "discovery": {
+        "query": "\"fault localization\" software site:link.springer.com",
+        "result_url": "https://scholar.google.com/scholar?hl=en&as_ylo=2015&as_yhi=2025&q=%22fault+localization%22+software+site%3Alink.springer.com",
+        "result_title": "Fault density, fault types, and spectra-based fault localization",
+        "rank": 6,
+        "searched_on": "2026-11-17",
+        "result_landing_url": "https://link.springer.com/article/10.1007/s10664-014-9304-1"
+      },
+      "version_review": {
+        "publication_type": "期刊论文",
+        "venue_or_repository": "Empirical Software Engineering",
+        "basis": "在 link.springer.com 的论文记录核对题名、发表年份（2015）和完整摘要。页面标明 DOI 10.1007/s10664-014-9304-1。",
+        "abstract_checked": true
+      },
+      "classification": {
+        "subtopic": "多故障／故障密度和定位干扰",
+        "target": "同一程序内相互影响的多个故障",
+        "setting": "六个程序、超过 72,000 个多故障版本，采用四种故障类别划分",
+        "approach": "受控实证分析定位效果与故障数量、类别及干扰的关系",
+        "evaluation": "统计定位有效性及故障干扰程度",
+        "inclusion_reason": "摘要提出或实证评估软件程序缺陷定位。对象为同一程序内相互影响的多个故障，使用受控实证分析定位效果与故障数量、类别及干扰的关系。",
+        "evidence": "the impact of fault quantity and fault type"
+      }
+    },
+    {
+      "paper_id": "gs_a45106403f52f7adcf0424e6",
+      "paper_sha256": "3f2523e8696ec78cba24ce9981600a93f12f7b9e56ce063eaf2fde7ee0ca8070",
+      "split": "test",
+      "topic": "software fault localization",
+      "queries": [
+        "\"fault localization\" \"program\" site:mdpi.com"
+      ],
+      "discovery": {
+        "query": "\"fault localization\" \"program\" site:mdpi.com",
+        "result_url": "https://scholar.google.com/scholar?hl=en&as_ylo=2015&as_yhi=2025&q=%22fault+localization%22+%22program%22+site%3Amdpi.com",
+        "result_title": "Fault Localization Using TrustRank Algorithm",
+        "rank": 5,
+        "searched_on": "2026-11-17",
+        "result_landing_url": "https://www.mdpi.com/2076-3417/13/22/12344"
+      },
+      "version_review": {
+        "publication_type": "期刊论文",
+        "venue_or_repository": "Applied Sciences",
+        "basis": "在 www.mdpi.com 的论文记录核对题名、发表年份（2023）和完整摘要。页面标明 DOI 10.3390/app132212344。",
+        "abstract_checked": true
+      },
+      "classification": {
+        "subtopic": "程序实体级／数据依赖图排名",
+        "target": "程序实体及其动态执行数据依赖",
+        "setting": "Defects4J 等真实故障数据",
+        "approach": "构建带节点权重的执行网络，TRFL 与双向 TRFL 重排节点",
+        "evaluation": "Top-1、Top-5 与参数敏感性",
+        "inclusion_reason": "摘要提出或实证评估软件程序缺陷定位。对象为程序实体及其动态执行数据依赖，使用构建带节点权重的执行网络，TRFL 与双向 TRFL 重排节点。",
+        "evidence": "re-rank program entities based on their suspiciousness"
+      }
+    }
+  ],
+  "abstract_repairs": {
+    "gs_bc395f65c00fbd5bcf93323b": {
+      "previous_abstract_sha256": "ef772d1649610834e119fb906cfee5c9a58fed0452718daa567d684bca1209c6",
+      "edits": [
+        {
+          "start": 123,
+          "end": 124,
+          "before": "-",
+          "after": " — "
+        },
+        {
+          "start": 183,
+          "end": 184,
+          "before": "-",
+          "after": " — "
+        },
+        {
+          "start": 883,
+          "end": 884,
+          "before": "-",
+          "after": " — "
+        }
+      ]
+    },
+    "gs_0d160686d87f5e24c80db641": {
+      "previous_abstract_sha256": "6834043e7eadd1c9abb3a013a8527b58bdf0e68baf99a17a7b8d5c59c018d710",
+      "edits": [
+        {
+          "start": 1399,
+          "end": 1418,
+          "before": " $$\\mathbf {^{+}}$$",
+          "after": "⁺"
+        },
+        {
+          "start": 1465,
+          "end": 1484,
+          "before": " $$\\mathbf {^{+}}$$",
+          "after": "⁺"
+        },
+        {
+          "start": 1734,
+          "end": 1753,
+          "before": " $$\\mathbf {^{+}}$$",
+          "after": "⁺"
+        },
+        {
+          "start": 2062,
+          "end": 2081,
+          "before": " $$\\mathbf {^{+}}$$",
+          "after": "⁺"
+        },
+        {
+          "start": 2350,
+          "end": 2369,
+          "before": " $$\\mathbf {^{+}}$$",
+          "after": "⁺"
+        }
+      ]
+    },
+    "gs_30860f7ac52f4ebfa1bb5331": {
+      "previous_abstract_sha256": "ac6a944c212ddb6032cce5f1a13b1a61eb85c071f15d8eee66da550c785b829a",
+      "edits": [
+        {
+          "start": 920,
+          "end": 929,
+          "before": "${}_{YM}$",
+          "after": "YM"
+        },
+        {
+          "start": 1164,
+          "end": 1173,
+          "before": "${}_{YM}$",
+          "after": "YM"
+        }
+      ]
+    }
+  }
+}

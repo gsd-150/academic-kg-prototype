@@ -1,0 +1,30 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Academic KG · 实验证据</title>
+<style>:root{font:16px/1.7 system-ui;color:#172e35;background:#f3f5f2}*{box-sizing:border-box}main{max-width:1120px;margin:auto;padding:36px 24px}h1{font-size:32px}h2{font-size:22px}section,details{background:white;border:1px solid #d6e0da;border-radius:12px;padding:20px;margin:16px 0}select,input,button{font:inherit;padding:9px;border-radius:6px;border:1px solid #abc4b7}blockquote{border-left:3px solid #75aa91;padding-left:16px;margin:12px 0;white-space:pre-wrap}.muted{color:#596d72}.tag{font-size:13px;color:#195e50}.bad{color:#9b421c}summary{cursor:pointer}pre{white-space:pre-wrap;font-size:13px;overflow-wrap:anywhere}.scores{display:flex;gap:28px;flex-wrap:wrap}.score b{display:block;font-size:26px}.warning{border-left:4px solid #c49a51;padding-left:16px}</style>
+<main><p class="tag">ACADEMIC KG / EVIDENCE REVIEW</p><h1>每个结果，都能回到原文</h1><p class="muted">研究区按“论文提及实体”展示。通过文本证据检查只代表定位通过，语义和类型仍需人工核验。</p>
+<label>加载导出的 review-data.json <input id="load" type="file" accept=".json"></label>
+<p id="notice" class="warning"></p><section><label>论文 <select id="paper"></select></label> <label>配置 <select id="condition"><option>E0</option><option>E1</option><option>E2</option><option>E3</option></select></label></section>
+<div id="scores" class="scores"></div><h2 id="title"></h2><details><summary>完整摘要</summary><blockquote id="abstract"></blockquote></details><div id="items"></div></main>
+<script>
+let data=/*PACKET*/null;const $=id=>document.getElementById(id);
+function element(tag,text,cls){const e=document.createElement(tag);e.textContent=text;if(cls)e.className=cls;return e}
+function initialize(){if(!data){$('notice').textContent='尚未载入实验。可以加载 run 命令生成的 review-data.json。';return}
+ $('notice').textContent=`${data.run.backend==='mock'?'MOCK：仅验证管线，不是模型实验结果。':'实验候选：人工语义核验状态另记。'} ${data.run.split} · ${data.run.run_id}`;
+ $('paper').replaceChildren(...data.papers.map(p=>{const e=element('option',p.title);e.value=p.paper_id;return e}));
+ $('condition').replaceChildren(...(data.run.backend==='rule'?['RULE']:['E0','E1','E2','E3']).map(c=>element('option',c)));render()}
+function render(){if(!data)return;const p=data.papers.find(p=>p.paper_id===$('paper').value),c=$('condition').value,base={E2:'E0',E3:'E1'}[c]||c;
+ $('title').textContent=p.title;$('abstract').textContent=p.abstract;$('items').replaceChildren();$('scores').replaceChildren();
+ const score=data.summary?.conditions?.[c];if(score)for(const key of ['precision','recall','f1','completion_rate']){const e=element('div',key,'score');e.append(element('b',score[key]===null?'N/A':(score[key]*100).toFixed(1)+'%'));$('scores').append(e)}
+ const row=data.ledger.find(r=>r.paper_id===p.paper_id&&r.condition===base);
+ if(!row||row.status!=='completed'){$('items').append(element('section',`调用／解析状态：${row?.status||'missing'}。评价时保留本篇，预测视为空。`,'bad'));return}
+ const audits=data.audit?.filter(r=>r.paper_id===p.paper_id&&r.condition===c)||row.audits.map(a=>({...a,accepted:a.structural_valid&&(!['E2','E3'].includes(c)||!a.rejection_reasons.length)}));
+ if(!audits.length)$('items').append(element('section','合法空输出：本篇没有候选实体。'));
+ for(const a of audits){const raw=a.raw,section=element('section','');section.append(element('div',`${a.candidate_id} · ${a.accepted?'保留':'拒绝'} · ${raw?.entity_type||'结构无效'}`,'tag'));
+ section.append(element('h2',raw?.mention||'无有效名称'));section.append(element('blockquote',raw?.evidence_sentence||'缺少引用句'));
+ section.append(element('p',`原文整句对齐：${a.evidence_aligned?'通过':'未通过'}；名称在引用句内：${a.mention_supported?'通过':'未通过'}`));
+ if(a.aligned_span)section.append(element('p',`原文位置 [${a.aligned_span.start_char}, ${a.aligned_span.end_char}) · 句 ${a.aligned_span.sentence_index}`,'muted'));
+ if(a.rejection_reasons.length)section.append(element('p',a.rejection_reasons.join(' / '),'bad'));
+ if(a.gold_match!==undefined)section.append(element('p',`${data.run.backend==='mock'?'合成标签匹配':'人工标注匹配'}：${a.gold_match===null?'不适用':a.gold_match?'是':'否'}。语义审查：${a.semantic_review_status==='human_reviewed'?(a.semantic_supported?'人工确认支持':'人工确认不支持'):'待人工确认'}。`));
+ const details=element('details','');details.append(element('summary','查看原始候选与完整痕迹'),element('pre',JSON.stringify(a,null,2)));section.append(details);$('items').append(section)}
+}
+$('paper').onchange=render;$('condition').onchange=render;$('load').onchange=async()=>{try{const candidate=JSON.parse(await $('load').files[0].text());if(!candidate.run||!Array.isArray(candidate.papers)||!Array.isArray(candidate.ledger))throw Error();data=candidate;initialize()}catch{$('notice').textContent='文件格式不符合 review-data.json。'}};initialize();
+</script></html>

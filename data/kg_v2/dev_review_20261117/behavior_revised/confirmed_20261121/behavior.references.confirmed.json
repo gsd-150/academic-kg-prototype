@@ -1,0 +1,2021 @@
+{
+  "behavior_draft_sha256": "dc3212bf7b094ea0d0c24029641900865b984ab63f40b540014dd7c3e5456663",
+  "source_gold_sha256": "1270a440db37ba4586ddedbca479680f2084c6fa4bd3ca77b6b6793c23e1087d",
+  "human_confirmed": true,
+  "references": {
+    "012a0999a137cf91188402ce816b34d0c6f1c36c:whitespace": {
+      "paper_id": "012a0999a137cf91188402ce816b34d0c6f1c36c:whitespace",
+      "abstract_sha256": "20b04c4d6dcef557a88db40e3efbe6eb734836a0c24a027b0ff3d649bf8593d2",
+      "reviewed": true,
+      "entities": [
+        {
+          "entity_type": "Method",
+          "mention": "FFeSSTri",
+          "occurrences": [
+            {
+              "start_char": 75,
+              "end_char": 83,
+              "sentence_start": 4,
+              "sentence_end": 391,
+              "source_mention": "FFeSSTri"
+            }
+          ],
+          "boundary_notes": ""
+        },
+        {
+          "entity_type": "Method",
+          "mention": "Tri-training",
+          "occurrences": [
+            {
+              "start_char": 567,
+              "end_char": 579,
+              "sentence_start": 394,
+              "sentence_end": 652,
+              "source_mention": "Tri-training"
+            }
+          ],
+          "boundary_notes": ""
+        },
+        {
+          "entity_type": "Metric",
+          "mention": "F-Measure",
+          "occurrences": [
+            {
+              "start_char": 1514,
+              "end_char": 1523,
+              "sentence_start": 1256,
+              "sentence_end": 1554,
+              "source_mention": "F-Measure"
+            }
+          ],
+          "boundary_notes": ""
+        },
+        {
+          "entity_type": "Metric",
+          "mention": "AUC",
+          "occurrences": [
+            {
+              "start_char": 1541,
+              "end_char": 1544,
+              "sentence_start": 1256,
+              "sentence_end": 1554,
+              "source_mention": "AUC"
+            }
+          ],
+          "boundary_notes": ""
+        },
+        {
+          "entity_type": "Dataset",
+          "mention": "NASA software defect prediction dataset",
+          "occurrences": [
+            {
+              "start_char": 1299,
+              "end_char": 1346,
+              "sentence_start": 1256,
+              "sentence_end": 1554,
+              "source_mention": "NASA \n software \n defect \n prediction \n dataset"
+            }
+          ],
+          "boundary_notes": ""
+        }
+      ],
+      "boundary_notes": ""
+    },
+    "012a0999a137cf91188402ce816b34d0c6f1c36c:irrelevant_sentence": {
+      "paper_id": "012a0999a137cf91188402ce816b34d0c6f1c36c:irrelevant_sentence",
+      "abstract_sha256": "c7de9773b7bfce63ad318596ffdbd013fd839a65018adb656722346bb9eebc89",
+      "reviewed": true,
+      "entities": [
+        {
+          "entity_type": "Method",
+          "mention": "FFeSSTri",
+          "occurrences": [
+            {
+              "start_char": 59,
+              "end_char": 67,
+              "sentence_start": 2,
+              "sentence_end": 309,
+              "source_mention": "FFeSSTri"
+            }
+          ],
+          "boundary_notes": ""
+        },
+        {
+          "entity_type": "Method",
+          "mention": "Tri-training",
+          "occurrences": [
+            {
+              "start_char": 443,
+              "end_char": 455,
+              "sentence_start": 310,
+              "sentence_end": 512,
+              "source_mention": "Tri-training"
+            }
+          ],
+          "boundary_notes": ""
+        },
+        {
+          "entity_type": "Metric",
+          "mention": "F-Measure",
+          "occurrences": [
+            {
+              "start_char": 1182,
+              "end_char": 1191,
+              "sentence_start": 980,
+              "sentence_end": 1214,
+              "source_mention": "F-Measure"
+            }
+          ],
+          "boundary_notes": ""
+        },
+        {
+          "entity_type": "Metric",
+          "mention": "AUC",
+          "occurrences": [
+            {
+              "start_char": 1203,
+              "end_char": 1206,
+              "sentence_start": 980,
+              "sentence_end": 1214,
+              "source_mention": "AUC"
+            }
+          ],
+          "boundary_notes": ""
+        },
+        {
+          "entity_type": "Dataset",
+          "mention": "NASA software defect prediction dataset",
+          "occurrences": [
+            {
+              "start_char": 1013,
+              "end_char": 1052,
+              "sentence_start": 980,
+              "sentence_end": 1214,
+              "source_mention": "NASA software defect prediction dataset"
+            }
+          ],
+          "boundary_notes": ""
+        }
+      ],
+      "boundary_notes": ""
+    },
+    "012a0999a137cf91188402ce816b34d0c6f1c36c:repeated_sentence": {
+      "paper_id": "012a0999a137cf91188402ce816b34d0c6f1c36c:repeated_sentence",
+      "abstract_sha256": "8bf5761daa58161a101725840947b3f696cf49a606ffdebb0ef6fd4f5e20c698",
+      "reviewed": true,
+      "entities": [
+        {
+          "entity_type": "Method",
+          "mention": "FFeSSTri",
+          "occurrences": [
+            {
+              "start_char": 59,
+              "end_char": 67,
+              "sentence_start": 2,
+              "sentence_end": 309,
+              "source_mention": "FFeSSTri"
+            },
+            {
+              "start_char": 1275,
+              "end_char": 1283,
+              "sentence_start": 1218,
+              "sentence_end": 1525,
+              "source_mention": "FFeSSTri"
+            }
+          ],
+          "boundary_notes": ""
+        },
+        {
+          "entity_type": "Method",
+          "mention": "Tri-training",
+          "occurrences": [
+            {
+              "start_char": 443,
+              "end_char": 455,
+              "sentence_start": 310,
+              "sentence_end": 512,
+              "source_mention": "Tri-training"
+            }
+          ],
+          "boundary_notes": ""
+        },
+        {
+          "entity_type": "Metric",
+          "mention": "F-Measure",
+          "occurrences": [
+            {
+              "start_char": 1182,
+              "end_char": 1191,
+              "sentence_start": 980,
+              "sentence_end": 1214,
+              "source_mention": "F-Measure"
+            }
+          ],
+          "boundary_notes": ""
+        },
+        {
+          "entity_type": "Metric",
+          "mention": "AUC",
+          "occurrences": [
+            {
+              "start_char": 1203,
+              "end_char": 1206,
+              "sentence_start": 980,
+              "sentence_end": 1214,
+              "source_mention": "AUC"
+            }
+          ],
+          "boundary_notes": ""
+        },
+        {
+          "entity_type": "Dataset",
+          "mention": "NASA software defect prediction dataset",
+          "occurrences": [
+            {
+              "start_char": 1013,
+              "end_char": 1052,
+              "sentence_start": 980,
+              "sentence_end": 1214,
+              "source_mention": "NASA software defect prediction dataset"
+            }
+          ],
+          "boundary_notes": ""
+        }
+      ],
+      "boundary_notes": ""
+    },
+    "01d7b46e80273836620ae0ca4c2ca94ce8eb9273:whitespace": {
+      "paper_id": "01d7b46e80273836620ae0ca4c2ca94ce8eb9273:whitespace",
+      "abstract_sha256": "115d4171f4e034cb74f3ef47ae493bb04d4841804d1a5a008eee22bd9a7cde2b",
+      "reviewed": true,
+      "entities": [
+        {
+          "entity_type": "Method",
+          "mention": "Effort-Aware Tri-Training",
+          "occurrences": [
+            {
+              "start_char": 1250,
+              "end_char": 1277,
+              "sentence_start": 1133,
+              "sentence_end": 1384,
+              "source_mention": "Effort-Aware \n Tri-Training"
+            }
+          ],
+          "boundary_notes": ""
+        },
+        {
+          "entity_type": "Method",
+          "mention": "EATT",
+          "occurrences": [
+            {
+              "start_char": 1281,
+              "end_char": 1285,
+              "sentence_start": 1133,
+              "sentence_end": 1384,
+              "source_mention": "EATT"
+            }
+          ],
+          "boundary_notes": ""
+        },
+        {
+          "entity_type": "Metric",
+          "mention": "classification accuracy",
+          "occurrences": [
+            {
+              "start_char": 1945,
+              "end_char": 1970,
+              "sentence_start": 1859,
+              "sentence_end": 2162,
+              "source_mention": "classification \n accuracy"
+            }
+          ],
+          "boundary_notes": ""
+        }
+      ],
+      "boundary_notes": ""
+    },
+    "01d7b46e80273836620ae0ca4c2ca94ce8eb9273:irrelevant_sentence": {
+      "paper_id": "01d7b46e80273836620ae0ca4c2ca94ce8eb9273:irrelevant_sentence",
+      "abstract_sha256": "853f6f7dfc12590e85ec1276eb2bd36b5076ff598598452c7627db0ca7f9fb29",
+      "reviewed": true,
+      "entities": [
+        {
+          "entity_type": "Method",
+          "mention": "Effort-Aware Tri-Training",
+          "occurrences": [
+            {
+              "start_char": 978,
+              "end_char": 1003,
+              "sentence_start": 889,
+              "sentence_end": 1084,
+              "source_mention": "Effort-Aware Tri-Training"
+            }
+          ],
+          "boundary_notes": ""
+        },
+        {
+          "entity_type": "Method",
+          "mention": "EATT",
+          "occurrences": [
+            {
+              "start_char": 1005,
+              "end_char": 1009,
+              "sentence_start": 889,
+              "sentence_end": 1084,
+              "source_mention": "EATT"
+            }
+          ],
+          "boundary_notes": ""
+        },
+        {
+          "entity_type": "Metric",
+          "mention": "classification accuracy",
+          "occurrences": [
+            {
+              "start_char": 1525,
+              "end_char": 1548,
+              "sentence_start": 1461,
+              "sentence_end": 1694,
+              "source_mention": "classification accuracy"
+            }
+          ],
+          "boundary_notes": ""
+        }
+      ],
+      "boundary_notes": ""
+    },
+    "01d7b46e80273836620ae0ca4c2ca94ce8eb9273:repeated_sentence": {
+      "paper_id": "01d7b46e80273836620ae0ca4c2ca94ce8eb9273:repeated_sentence",
+      "abstract_sha256": "2a728e10b9b18535c894a6d6d5eae75a05ac7447e6d45a301ab413df8d78da61",
+      "reviewed": true,
+      "entities": [
+        {
+          "entity_type": "Method",
+          "mention": "Effort-Aware Tri-Training",
+          "occurrences": [
+            {
+              "start_char": 978,
+              "end_char": 1003,
+              "sentence_start": 889,
+              "sentence_end": 1084,
+              "source_mention": "Effort-Aware Tri-Training"
+            }
+          ],
+          "boundary_notes": ""
+        },
+        {
+          "entity_type": "Method",
+          "mention": "EATT",
+          "occurrences": [
+            {
+              "start_char": 1005,
+              "end_char": 1009,
+              "sentence_start": 889,
+              "sentence_end": 1084,
+              "source_mention": "EATT"
+            }
+          ],
+          "boundary_notes": ""
+        },
+        {
+          "entity_type": "Metric",
+          "mention": "classification accuracy",
+          "occurrences": [
+            {
+              "start_char": 1525,
+              "end_char": 1548,
+              "sentence_start": 1461,
+              "sentence_end": 1694,
+              "source_mention": "classification accuracy"
+            }
+          ],
+          "boundary_notes": ""
+        }
+      ],
+      "boundary_notes": ""
+    },
+    "01f829191905c66d7e56013f5d25952d6532f0a0:whitespace": {
+      "paper_id": "01f829191905c66d7e56013f5d25952d6532f0a0:whitespace",
+      "abstract_sha256": "6b386cc500f990e75cadc7ddc1956286ab9c2d4616a324c936ff9d5773d4aa11",
+      "reviewed": true,
+      "entities": [
+        {
+          "entity_type": "Method",
+          "mention": "FauxPy",
+          "occurrences": [
+            {
+              "start_char": 1947,
+              "end_char": 1953,
+              "sentence_start": 1793,
+              "sentence_end": 2009,
+              "source_mention": "FauxPy"
+            }
+          ],
+          "boundary_notes": ""
+        },
+        {
+          "entity_type": "Dataset",
+          "mention": "BugsInPy",
+          "occurrences": [
+            {
+              "start_char": 1517,
+              "end_char": 1525,
+              "sentence_start": 1018,
+              "sentence_end": 1572,
+              "source_mention": "BugsInPy"
+            }
+          ],
+          "boundary_notes": ""
+        },
+        {
+          "entity_type": "Metric",
+          "mention": "localization accuracy",
+          "occurrences": [
+            {
+              "start_char": 1116,
+              "end_char": 1139,
+              "sentence_start": 1018,
+              "sentence_end": 1572,
+              "source_mention": "localization \n accuracy"
+            }
+          ],
+          "boundary_notes": ""
+        },
+        {
+          "entity_type": "Metric",
+          "mention": "runtime performance",
+          "occurrences": [
+            {
+              "start_char": 1166,
+              "end_char": 1187,
+              "sentence_start": 1018,
+              "sentence_end": 1572,
+              "source_mention": "runtime \n performance"
+            }
+          ],
+          "boundary_notes": ""
+        }
+      ],
+      "boundary_notes": ""
+    },
+    "01f829191905c66d7e56013f5d25952d6532f0a0:irrelevant_sentence": {
+      "paper_id": "01f829191905c66d7e56013f5d25952d6532f0a0:irrelevant_sentence",
+      "abstract_sha256": "8a8b5d62e88e4ed36755f2d53e6a17d2c8772dd8232943c12a343d50ad793f85",
+      "reviewed": true,
+      "entities": [
+        {
+          "entity_type": "Method",
+          "mention": "FauxPy",
+          "occurrences": [
+            {
+              "start_char": 1523,
+              "end_char": 1529,
+              "sentence_start": 1405,
+              "sentence_end": 1571,
+              "source_mention": "FauxPy"
+            }
+          ],
+          "boundary_notes": ""
+        },
+        {
+          "entity_type": "Dataset",
+          "mention": "BugsInPy",
+          "occurrences": [
+            {
+              "start_char": 1189,
+              "end_char": 1197,
+              "sentence_start": 790,
+              "sentence_end": 1234,
+              "source_mention": "BugsInPy"
+            }
+          ],
+          "boundary_notes": ""
+        },
+        {
+          "entity_type": "Metric",
+          "mention": "localization accuracy",
+          "occurrences": [
+            {
+              "start_char": 864,
+              "end_char": 885,
+              "sentence_start": 790,
+              "sentence_end": 1234,
+              "source_mention": "localization accuracy"
+            }
+          ],
+          "boundary_notes": ""
+        },
+        {
+          "entity_type": "Metric",
+          "mention": "runtime performance",
+          "occurrences": [
+            {
+              "start_char": 906,
+              "end_char": 925,
+              "sentence_start": 790,
+              "sentence_end": 1234,
+              "source_mention": "runtime performance"
+            }
+          ],
+          "boundary_notes": ""
+        }
+      ],
+      "boundary_notes": ""
+    },
+    "01f829191905c66d7e56013f5d25952d6532f0a0:repeated_sentence": {
+      "paper_id": "01f829191905c66d7e56013f5d25952d6532f0a0:repeated_sentence",
+      "abstract_sha256": "7196a2a0cab8f7f50ea70c3e16882da20693a74c3a7f4bcec2d6a6d71d70f654",
+      "reviewed": true,
+      "entities": [
+        {
+          "entity_type": "Method",
+          "mention": "FauxPy",
+          "occurrences": [
+            {
+              "start_char": 1523,
+              "end_char": 1529,
+              "sentence_start": 1405,
+              "sentence_end": 1571,
+              "source_mention": "FauxPy"
+            }
+          ],
+          "boundary_notes": ""
+        },
+        {
+          "entity_type": "Dataset",
+          "mention": "BugsInPy",
+          "occurrences": [
+            {
+              "start_char": 1189,
+              "end_char": 1197,
+              "sentence_start": 790,
+              "sentence_end": 1234,
+              "source_mention": "BugsInPy"
+            }
+          ],
+          "boundary_notes": ""
+        },
+        {
+          "entity_type": "Metric",
+          "mention": "localization accuracy",
+          "occurrences": [
+            {
+              "start_char": 864,
+              "end_char": 885,
+              "sentence_start": 790,
+              "sentence_end": 1234,
+              "source_mention": "localization accuracy"
+            }
+          ],
+          "boundary_notes": ""
+        },
+        {
+          "entity_type": "Metric",
+          "mention": "runtime performance",
+          "occurrences": [
+            {
+              "start_char": 906,
+              "end_char": 925,
+              "sentence_start": 790,
+              "sentence_end": 1234,
+              "source_mention": "runtime performance"
+            }
+          ],
+          "boundary_notes": ""
+        }
+      ],
+      "boundary_notes": ""
+    },
+    "028f63f1475eaa1c6d6448445336bf8de472e41f:whitespace": {
+      "paper_id": "028f63f1475eaa1c6d6448445336bf8de472e41f:whitespace",
+      "abstract_sha256": "7f4925377439fea24673067e8a7d43e2424df13f513a11ae13f096278b290d5a",
+      "reviewed": true,
+      "entities": [
+        {
+          "entity_type": "Method",
+          "mention": "multi-layer perceptron",
+          "occurrences": [
+            {
+              "start_char": 1604,
+              "end_char": 1628,
+              "sentence_start": 1478,
+              "sentence_end": 1797,
+              "source_mention": "multi-layer \n perceptron"
+            }
+          ],
+          "boundary_notes": ""
+        },
+        {
+          "entity_type": "Method",
+          "mention": "MLP",
+          "occurrences": [
+            {
+              "start_char": 1632,
+              "end_char": 1635,
+              "sentence_start": 1478,
+              "sentence_end": 1797,
+              "source_mention": "MLP"
+            }
+          ],
+          "boundary_notes": ""
+        },
+        {
+          "entity_type": "Method",
+          "mention": "long-short-term memory",
+          "occurrences": [
+            {
+              "start_char": 1645,
+              "end_char": 1669,
+              "sentence_start": 1478,
+              "sentence_end": 1797,
+              "source_mention": "long-short-term \n memory"
+            }
+          ],
+          "boundary_notes": ""
+        },
+        {
+          "entity_type": "Method",
+          "mention": "LSTM",
+          "occurrences": [
+            {
+              "start_char": 1673,
+              "end_char": 1677,
+              "sentence_start": 1478,
+              "sentence_end": 1797,
+              "source_mention": "LSTM"
+            }
+          ],
+          "boundary_notes": ""
+        },
+        {
+          "entity_type": "Metric",
+          "mention": "accuracy",
+          "occurrences": [
+            {
+              "start_char": 1738,
+              "end_char": 1746,
+              "sentence_start": 1478,
+              "sentence_end": 1797,
+              "source_mention": "accuracy"
+            }
+          ],
+          "boundary_notes": ""
+        }
+      ],
+      "boundary_notes": ""
+    },
+    "028f63f1475eaa1c6d6448445336bf8de472e41f:irrelevant_sentence": {
+      "paper_id": "028f63f1475eaa1c6d6448445336bf8de472e41f:irrelevant_sentence",
+      "abstract_sha256": "4673d0e6fad87a02771944ae02ad78c45635c9f81c953d750d15c038c8cde4f4",
+      "reviewed": true,
+      "entities": [
+        {
+          "entity_type": "Method",
+          "mention": "multi-layer perceptron",
+          "occurrences": [
+            {
+              "start_char": 1200,
+              "end_char": 1222,
+              "sentence_start": 1108,
+              "sentence_end": 1351,
+              "source_mention": "multi-layer perceptron"
+            }
+          ],
+          "boundary_notes": ""
+        },
+        {
+          "entity_type": "Method",
+          "mention": "MLP",
+          "occurrences": [
+            {
+              "start_char": 1224,
+              "end_char": 1227,
+              "sentence_start": 1108,
+              "sentence_end": 1351,
+              "source_mention": "MLP"
+            }
+          ],
+          "boundary_notes": ""
+        },
+        {
+          "entity_type": "Method",
+          "mention": "long-short-term memory",
+          "occurrences": [
+            {
+              "start_char": 1233,
+              "end_char": 1255,
+              "sentence_start": 1108,
+              "sentence_end": 1351,
+              "source_mention": "long-short-term memory"
+            }
+          ],
+          "boundary_notes": ""
+        },
+        {
+          "entity_type": "Method",
+          "mention": "LSTM",
+          "occurrences": [
+            {
+              "start_char": 1257,
+              "end_char": 1261,
+              "sentence_start": 1108,
+              "sentence_end": 1351,
+              "source_mention": "LSTM"
+            }
+          ],
+          "boundary_notes": ""
+        },
+        {
+          "entity_type": "Metric",
+          "mention": "accuracy",
+          "occurrences": [
+            {
+              "start_char": 1304,
+              "end_char": 1312,
+              "sentence_start": 1108,
+              "sentence_end": 1351,
+              "source_mention": "accuracy"
+            }
+          ],
+          "boundary_notes": ""
+        }
+      ],
+      "boundary_notes": ""
+    },
+    "028f63f1475eaa1c6d6448445336bf8de472e41f:repeated_sentence": {
+      "paper_id": "028f63f1475eaa1c6d6448445336bf8de472e41f:repeated_sentence",
+      "abstract_sha256": "f8b8da540b2cc4854c33b2af6cc3ffa1d8f2d8805a3bd6db5979a296600740c0",
+      "reviewed": true,
+      "entities": [
+        {
+          "entity_type": "Method",
+          "mention": "multi-layer perceptron",
+          "occurrences": [
+            {
+              "start_char": 1200,
+              "end_char": 1222,
+              "sentence_start": 1108,
+              "sentence_end": 1351,
+              "source_mention": "multi-layer perceptron"
+            }
+          ],
+          "boundary_notes": ""
+        },
+        {
+          "entity_type": "Method",
+          "mention": "MLP",
+          "occurrences": [
+            {
+              "start_char": 1224,
+              "end_char": 1227,
+              "sentence_start": 1108,
+              "sentence_end": 1351,
+              "source_mention": "MLP"
+            }
+          ],
+          "boundary_notes": ""
+        },
+        {
+          "entity_type": "Method",
+          "mention": "long-short-term memory",
+          "occurrences": [
+            {
+              "start_char": 1233,
+              "end_char": 1255,
+              "sentence_start": 1108,
+              "sentence_end": 1351,
+              "source_mention": "long-short-term memory"
+            }
+          ],
+          "boundary_notes": ""
+        },
+        {
+          "entity_type": "Method",
+          "mention": "LSTM",
+          "occurrences": [
+            {
+              "start_char": 1257,
+              "end_char": 1261,
+              "sentence_start": 1108,
+              "sentence_end": 1351,
+              "source_mention": "LSTM"
+            }
+          ],
+          "boundary_notes": ""
+        },
+        {
+          "entity_type": "Metric",
+          "mention": "accuracy",
+          "occurrences": [
+            {
+              "start_char": 1304,
+              "end_char": 1312,
+              "sentence_start": 1108,
+              "sentence_end": 1351,
+              "source_mention": "accuracy"
+            }
+          ],
+          "boundary_notes": ""
+        }
+      ],
+      "boundary_notes": ""
+    },
+    "02ee932f43fa1c8d9d07c325c1ced8d66b384b95:whitespace": {
+      "paper_id": "02ee932f43fa1c8d9d07c325c1ced8d66b384b95:whitespace",
+      "abstract_sha256": "bfdb7820090eda95c408faed779f7f3e25c1e378c884d8c9542d5f2bc4947061",
+      "reviewed": true,
+      "entities": [
+        {
+          "entity_type": "Method",
+          "mention": "EvoSuite",
+          "occurrences": [
+            {
+              "start_char": 1336,
+              "end_char": 1344,
+              "sentence_start": 1328,
+              "sentence_end": 1575,
+              "source_mention": "EvoSuite"
+            }
+          ],
+          "boundary_notes": ""
+        }
+      ],
+      "boundary_notes": ""
+    },
+    "02ee932f43fa1c8d9d07c325c1ced8d66b384b95:irrelevant_sentence": {
+      "paper_id": "02ee932f43fa1c8d9d07c325c1ced8d66b384b95:irrelevant_sentence",
+      "abstract_sha256": "417e8f24c9e987d7a6effd0bd978b901e371b9cfd9b8d8c57c85ca6bab40dbfd",
+      "reviewed": true,
+      "entities": [
+        {
+          "entity_type": "Method",
+          "mention": "EvoSuite",
+          "occurrences": [
+            {
+              "start_char": 1036,
+              "end_char": 1044,
+              "sentence_start": 1030,
+              "sentence_end": 1221,
+              "source_mention": "EvoSuite"
+            }
+          ],
+          "boundary_notes": ""
+        }
+      ],
+      "boundary_notes": ""
+    },
+    "02ee932f43fa1c8d9d07c325c1ced8d66b384b95:repeated_sentence": {
+      "paper_id": "02ee932f43fa1c8d9d07c325c1ced8d66b384b95:repeated_sentence",
+      "abstract_sha256": "caec9530054cb7b0b88b264ef68898000471418c7f2681acd3f8bb949cabdb7e",
+      "reviewed": true,
+      "entities": [
+        {
+          "entity_type": "Method",
+          "mention": "EvoSuite",
+          "occurrences": [
+            {
+              "start_char": 1036,
+              "end_char": 1044,
+              "sentence_start": 1030,
+              "sentence_end": 1221,
+              "source_mention": "EvoSuite"
+            }
+          ],
+          "boundary_notes": ""
+        }
+      ],
+      "boundary_notes": ""
+    },
+    "0418829aa773b9bd261ca6022bc03783b1a27ff5:whitespace": {
+      "paper_id": "0418829aa773b9bd261ca6022bc03783b1a27ff5:whitespace",
+      "abstract_sha256": "b86d54262e5d2db237ea35c23c7c6bb179baefa464532a62236a48bbf7fd7c69",
+      "reviewed": true,
+      "entities": [
+        {
+          "entity_type": "Method",
+          "mention": "multiple-searching genetic algorithm",
+          "occurrences": [
+            {
+              "start_char": 305,
+              "end_char": 345,
+              "sentence_start": 247,
+              "sentence_end": 397,
+              "source_mention": "multiple-searching \n genetic \n algorithm"
+            }
+          ],
+          "boundary_notes": ""
+        },
+        {
+          "entity_type": "Method",
+          "mention": "MSGA",
+          "occurrences": [
+            {
+              "start_char": 349,
+              "end_char": 353,
+              "sentence_start": 247,
+              "sentence_end": 397,
+              "source_mention": "MSGA"
+            }
+          ],
+          "boundary_notes": ""
+        },
+        {
+          "entity_type": "Metric",
+          "mention": "mutation score",
+          "occurrences": [
+            {
+              "start_char": 1097,
+              "end_char": 1113,
+              "sentence_start": 859,
+              "sentence_end": 1140,
+              "source_mention": "mutation \n score"
+            }
+          ],
+          "boundary_notes": ""
+        },
+        {
+          "entity_type": "Metric",
+          "mention": "coverage score",
+          "occurrences": [
+            {
+              "start_char": 1123,
+              "end_char": 1139,
+              "sentence_start": 859,
+              "sentence_end": 1140,
+              "source_mention": "coverage \n score"
+            }
+          ],
+          "boundary_notes": ""
+        },
+        {
+          "entity_type": "Method",
+          "mention": "EvoSuite",
+          "occurrences": [
+            {
+              "start_char": 900,
+              "end_char": 908,
+              "sentence_start": 859,
+              "sentence_end": 1140,
+              "source_mention": "EvoSuite"
+            }
+          ],
+          "boundary_notes": ""
+        }
+      ],
+      "boundary_notes": ""
+    },
+    "0418829aa773b9bd261ca6022bc03783b1a27ff5:irrelevant_sentence": {
+      "paper_id": "0418829aa773b9bd261ca6022bc03783b1a27ff5:irrelevant_sentence",
+      "abstract_sha256": "b2395f970e5991fbe6060ee5c473fc1abee8b5647396e402b2c67c816a95b6ca",
+      "reviewed": true,
+      "entities": [
+        {
+          "entity_type": "Method",
+          "mention": "multiple-searching genetic algorithm",
+          "occurrences": [
+            {
+              "start_char": 225,
+              "end_char": 261,
+              "sentence_start": 181,
+              "sentence_end": 301,
+              "source_mention": "multiple-searching genetic algorithm"
+            }
+          ],
+          "boundary_notes": ""
+        },
+        {
+          "entity_type": "Method",
+          "mention": "MSGA",
+          "occurrences": [
+            {
+              "start_char": 263,
+              "end_char": 267,
+              "sentence_start": 181,
+              "sentence_end": 301,
+              "source_mention": "MSGA"
+            }
+          ],
+          "boundary_notes": ""
+        },
+        {
+          "entity_type": "Metric",
+          "mention": "mutation score",
+          "occurrences": [
+            {
+              "start_char": 831,
+              "end_char": 845,
+              "sentence_start": 653,
+              "sentence_end": 866,
+              "source_mention": "mutation score"
+            }
+          ],
+          "boundary_notes": ""
+        },
+        {
+          "entity_type": "Metric",
+          "mention": "coverage score",
+          "occurrences": [
+            {
+              "start_char": 851,
+              "end_char": 865,
+              "sentence_start": 653,
+              "sentence_end": 866,
+              "source_mention": "coverage score"
+            }
+          ],
+          "boundary_notes": ""
+        },
+        {
+          "entity_type": "Method",
+          "mention": "EvoSuite",
+          "occurrences": [
+            {
+              "start_char": 682,
+              "end_char": 690,
+              "sentence_start": 653,
+              "sentence_end": 866,
+              "source_mention": "EvoSuite"
+            }
+          ],
+          "boundary_notes": ""
+        }
+      ],
+      "boundary_notes": ""
+    },
+    "0418829aa773b9bd261ca6022bc03783b1a27ff5:repeated_sentence": {
+      "paper_id": "0418829aa773b9bd261ca6022bc03783b1a27ff5:repeated_sentence",
+      "abstract_sha256": "249f295fbe964e154e617b03f3cb98e29f69018af6d6a88a67f49f2920ef5d55",
+      "reviewed": true,
+      "entities": [
+        {
+          "entity_type": "Method",
+          "mention": "multiple-searching genetic algorithm",
+          "occurrences": [
+            {
+              "start_char": 225,
+              "end_char": 261,
+              "sentence_start": 181,
+              "sentence_end": 301,
+              "source_mention": "multiple-searching genetic algorithm"
+            }
+          ],
+          "boundary_notes": ""
+        },
+        {
+          "entity_type": "Method",
+          "mention": "MSGA",
+          "occurrences": [
+            {
+              "start_char": 263,
+              "end_char": 267,
+              "sentence_start": 181,
+              "sentence_end": 301,
+              "source_mention": "MSGA"
+            }
+          ],
+          "boundary_notes": ""
+        },
+        {
+          "entity_type": "Metric",
+          "mention": "mutation score",
+          "occurrences": [
+            {
+              "start_char": 831,
+              "end_char": 845,
+              "sentence_start": 653,
+              "sentence_end": 866,
+              "source_mention": "mutation score"
+            }
+          ],
+          "boundary_notes": ""
+        },
+        {
+          "entity_type": "Metric",
+          "mention": "coverage score",
+          "occurrences": [
+            {
+              "start_char": 851,
+              "end_char": 865,
+              "sentence_start": 653,
+              "sentence_end": 866,
+              "source_mention": "coverage score"
+            }
+          ],
+          "boundary_notes": ""
+        },
+        {
+          "entity_type": "Method",
+          "mention": "EvoSuite",
+          "occurrences": [
+            {
+              "start_char": 682,
+              "end_char": 690,
+              "sentence_start": 653,
+              "sentence_end": 866,
+              "source_mention": "EvoSuite"
+            }
+          ],
+          "boundary_notes": ""
+        }
+      ],
+      "boundary_notes": ""
+    },
+    "0502a9dc7e0a3f0489146c94b8ce5eb38d04edc1:whitespace": {
+      "paper_id": "0502a9dc7e0a3f0489146c94b8ce5eb38d04edc1:whitespace",
+      "abstract_sha256": "739e29a83c4d040cdb3ceeb6952c944a7d897a19eda77d8cb53e106e72486c53",
+      "reviewed": true,
+      "entities": [
+        {
+          "entity_type": "Method",
+          "mention": "Naïve Bayes",
+          "occurrences": [
+            {
+              "start_char": 360,
+              "end_char": 373,
+              "sentence_start": 309,
+              "sentence_end": 413,
+              "source_mention": "Naïve \n Bayes"
+            }
+          ],
+          "boundary_notes": ""
+        },
+        {
+          "entity_type": "Method",
+          "mention": "NB",
+          "occurrences": [
+            {
+              "start_char": 377,
+              "end_char": 379,
+              "sentence_start": 309,
+              "sentence_end": 413,
+              "source_mention": "NB"
+            }
+          ],
+          "boundary_notes": ""
+        },
+        {
+          "entity_type": "Method",
+          "mention": "Decision Tree",
+          "occurrences": [
+            {
+              "start_char": 390,
+              "end_char": 405,
+              "sentence_start": 309,
+              "sentence_end": 413,
+              "source_mention": "Decision \n Tree"
+            }
+          ],
+          "boundary_notes": ""
+        },
+        {
+          "entity_type": "Method",
+          "mention": "DT",
+          "occurrences": [
+            {
+              "start_char": 409,
+              "end_char": 411,
+              "sentence_start": 309,
+              "sentence_end": 413,
+              "source_mention": "DT"
+            }
+          ],
+          "boundary_notes": ""
+        },
+        {
+          "entity_type": "Method",
+          "mention": "hybrid binary whale optimization algorithm",
+          "occurrences": [
+            {
+              "start_char": 530,
+              "end_char": 580,
+              "sentence_start": 416,
+              "sentence_end": 697,
+              "source_mention": "hybrid \n binary \n whale \n optimization \n algorithm"
+            }
+          ],
+          "boundary_notes": ""
+        },
+        {
+          "entity_type": "Metric",
+          "mention": "error rate",
+          "occurrences": [
+            {
+              "start_char": 904,
+              "end_char": 916,
+              "sentence_start": 782,
+              "sentence_end": 971,
+              "source_mention": "error \n rate"
+            }
+          ],
+          "boundary_notes": ""
+        },
+        {
+          "entity_type": "Metric",
+          "mention": "prediction accuracy",
+          "occurrences": [
+            {
+              "start_char": 949,
+              "end_char": 970,
+              "sentence_start": 782,
+              "sentence_end": 971,
+              "source_mention": "prediction \n accuracy"
+            }
+          ],
+          "boundary_notes": ""
+        },
+        {
+          "entity_type": "Method",
+          "mention": "random forest",
+          "occurrences": [
+            {
+              "start_char": 334,
+              "end_char": 349,
+              "sentence_start": 309,
+              "sentence_end": 413,
+              "source_mention": "random \n forest"
+            }
+          ],
+          "boundary_notes": ""
+        },
+        {
+          "entity_type": "Method",
+          "mention": "RF",
+          "occurrences": [
+            {
+              "start_char": 353,
+              "end_char": 355,
+              "sentence_start": 309,
+              "sentence_end": 413,
+              "source_mention": "RF"
+            }
+          ],
+          "boundary_notes": ""
+        }
+      ],
+      "boundary_notes": ""
+    },
+    "0502a9dc7e0a3f0489146c94b8ce5eb38d04edc1:irrelevant_sentence": {
+      "paper_id": "0502a9dc7e0a3f0489146c94b8ce5eb38d04edc1:irrelevant_sentence",
+      "abstract_sha256": "1f1882c204440e23040c18b5a66214c3b7f837b7455b3f7ea1ce5c017dca07d9",
+      "reviewed": true,
+      "entities": [
+        {
+          "entity_type": "Method",
+          "mention": "Naïve Bayes",
+          "occurrences": [
+            {
+              "start_char": 274,
+              "end_char": 285,
+              "sentence_start": 235,
+              "sentence_end": 315,
+              "source_mention": "Naïve Bayes"
+            }
+          ],
+          "boundary_notes": ""
+        },
+        {
+          "entity_type": "Method",
+          "mention": "NB",
+          "occurrences": [
+            {
+              "start_char": 287,
+              "end_char": 289,
+              "sentence_start": 235,
+              "sentence_end": 315,
+              "source_mention": "NB"
+            }
+          ],
+          "boundary_notes": ""
+        },
+        {
+          "entity_type": "Method",
+          "mention": "Decision Tree",
+          "occurrences": [
+            {
+              "start_char": 296,
+              "end_char": 309,
+              "sentence_start": 235,
+              "sentence_end": 315,
+              "source_mention": "Decision Tree"
+            }
+          ],
+          "boundary_notes": ""
+        },
+        {
+          "entity_type": "Method",
+          "mention": "DT",
+          "occurrences": [
+            {
+              "start_char": 311,
+              "end_char": 313,
+              "sentence_start": 235,
+              "sentence_end": 315,
+              "source_mention": "DT"
+            }
+          ],
+          "boundary_notes": ""
+        },
+        {
+          "entity_type": "Method",
+          "mention": "hybrid binary whale optimization algorithm",
+          "occurrences": [
+            {
+              "start_char": 400,
+              "end_char": 442,
+              "sentence_start": 316,
+              "sentence_end": 535,
+              "source_mention": "hybrid binary whale optimization algorithm"
+            }
+          ],
+          "boundary_notes": ""
+        },
+        {
+          "entity_type": "Metric",
+          "mention": "error rate",
+          "occurrences": [
+            {
+              "start_char": 690,
+              "end_char": 700,
+              "sentence_start": 600,
+              "sentence_end": 745,
+              "source_mention": "error rate"
+            }
+          ],
+          "boundary_notes": ""
+        },
+        {
+          "entity_type": "Metric",
+          "mention": "prediction accuracy",
+          "occurrences": [
+            {
+              "start_char": 725,
+              "end_char": 744,
+              "sentence_start": 600,
+              "sentence_end": 745,
+              "source_mention": "prediction accuracy"
+            }
+          ],
+          "boundary_notes": ""
+        },
+        {
+          "entity_type": "Method",
+          "mention": "random forest",
+          "occurrences": [
+            {
+              "start_char": 254,
+              "end_char": 267,
+              "sentence_start": 235,
+              "sentence_end": 315,
+              "source_mention": "random forest"
+            }
+          ],
+          "boundary_notes": ""
+        },
+        {
+          "entity_type": "Method",
+          "mention": "RF",
+          "occurrences": [
+            {
+              "start_char": 269,
+              "end_char": 271,
+              "sentence_start": 235,
+              "sentence_end": 315,
+              "source_mention": "RF"
+            }
+          ],
+          "boundary_notes": ""
+        }
+      ],
+      "boundary_notes": ""
+    },
+    "0502a9dc7e0a3f0489146c94b8ce5eb38d04edc1:repeated_sentence": {
+      "paper_id": "0502a9dc7e0a3f0489146c94b8ce5eb38d04edc1:repeated_sentence",
+      "abstract_sha256": "ff4a668e0990f8009e51f85150f9c8f384f0daf8613a9d417604be778ff5029e",
+      "reviewed": true,
+      "entities": [
+        {
+          "entity_type": "Method",
+          "mention": "Naïve Bayes",
+          "occurrences": [
+            {
+              "start_char": 274,
+              "end_char": 285,
+              "sentence_start": 235,
+              "sentence_end": 315,
+              "source_mention": "Naïve Bayes"
+            }
+          ],
+          "boundary_notes": ""
+        },
+        {
+          "entity_type": "Method",
+          "mention": "NB",
+          "occurrences": [
+            {
+              "start_char": 287,
+              "end_char": 289,
+              "sentence_start": 235,
+              "sentence_end": 315,
+              "source_mention": "NB"
+            }
+          ],
+          "boundary_notes": ""
+        },
+        {
+          "entity_type": "Method",
+          "mention": "Decision Tree",
+          "occurrences": [
+            {
+              "start_char": 296,
+              "end_char": 309,
+              "sentence_start": 235,
+              "sentence_end": 315,
+              "source_mention": "Decision Tree"
+            }
+          ],
+          "boundary_notes": ""
+        },
+        {
+          "entity_type": "Method",
+          "mention": "DT",
+          "occurrences": [
+            {
+              "start_char": 311,
+              "end_char": 313,
+              "sentence_start": 235,
+              "sentence_end": 315,
+              "source_mention": "DT"
+            }
+          ],
+          "boundary_notes": ""
+        },
+        {
+          "entity_type": "Method",
+          "mention": "hybrid binary whale optimization algorithm",
+          "occurrences": [
+            {
+              "start_char": 400,
+              "end_char": 442,
+              "sentence_start": 316,
+              "sentence_end": 535,
+              "source_mention": "hybrid binary whale optimization algorithm"
+            }
+          ],
+          "boundary_notes": ""
+        },
+        {
+          "entity_type": "Metric",
+          "mention": "error rate",
+          "occurrences": [
+            {
+              "start_char": 690,
+              "end_char": 700,
+              "sentence_start": 600,
+              "sentence_end": 745,
+              "source_mention": "error rate"
+            }
+          ],
+          "boundary_notes": ""
+        },
+        {
+          "entity_type": "Metric",
+          "mention": "prediction accuracy",
+          "occurrences": [
+            {
+              "start_char": 725,
+              "end_char": 744,
+              "sentence_start": 600,
+              "sentence_end": 745,
+              "source_mention": "prediction accuracy"
+            }
+          ],
+          "boundary_notes": ""
+        },
+        {
+          "entity_type": "Method",
+          "mention": "random forest",
+          "occurrences": [
+            {
+              "start_char": 254,
+              "end_char": 267,
+              "sentence_start": 235,
+              "sentence_end": 315,
+              "source_mention": "random forest"
+            }
+          ],
+          "boundary_notes": ""
+        },
+        {
+          "entity_type": "Method",
+          "mention": "RF",
+          "occurrences": [
+            {
+              "start_char": 269,
+              "end_char": 271,
+              "sentence_start": 235,
+              "sentence_end": 315,
+              "source_mention": "RF"
+            }
+          ],
+          "boundary_notes": ""
+        }
+      ],
+      "boundary_notes": ""
+    },
+    "050d4025dd2b02fa7e1a4f07075800642cc39986:whitespace": {
+      "paper_id": "050d4025dd2b02fa7e1a4f07075800642cc39986:whitespace",
+      "abstract_sha256": "c534b4d17c309ce500a9c926a1a778eff32f36aff192d71a744e1f7e843e17e8",
+      "reviewed": true,
+      "entities": [
+        {
+          "entity_type": "Method",
+          "mention": "CEMENT",
+          "occurrences": [
+            {
+              "start_char": 620,
+              "end_char": 626,
+              "sentence_start": 594,
+              "sentence_end": 766,
+              "source_mention": "CEMENT"
+            }
+          ],
+          "boundary_notes": ""
+        },
+        {
+          "entity_type": "Method",
+          "mention": "IRFL",
+          "occurrences": [
+            {
+              "start_char": 1312,
+              "end_char": 1316,
+              "sentence_start": 1105,
+              "sentence_end": 1329,
+              "source_mention": "IRFL"
+            }
+          ],
+          "boundary_notes": ""
+        },
+        {
+          "entity_type": "Method",
+          "mention": "Information Retrieval-based Fault Localization",
+          "occurrences": [
+            {
+              "start_char": 1256,
+              "end_char": 1308,
+              "sentence_start": 1105,
+              "sentence_end": 1329,
+              "source_mention": "Information \n Retrieval-based \n Fault \n Localization"
+            }
+          ],
+          "boundary_notes": ""
+        }
+      ],
+      "boundary_notes": ""
+    },
+    "050d4025dd2b02fa7e1a4f07075800642cc39986:irrelevant_sentence": {
+      "paper_id": "050d4025dd2b02fa7e1a4f07075800642cc39986:irrelevant_sentence",
+      "abstract_sha256": "6048f320dac356c8aa11b239381d8592345242d4db08220c2ff086c15b3aa912",
+      "reviewed": true,
+      "entities": [
+        {
+          "entity_type": "Method",
+          "mention": "CEMENT",
+          "occurrences": [
+            {
+              "start_char": 488,
+              "end_char": 494,
+              "sentence_start": 468,
+              "sentence_end": 604,
+              "source_mention": "CEMENT"
+            }
+          ],
+          "boundary_notes": ""
+        },
+        {
+          "entity_type": "Method",
+          "mention": "IRFL",
+          "occurrences": [
+            {
+              "start_char": 1024,
+              "end_char": 1028,
+              "sentence_start": 861,
+              "sentence_end": 1039,
+              "source_mention": "IRFL"
+            }
+          ],
+          "boundary_notes": ""
+        },
+        {
+          "entity_type": "Method",
+          "mention": "Information Retrieval-based Fault Localization",
+          "occurrences": [
+            {
+              "start_char": 976,
+              "end_char": 1022,
+              "sentence_start": 861,
+              "sentence_end": 1039,
+              "source_mention": "Information Retrieval-based Fault Localization"
+            }
+          ],
+          "boundary_notes": ""
+        }
+      ],
+      "boundary_notes": ""
+    },
+    "050d4025dd2b02fa7e1a4f07075800642cc39986:repeated_sentence": {
+      "paper_id": "050d4025dd2b02fa7e1a4f07075800642cc39986:repeated_sentence",
+      "abstract_sha256": "9d7c63d4dd88e3e85252e8e3784a7519322d1f2c7483099d1b2e175a51af324c",
+      "reviewed": true,
+      "entities": [
+        {
+          "entity_type": "Method",
+          "mention": "CEMENT",
+          "occurrences": [
+            {
+              "start_char": 488,
+              "end_char": 494,
+              "sentence_start": 468,
+              "sentence_end": 604,
+              "source_mention": "CEMENT"
+            }
+          ],
+          "boundary_notes": ""
+        },
+        {
+          "entity_type": "Method",
+          "mention": "IRFL",
+          "occurrences": [
+            {
+              "start_char": 1024,
+              "end_char": 1028,
+              "sentence_start": 861,
+              "sentence_end": 1039,
+              "source_mention": "IRFL"
+            }
+          ],
+          "boundary_notes": ""
+        },
+        {
+          "entity_type": "Method",
+          "mention": "Information Retrieval-based Fault Localization",
+          "occurrences": [
+            {
+              "start_char": 976,
+              "end_char": 1022,
+              "sentence_start": 861,
+              "sentence_end": 1039,
+              "source_mention": "Information Retrieval-based Fault Localization"
+            }
+          ],
+          "boundary_notes": ""
+        }
+      ],
+      "boundary_notes": ""
+    },
+    "05730a1a2641070cb406823cbb8f55fc41a033ad:whitespace": {
+      "paper_id": "05730a1a2641070cb406823cbb8f55fc41a033ad:whitespace",
+      "abstract_sha256": "c39451058b5c436d76bd50e186b94e2a3641ac3312f9c22c6bff81217cbd6700",
+      "reviewed": true,
+      "entities": [
+        {
+          "entity_type": "Metric",
+          "mention": "accuracy",
+          "occurrences": [
+            {
+              "start_char": 1475,
+              "end_char": 1483,
+              "sentence_start": 1038,
+              "sentence_end": 1542,
+              "source_mention": "accuracy"
+            }
+          ],
+          "boundary_notes": ""
+        },
+        {
+          "entity_type": "Metric",
+          "mention": "precision",
+          "occurrences": [
+            {
+              "start_char": 1487,
+              "end_char": 1496,
+              "sentence_start": 1038,
+              "sentence_end": 1542,
+              "source_mention": "precision"
+            }
+          ],
+          "boundary_notes": ""
+        },
+        {
+          "entity_type": "Metric",
+          "mention": "recall",
+          "occurrences": [
+            {
+              "start_char": 1500,
+              "end_char": 1506,
+              "sentence_start": 1038,
+              "sentence_end": 1542,
+              "source_mention": "recall"
+            }
+          ],
+          "boundary_notes": ""
+        },
+        {
+          "entity_type": "Metric",
+          "mention": "area under the curve",
+          "occurrences": [
+            {
+              "start_char": 1515,
+              "end_char": 1541,
+              "sentence_start": 1038,
+              "sentence_end": 1542,
+              "source_mention": "area \n under \n the \n curve"
+            }
+          ],
+          "boundary_notes": ""
+        }
+      ],
+      "boundary_notes": ""
+    },
+    "05730a1a2641070cb406823cbb8f55fc41a033ad:irrelevant_sentence": {
+      "paper_id": "05730a1a2641070cb406823cbb8f55fc41a033ad:irrelevant_sentence",
+      "abstract_sha256": "e4623b0defd660dfc8e91ac576dfab7c14c5f7e267ec51eba608be29a92947df",
+      "reviewed": true,
+      "entities": [
+        {
+          "entity_type": "Metric",
+          "mention": "accuracy",
+          "occurrences": [
+            {
+              "start_char": 1139,
+              "end_char": 1147,
+              "sentence_start": 800,
+              "sentence_end": 1192,
+              "source_mention": "accuracy"
+            }
+          ],
+          "boundary_notes": ""
+        },
+        {
+          "entity_type": "Metric",
+          "mention": "precision",
+          "occurrences": [
+            {
+              "start_char": 1149,
+              "end_char": 1158,
+              "sentence_start": 800,
+              "sentence_end": 1192,
+              "source_mention": "precision"
+            }
+          ],
+          "boundary_notes": ""
+        },
+        {
+          "entity_type": "Metric",
+          "mention": "recall",
+          "occurrences": [
+            {
+              "start_char": 1160,
+              "end_char": 1166,
+              "sentence_start": 800,
+              "sentence_end": 1192,
+              "source_mention": "recall"
+            }
+          ],
+          "boundary_notes": ""
+        },
+        {
+          "entity_type": "Metric",
+          "mention": "area under the curve",
+          "occurrences": [
+            {
+              "start_char": 1171,
+              "end_char": 1191,
+              "sentence_start": 800,
+              "sentence_end": 1192,
+              "source_mention": "area under the curve"
+            }
+          ],
+          "boundary_notes": ""
+        }
+      ],
+      "boundary_notes": ""
+    },
+    "05730a1a2641070cb406823cbb8f55fc41a033ad:repeated_sentence": {
+      "paper_id": "05730a1a2641070cb406823cbb8f55fc41a033ad:repeated_sentence",
+      "abstract_sha256": "3d630a226f381e58859fc4540bbf4f780c2b203ca281a97ecd61761d55724978",
+      "reviewed": true,
+      "entities": [
+        {
+          "entity_type": "Metric",
+          "mention": "accuracy",
+          "occurrences": [
+            {
+              "start_char": 1139,
+              "end_char": 1147,
+              "sentence_start": 800,
+              "sentence_end": 1192,
+              "source_mention": "accuracy"
+            }
+          ],
+          "boundary_notes": ""
+        },
+        {
+          "entity_type": "Metric",
+          "mention": "precision",
+          "occurrences": [
+            {
+              "start_char": 1149,
+              "end_char": 1158,
+              "sentence_start": 800,
+              "sentence_end": 1192,
+              "source_mention": "precision"
+            }
+          ],
+          "boundary_notes": ""
+        },
+        {
+          "entity_type": "Metric",
+          "mention": "recall",
+          "occurrences": [
+            {
+              "start_char": 1160,
+              "end_char": 1166,
+              "sentence_start": 800,
+              "sentence_end": 1192,
+              "source_mention": "recall"
+            }
+          ],
+          "boundary_notes": ""
+        },
+        {
+          "entity_type": "Metric",
+          "mention": "area under the curve",
+          "occurrences": [
+            {
+              "start_char": 1171,
+              "end_char": 1191,
+              "sentence_start": 800,
+              "sentence_end": 1192,
+              "source_mention": "area under the curve"
+            }
+          ],
+          "boundary_notes": ""
+        }
+      ],
+      "boundary_notes": ""
+    },
+    "05b018c7c34866d41ef62fb20f71cc1ce20d788c:whitespace": {
+      "paper_id": "05b018c7c34866d41ef62fb20f71cc1ce20d788c:whitespace",
+      "abstract_sha256": "1075f099f3e7e42a116cd9d3c0973b1d4d5c1dddbc59e24061a51e189b671abc",
+      "reviewed": true,
+      "entities": [
+        {
+          "entity_type": "Method",
+          "mention": "FPA-Debug",
+          "occurrences": [
+            {
+              "start_char": 921,
+              "end_char": 930,
+              "sentence_start": 781,
+              "sentence_end": 975,
+              "source_mention": "FPA-Debug"
+            }
+          ],
+          "boundary_notes": ""
+        },
+        {
+          "entity_type": "Dataset",
+          "mention": "Siemens",
+          "occurrences": [
+            {
+              "start_char": 1558,
+              "end_char": 1565,
+              "sentence_start": 1493,
+              "sentence_end": 1638,
+              "source_mention": "Siemens"
+            }
+          ],
+          "boundary_notes": ""
+        },
+        {
+          "entity_type": "Method",
+          "mention": "elastic net regression",
+          "occurrences": [
+            {
+              "start_char": 882,
+              "end_char": 908,
+              "sentence_start": 781,
+              "sentence_end": 975,
+              "source_mention": "elastic \n net \n regression"
+            }
+          ],
+          "boundary_notes": ""
+        }
+      ],
+      "boundary_notes": ""
+    },
+    "05b018c7c34866d41ef62fb20f71cc1ce20d788c:irrelevant_sentence": {
+      "paper_id": "05b018c7c34866d41ef62fb20f71cc1ce20d788c:irrelevant_sentence",
+      "abstract_sha256": "d69cd2e94b961d959e238134512b4cb6146edd2c70ae1f159e223f336d1fc2aa",
+      "reviewed": true,
+      "entities": [
+        {
+          "entity_type": "Method",
+          "mention": "FPA-Debug",
+          "occurrences": [
+            {
+              "start_char": 719,
+              "end_char": 728,
+              "sentence_start": 609,
+              "sentence_end": 761,
+              "source_mention": "FPA-Debug"
+            }
+          ],
+          "boundary_notes": ""
+        },
+        {
+          "entity_type": "Dataset",
+          "mention": "Siemens",
+          "occurrences": [
+            {
+              "start_char": 1224,
+              "end_char": 1231,
+              "sentence_start": 1173,
+              "sentence_end": 1288,
+              "source_mention": "Siemens"
+            }
+          ],
+          "boundary_notes": ""
+        },
+        {
+          "entity_type": "Method",
+          "mention": "elastic net regression",
+          "occurrences": [
+            {
+              "start_char": 688,
+              "end_char": 710,
+              "sentence_start": 609,
+              "sentence_end": 761,
+              "source_mention": "elastic net regression"
+            }
+          ],
+          "boundary_notes": ""
+        }
+      ],
+      "boundary_notes": ""
+    },
+    "05b018c7c34866d41ef62fb20f71cc1ce20d788c:repeated_sentence": {
+      "paper_id": "05b018c7c34866d41ef62fb20f71cc1ce20d788c:repeated_sentence",
+      "abstract_sha256": "d9edb1b5c8ad8666eac6462607c20682251eb976bd3776796a5d80f31b6eb9be",
+      "reviewed": true,
+      "entities": [
+        {
+          "entity_type": "Method",
+          "mention": "FPA-Debug",
+          "occurrences": [
+            {
+              "start_char": 719,
+              "end_char": 728,
+              "sentence_start": 609,
+              "sentence_end": 761,
+              "source_mention": "FPA-Debug"
+            }
+          ],
+          "boundary_notes": ""
+        },
+        {
+          "entity_type": "Dataset",
+          "mention": "Siemens",
+          "occurrences": [
+            {
+              "start_char": 1224,
+              "end_char": 1231,
+              "sentence_start": 1173,
+              "sentence_end": 1288,
+              "source_mention": "Siemens"
+            }
+          ],
+          "boundary_notes": ""
+        },
+        {
+          "entity_type": "Method",
+          "mention": "elastic net regression",
+          "occurrences": [
+            {
+              "start_char": 688,
+              "end_char": 710,
+              "sentence_start": 609,
+              "sentence_end": 761,
+              "source_mention": "elastic net regression"
+            }
+          ],
+          "boundary_notes": ""
+        }
+      ],
+      "boundary_notes": ""
+    }
+  },
+  "reviewer": "annotator_1",
+  "review_date": "2026-11-21",
+  "review_sha256": "b9764ede9fab4a5d508a534ecb6313ccc89b76ca4ccb22b08a308ee0d62b8e54"
+}

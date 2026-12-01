@@ -1,0 +1,31 @@
+{
+  "total": 3,
+  "offset": 0,
+  "next": 2,
+  "data": [
+    {
+      "paperId": "S2-1",
+      "title": "Scientific Knowledge Graph Construction",
+      "abstract": "We construct a scientific knowledge graph.",
+      "year": 2024,
+      "externalIds": {"DOI": "10.1000/s2-1", "ArXiv": "2401.00001"},
+      "url": "https://www.semanticscholar.org/paper/S2-1"
+    },
+    {
+      "paperId": "S2-2",
+      "title": "Evidence-Grounded Literature Mining",
+      "abstract": "We mine evidence from research literature.",
+      "year": 2023,
+      "externalIds": {"DOI": "10.1000/s2-2"},
+      "url": "https://www.semanticscholar.org/paper/S2-2"
+    },
+    {
+      "paperId": "S2-3",
+      "title": "Metadata Only Record",
+      "abstract": null,
+      "year": 2022,
+      "externalIds": {},
+      "url": "https://www.semanticscholar.org/paper/S2-3"
+    }
+  ]
+}

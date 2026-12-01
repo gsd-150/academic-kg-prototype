@@ -1,0 +1,751 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>词表候选复核 · Academic KG</title>
+  <style>
+    :root { color-scheme: light; font-family: system-ui, "Microsoft YaHei", sans-serif; color: #1c2a24; background: #f3f5f1; }
+    * { box-sizing: border-box; }
+    [hidden] { display: none !important; }
+    body { margin: 0; }
+    button, input, textarea { font: inherit; }
+    button { cursor: pointer; color: inherit; background: #fff; border: 1px solid #cad5cc; border-radius: .55rem; padding: .55rem .8rem; }
+    button:hover:not(:disabled) { background: #eaf1eb; }
+    button:focus-visible, input:focus-visible, textarea:focus-visible { outline: 3px solid #5a947c; outline-offset: 2px; }
+    button:disabled { cursor: default; opacity: .48; }
+    .shell { max-width: 74rem; margin: 0 auto; padding: clamp(1rem, 3vw, 2.75rem); }
+    header { display: flex; align-items: flex-end; flex-wrap: wrap; justify-content: space-between; gap: 1rem; border-bottom: 1px solid #d3ddd4; padding-bottom: 1.35rem; }
+    h1, h2, p { margin: 0; }
+    h1 { font-size: clamp(1.6rem, 4vw, 2.4rem); letter-spacing: -.03em; }
+    header p, .muted { color: #445b4b; }
+    header p { margin-top: .4rem; }
+    .actions, .choices, .navigation, .filters, .quick-notes { display: flex; flex-wrap: wrap; gap: .55rem; align-items: center; }
+    .primary { background: #235b46; color: #fff; border-color: #235b46; }
+    .primary:hover:not(:disabled) { background: #184637; }
+    #status { min-height: 1.5rem; margin: .65rem 0; color: #445b4b; font-size: .9rem; }
+    #status[data-error="true"] { color: #982c2b; }
+    #workspace { display: grid; grid-template-columns: minmax(14rem, .95fr) minmax(0, 3fr); gap: 1rem; align-items: start; }
+    .panel { padding: clamp(.9rem, 2.4vw, 1.5rem); border: 1px solid #d3ddd4; border-radius: .8rem; background: #fff; }
+    .guide { margin-bottom: 1rem; padding: .85rem 1.15rem; background: #f8faf7; }
+    .guide summary { cursor: pointer; font-weight: 700; color: #235b46; }
+    .guide-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr)); gap: .85rem 1.25rem; margin-top: .75rem; font-size: .9rem; line-height: 1.55; }
+    .guide h3 { margin: 0 0 .35rem; font-size: .88rem; color: #235b46; }
+    .guide ul { margin: 0; padding-left: 1.15rem; }
+    .guide li + li { margin-top: .3rem; }
+    .guide code { background: #eaf1eb; padding: .05rem .3rem; border-radius: .25rem; font-size: .85em; }
+    #summary { margin-bottom: 1rem; }
+    .summary-line { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: .75rem; }
+    .summary-line h2 { font-size: .83rem; color: #445b4b; margin-bottom: .25rem; }
+    #precision { color: #235b46; font-size: 1.24rem; font-weight: 700; }
+    .filters button[aria-pressed="true"] { background: #edf4ef; border-color: #5b8970; font-weight: 700; }
+    #summary details { margin-top: .8rem; }
+    #summary summary { cursor: pointer; width: fit-content; color: #445b4b; font-size: .9rem; }
+    #summary table { width: 100%; max-width: 36rem; border-collapse: collapse; margin-top: .55rem; font-size: .88rem; }
+    #summary th, #summary td { padding: .36rem .32rem; border-bottom: 1px solid #dce5da; text-align: right; }
+    #summary th:first-child { text-align: left; }
+    #progress { font-weight: 700; color: #235b46; font-variant-numeric: tabular-nums; }
+    .warn-hint { margin-top: .45rem; padding: .45rem .6rem; border-radius: .45rem; background: #fbefd3; color: #63400e; font-size: .84rem; }
+    .reviewer { display: block; margin-top: .8rem; font-size: .9rem; }
+    input:not([type="file"]):not([type="checkbox"]), textarea { width: 100%; border: 1px solid #cad5cc; border-radius: .45rem; color: inherit; background: #fbfcfa; padding: .5rem .65rem; }
+    .reviewer input { margin-top: .3rem; }
+    #queue { display: grid; gap: .35rem; margin-top: .85rem; max-height: 58vh; overflow: auto; }
+    .paper-divider { margin-top: .45rem; padding: .22rem .45rem; font-size: .76rem; font-weight: 700; color: #386450; background: #eef4ef; border-radius: .35rem; }
+    .paper-divider:first-child { margin-top: 0; }
+    #queue button { padding: .45rem .55rem; text-align: left; width: 100%; display: grid; grid-template-columns: 2.3rem minmax(0, 1fr); gap: .15rem .4rem; border-color: transparent; }
+    #queue button[aria-current="true"] { background: #edf4ef; border-color: #bad0c0; }
+    #queue .identifier { font-size: .78rem; color: #445b4b; font-variant-numeric: tabular-nums; }
+    #queue small { grid-column: 2; color: #445b4b; }
+    #queue .term, #mention, #abstract, #evidence { overflow-wrap: anywhere; }
+    .paper-meta { color: #445b4b; font-size: .84rem; margin-bottom: .35rem; font-variant-numeric: tabular-nums; }
+    .candidate-meta { color: #386450; font-size: .87rem; font-weight: 700; margin-bottom: .32rem; }
+    #submitted { color: #63400e; margin-top: .45rem; font-size: .9rem; }
+    #mention { font-size: clamp(1.35rem, 3.3vw, 2rem); }
+    .abstract { margin: 1rem 0; padding: 1rem; background: #f6f8f4; border: 1px solid #dce5da; border-radius: .6rem; }
+    .section-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .4rem; margin-bottom: .48rem; }
+    .abstract h3 { margin: 0; font-size: .92rem; color: #445b4b; }
+    .badge { display: inline-block; padding: .14rem .48rem; border-radius: .35rem; font-size: .78rem; background: #fbefd3; color: #63400e; }
+    #abstract, #evidence { margin: 0; font-family: Georgia, serif; font-size: 1.03rem; line-height: 1.7; white-space: pre-wrap; }
+    mark { background: #ffeaa2; color: inherit; border-radius: .2em; }
+    .evidence-quote { background: #dfefe5; border-bottom: 2px solid #5b8970; border-radius: .2em; padding: .04em 0; }
+    .evidence-quote mark { background: #ffd86b; }
+    .choices button[aria-pressed="true"] { font-weight: 700; border-color: #5b8970; background: #dcebe1; }
+    .choices button[data-verdict="reject"][aria-pressed="true"] { background: #fae7e5; border-color: #b66b65; }
+    .choices button[data-verdict="unsure"][aria-pressed="true"] { background: #fbefd3; border-color: #a5874e; }
+    .choices #mark-tentative { background: #fbf8ee; border-color: #c8b282; color: #63400e; }
+    .choices #mark-tentative:hover:not(:disabled) { background: #f5ebd1; }
+    .quick-notes { margin-top: .75rem; }
+    .quick-notes button { font-size: .82rem; padding: .34rem .62rem; background: #f6f8f4; }
+    .notes { display: block; margin-top: .75rem; font-size: .9rem; }
+    textarea { display: block; margin-top: .35rem; resize: vertical; }
+    .navigation { border-top: 1px solid #e0e8e0; margin-top: 1rem; padding-top: .85rem; }
+    .auto-next { display: inline-flex; align-items: center; gap: .35rem; font-size: .86rem; color: #445b4b; margin-left: auto; cursor: pointer; }
+    .shortcuts { margin-top: .65rem; font-size: .8rem; }
+    @media (max-width: 720px) { #workspace { grid-template-columns: 1fr; } #queue { max-height: 11rem; } .auto-next { margin-left: 0; } }
+    body {
+      background-color: #f4f7fb;
+      background-image: linear-gradient(#2856850c 1px, transparent 1px),
+                        linear-gradient(90deg, #2856850c 1px, transparent 1px);
+      background-size: 24px 24px;
+    }
+    #workspace { gap: 20px; }
+    #workspace main.panel { border: 1px dashed #829bb5; padding: clamp(18px, 3.4vw, 36px); }
+    #workspace .notes { display: block; margin-block: 1.2rem 1rem; color: #183652; }
+    #notes {
+      min-height: 280px;
+      field-sizing: content;
+      padding: 16px 18px;
+      line-height: 1.7;
+      font-size: 1rem;
+      border-color: #a1b5c9;
+      background: #fcfdff;
+    }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <header>
+      <div>
+        <h1 id="page-title">词表候选复核</h1>
+        <p id="instructions">对照摘要，判断候选类型和原文选区。</p>
+      </div>
+      <div class="actions">
+        <button id="choose-cases" type="button">导入候选 JSON</button>
+        <button id="choose-review" type="button" disabled>导入复核记录</button>
+        <button id="download" type="button" class="primary" disabled>导出复核记录</button>
+      </div>
+      <input id="case-file" type="file" accept=".json,application/json" hidden>
+      <input id="review-file" type="file" accept=".json,application/json" hidden>
+    </header>
+    <p id="status" role="status" aria-live="polite"></p>
+    <details class="panel guide" id="evidence-guide" hidden>
+      <summary>判定规则速查（总则 · 四轴快筛 · R/M/D/S 细则与记录规范）</summary>
+      <div class="guide-grid">
+        <div>
+          <h3>总则 &amp; 四轴快筛（任一不过即不支持；仅 Q 不足先记待定）</h3>
+          <ul>
+            <li><strong>只判句内证据</strong>：仅看当前候选引文句（含信息完整的短引文），不用前后句、不靠常识脑补；摘要仅核对引文位置。</li>
+            <li><strong>N 名称完整</strong>：须连续完整；残缺定语、多余尾词、括号合并、并列合框、纯数值均不过。</li>
+            <li><strong>T 类型可辨</strong>：句内用法支撑类型（不要求显式类型词，如 <code>evaluate using F1</code> 支持 <code>Metric</code>）；任务/族名/路线/协议/训练配置/形式化模型表示/规模不过。</li>
+            <li><strong>R 有效提及</strong>：须指向具体具名实体，排除无具名指称的泛称。</li>
+            <li><strong>Q 句内自足</strong>：句中有动作、性能对比或属性陈述即通过；引文无连续名称 → 不支持；仅出现在清单且无任何使用线索 → 先记 <strong>待定</strong>（备注：<code>缺用途线索</code>）。</li>
+            <li><strong>记录三要素</strong>：判定落点（如 <code>R5</code>/<code>M1②</code>/<code>D2</code>/<code>S3</code>）、依据原文短语、待定时缺什么信息。</li>
+          </ul>
+        </div>
+        <div>
+          <h3>Method（R1–R9）</h3>
+          <ul>
+            <li><strong>R1 具名专名</strong>：具名算法/模型/方法/工具 → 支持；普通名词短语/泛称 → 不支持。</li>
+            <li><strong>R2 兄弟项</strong>：同句与具体方法/工具并列可替换（含 <code>such as/e.g.</code> 列举具名方法）→ 支持。</li>
+            <li><strong>R3 参数</strong>：含未绑定泛化参数定义（如 <code>t</code> 交互强度）→ 技术族，不支持。</li>
+            <li><strong>R4 个体位</strong>：作主/宾语执行步骤或被回指 → 支持；仅作残缺定语（<code>coverage-based</code>）或泛称背景 → 不支持。</li>
+            <li><strong>R5/R6/R7 族与路线</strong>：任务名、族名（<code>SBFL/MBFL/combinatorial testing</code>）与宽泛路线（符号执行/随机测试/对比学习/GNN/ICL 等）→ 不支持；作者具名化变体（<code>Neural-MBFL/TRFL</code>）→ 支持。</li>
+            <li><strong>R8 组件两步（做法 vs 东西）</strong>：被比较的<strong>做法（procedure）</strong>可算，<strong>东西（artifact）</strong>不算。①硬排除：评估协议/统计检验（CV/Wilcoxon）、实验产物（FOMs/HOMs/测试套件）、形式化模型表示（状态机/EFSM）、训练配置与纯数学概念；②其余组件看引文句内是否作为独立具名做法被提出/采用/执行/并列比较（附带构件如 <code>attention mechanism</code> 不支持）。</li>
+            <li><strong>R9 泛称尾词</strong>：删掉尾词后仍是同一指称 → 过宽不支持（如 <code>random forest model</code>/<code>TrustRank algorithm</code>）；尾词在官方全称内、删掉后不再是该算法名 → 保留支持（如 <code>Flower Pollination Algorithm</code>）。</li>
+          </ul>
+        </div>
+        <div>
+          <h3>Metric（M1–M4）&amp; Dataset（D1–D3）</h3>
+          <ul>
+            <li><strong>M1 三步法</strong>：①删掉后不再是同一量 → 必留（<code>file-level</code>/<code>Top-1</code>/<code>macro</code>）；②删掉尾词仍是标准名（<code>AUC measure</code>/<code>coverage criterion</code>）→ 过宽不支持（<code>F1-score/mutation score/pass rate</code> 例外）；③方向评价词或 <code>of...</code> 从句（<code>increased/real/ability</code>）→ 不支持。</li>
+            <li><strong>M2/M3/M4</strong>：具体量名（<code>accuracy/AUC/F-measure/cost/coverage</code>）→ 支持，笼统维度（<code>effectiveness/efficiency/readability/quality</code>）与纯数值（<code>56.40%</code>）→ 不支持；句内作为衡量/比较/被提升对象即支持（如 <code>measured by LOC</code>、<code>improves coverage of...</code>），仅作无测量语境的前置定语（<code>high coverage tests</code>）→ 不支持。</li>
+            <li><strong>D1/D2/D3</strong>：具名基准/数据集 → 支持；具名软件作评测数据来源 → 边界支持（仅在数量抽样描述或作平台语言 → 不支持）；数量规模、普通机构/产品及多余尾词（<code>Defects4J benchmark</code>）→ 不支持。</li>
+          </ul>
+        </div>
+        <div>
+          <h3>选区形态（S1–S5）</h3>
+          <ul>
+            <li><strong>S1 并列合框 → 不支持</strong>：多实体合框（<code>statement, decision, and all use coverage</code>）。</li>
+            <li><strong>S2 专名含 <code>and</code> → 支持</strong>：单一专名（<code>cause and effect graphing</code>）。</li>
+            <li><strong>S3 括号合并 → 不支持</strong>：<strong>全称 + 括号缩写合并 → 不支持</strong>（备注：<code>全称与括号缩写合并，选区边界不成立</code>）；泛称 + 括号释义合并（<code>efficiency (computational cost)</code>）→ 不支持。</li>
+            <li><strong>S4 并列省略不连续 → 不支持</strong>：语义成立但未连续出现，备注：<code>语义成立，并列省略导致选区不连续</code>。</li>
+            <li><strong>S5 排版断字</strong>：若与原文印刷一致，按原文与句内依据正常判定。</li>
+          </ul>
+        </div>
+      </div>
+    </details>
+    <p class="panel muted" id="empty">导入实验生成的 <code>blind_cases.json</code> 开始复核。</p>
+    <section class="panel" id="summary" aria-label="复核概况" hidden>
+      <div class="summary-line">
+        <div id="precision-summary">
+          <h2 id="summary-title">新增候选精确率</h2>
+          <p id="precision" aria-live="polite"></p>
+        </div>
+        <div class="filters" role="group" aria-label="筛选候选列表">
+          <button type="button" data-filter="all">全部</button>
+          <button type="button" data-filter="accept">接受</button>
+          <button type="button" data-filter="reject">拒绝</button>
+          <button type="button" data-filter="unsure">不确定</button>
+          <button type="button" data-filter="pending">待判</button>
+        </div>
+      </div>
+      <details>
+        <summary>按实体类型查看</summary>
+        <table aria-label="各类型复核计数">
+          <thead><tr><th scope="col">类型</th><th scope="col">接受</th><th scope="col">拒绝</th><th scope="col">不确定</th><th scope="col">待判</th></tr></thead>
+          <tbody id="type-counts"></tbody>
+        </table>
+      </details>
+    </section>
+    <div id="workspace" hidden>
+      <aside class="panel" aria-label="复核进度">
+        <p id="progress" aria-live="polite"></p>
+        <p class="warn-hint" id="reviewer-hint" hidden>已全部判断，请先填写「复核者」姓名再导出正式评分记录。</p>
+        <label class="reviewer" for="reviewer">复核者
+          <input id="reviewer" type="text" autocomplete="off">
+        </label>
+        <nav id="queue" aria-label="候选列表"></nav>
+      </aside>
+      <main class="panel">
+        <p class="paper-meta" id="paper-meta" hidden></p>
+        <p class="candidate-meta" id="candidate-meta"></p>
+        <h2 id="mention"></h2>
+        <p id="submitted" hidden></p>
+        <section class="abstract" id="evidence-panel" aria-labelledby="evidence-title" hidden>
+          <div class="section-head">
+            <h3 id="evidence-title">候选引文</h3>
+            <span class="badge" id="evidence-match-note" hidden></span>
+          </div>
+          <p id="evidence" lang="en"></p>
+        </section>
+        <section class="abstract" aria-labelledby="abstract-title">
+          <div class="section-head">
+            <h3 id="abstract-title">原文摘要</h3>
+            <span class="badge" id="abstract-quote-note" hidden></span>
+          </div>
+          <p id="abstract" lang="en"></p>
+        </section>
+        <div class="choices" role="group" aria-label="复核判断">
+          <button type="button" data-verdict="accept">接受</button>
+          <button type="button" data-verdict="reject">拒绝</button>
+          <button type="button" data-verdict="unsure">不确定</button>
+          <button type="button" id="mark-tentative" hidden>记为待定</button>
+        </div>
+        <div class="quick-notes" id="quick-notes" hidden>
+          <button type="button" data-note="全称与括号缩写合并，选区边界不成立">备注：全称+缩写合并</button>
+          <button type="button" data-note="语义成立，并列省略导致选区不连续">备注：并列省略不连续</button>
+        </div>
+        <label class="notes" for="notes">理由（可选）
+          <textarea id="notes" placeholder="记录原句支持了什么、哪里仍有歧义，以及你的裁决依据。"></textarea>
+        </label>
+        <div class="navigation">
+          <button type="button" id="previous">上一条</button>
+          <button type="button" id="next">下一条</button>
+          <button type="button" id="pending">下个待判</button>
+          <label class="auto-next" id="auto-next-wrap" hidden>
+            <input id="auto-next" type="checkbox"> 判定后自动下一条
+          </label>
+        </div>
+        <p class="shortcuts muted" id="shortcuts-hint" hidden>快捷键（非输入状态）：<code>1</code> 支持 · <code>2</code> 不支持 · <code>0</code> 记为待定 · <code>←</code>/<code>→</code> 上下条 · <code>N</code> 下个待判</p>
+      </main>
+    </div>
+  </div>
+  <script id="review-data" type="application/json">/*PACKET*/null</script>
+  <script>
+    const element = (id) => document.getElementById(id);
+    const data = element("review-data").textContent;
+    const embedded = data === "/*PACKET*/null" ? null : JSON.parse(data);
+    const evidenceMode = typeof embedded?.evidence_sampling === "string";
+    const labels = evidenceMode ? { accept: "支持", reject: "不支持" } : { accept: "接受", reject: "拒绝", unsure: "不确定" };
+    const filters = { all: "全部", ...labels, pending: "待判" };
+    const types = new Set(["Method", "Dataset", "Metric"]);
+    const choiceButtons = document.querySelectorAll("[data-verdict]");
+    const filterButtons = document.querySelectorAll("[data-filter]");
+    const quickNoteButtons = document.querySelectorAll("[data-note]");
+    let cases = [];
+    let paperGroups = new Map();
+    let review = { reviewer: "", items: [] };
+    let position = 0;
+    let queueFilter = "all";
+    let identity = "";
+    let storageKey = "";
+    let dirty = false;
+
+    function showStatus(message, error = false) {
+      element("status").textContent = message;
+      element("status").dataset.error = String(error);
+    }
+
+    function validCases(value) {
+      if (!Array.isArray(value)) throw new Error("请选择 blind_cases.json。");
+      const ids = new Set();
+      return value.map((row) => {
+        if (!row || typeof row.id !== "string" || !row.id.trim() || ids.has(row.id)
+            || !types.has(row.entity_type) || typeof row.paper_id !== "string" || !row.paper_id.trim()
+            || typeof row.abstract !== "string" || !row.abstract.trim()
+            || typeof row.normalized_mention !== "string" || !row.normalized_mention.trim()) {
+          throw new Error("候选格式有误，或候选编号重复。");
+        }
+        ids.add(row.id);
+        const { id, paper_id, abstract, entity_type, normalized_mention } = row;
+        const item = { id, paper_id, abstract, entity_type, normalized_mention };
+        if (evidenceMode) {
+          if (typeof row.review_id !== "string" || !row.review_id.trim() || typeof row.evidence_sentence !== "string") {
+            throw new Error("证据盲审候选缺少编号或引文。");
+          }
+          item.review_id = row.review_id;
+          item.evidence_sentence = row.evidence_sentence;
+        }
+        return item;
+      });
+    }
+
+    function buildPaperGroups(list) {
+      const map = new Map();
+      for (let index = 0; index < list.length; index++) {
+        const row = list[index];
+        let group = map.get(row.paper_id);
+        if (!group) {
+          group = { order: map.size + 1, indices: [], firstId: row.id, lastId: row.id };
+          map.set(row.paper_id, group);
+        }
+        group.indices.push(index);
+        group.lastId = row.id;
+      }
+      return map;
+    }
+
+    function newReview(list) {
+      return { reviewer: "", items: list.map(({ id }) => ({ id, verdict: null, notes: "" })) };
+    }
+
+    function validReview(value, list, key) {
+      if (!value || typeof value.reviewer !== "string" || !Array.isArray(value.items)
+          || value.items.length !== list.length || (value.candidate_scope && value.candidate_scope !== key)) {
+        throw new Error("复核记录与本批候选不匹配。");
+      }
+      const rows = new Map(value.items.map((row) => [row?.id, row]));
+      const items = list.map(({ id }) => {
+        const row = rows.get(id);
+        if (!row || (row.verdict !== null && !Object.hasOwn(labels, row.verdict))
+            || typeof (row.notes ?? "") !== "string") {
+          throw new Error("复核记录中的编号、判断或理由有误。");
+        }
+        const item = { id, verdict: row.verdict, notes: row.notes ?? "" };
+        if (typeof row.verdict_as_submitted === "string" && row.verdict_as_submitted.trim()) {
+          item.verdict_as_submitted = row.verdict_as_submitted;
+        }
+        return item;
+      });
+      return { reviewer: value.reviewer, items };
+    }
+
+    function evidenceFields(row) {
+      const { review_id, paper_id, abstract, entity_type, normalized_mention, evidence_sentence } = row;
+      return { review_id, paper_id, abstract, entity_type, mention: normalized_mention, evidence_sentence };
+    }
+
+    function importEvidenceReview(value, list = cases, key = storageKey) {
+      if (!value || !Array.isArray(value.items) || value.items.length !== list.length
+          || value.sampling !== embedded.evidence_sampling) {
+        throw new Error("复核记录与本批候选不匹配。");
+      }
+      const rows = new Map(value.items.map((row) => [row?.review_id, row]));
+      const items = list.map((candidate) => {
+        const fields = evidenceFields(candidate);
+        const row = rows.get(fields.review_id);
+        if (!row || Object.keys(fields).some((field) => row[field] !== fields[field])
+            || (row.supported !== null && typeof row.supported !== "boolean")) {
+          throw new Error("复核记录与本批候选不匹配，或判断格式有误。");
+        }
+        const verdict = row.supported === null ? null : row.supported ? "accept" : "reject";
+        return { id: candidate.id, verdict, notes: row.notes ?? "" };
+      });
+      return validReview({ reviewer: value.reviewer, items }, list, key);
+    }
+
+    function exportEvidenceReview(reviewer, ready) {
+      const now = new Date();
+      const localDate = [now.getFullYear(), now.getMonth() + 1, now.getDate()]
+        .map((part) => String(part).padStart(2, "0")).join("-");
+      return { sampling: embedded.evidence_sampling, reviewer, review_date: ready ? localDate : "",
+        items: cases.map((row, index) => {
+          const { verdict, notes } = review.items[index];
+          return { ...evidenceFields(row), supported: verdict === null ? null : verdict === "accept", notes };
+        }) };
+    }
+
+    function openCases(value, initialReview) {
+      const list = validCases(value);
+      const source = JSON.stringify(list);
+      let hash = 2166136261;
+      for (let i = 0; i < source.length; i++) hash = Math.imul(hash ^ source.charCodeAt(i), 16777619);
+      const mode = evidenceMode ? "evidence" : "lexicon";
+      const key = `kg-v2-${mode}-review:${source.length}:${hash >>> 0}`;
+      let nextReview = newReview(list);
+      if (initialReview) {
+        const isEvidencePayload = evidenceMode && Array.isArray(initialReview.items)
+          && initialReview.items.some((row) => row && Object.hasOwn(row, "supported"));
+        nextReview = isEvidencePayload ? importEvidenceReview(initialReview, list, key) : validReview(initialReview, list, key);
+      }
+      let restored = false;
+      try {
+        const saved = JSON.parse(localStorage.getItem(key));
+        if (saved?.identity === source) {
+          nextReview = validReview(saved.review, list, key);
+          restored = true;
+        }
+      } catch { /* File pages may limit browser storage. */ }
+      cases = list;
+      paperGroups = buildPaperGroups(list);
+      identity = source;
+      storageKey = key;
+      review = nextReview;
+      dirty = false;
+      queueFilter = "all";
+      const pending = review.items.findIndex((row) => row.verdict === null);
+      position = pending < 0 ? 0 : pending;
+      element("reviewer").value = review.reviewer;
+      render();
+      showStatus(restored ? "已恢复本地草稿。" : cases.length ? "在此浏览器保存进度，也可随时下载草稿。" : "本批候选为空。");
+    }
+
+    function saveDraft(markDirty = true) {
+      if (markDirty) dirty = true;
+      try {
+        localStorage.setItem(storageKey, JSON.stringify({ identity, review }));
+        showStatus("草稿已保存。");
+      } catch {
+        showStatus("浏览器存储不可用，请下载草稿保存进度。", true);
+      }
+    }
+
+    function appendMentionHighlights(target, text, mention) {
+      const literal = mention.trim().split(/\s+/u).map((word) => word.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).join("\\s+");
+      const matches = text.matchAll(new RegExp(`(?<![\\p{L}\\p{N}_])${literal}(?![\\p{L}\\p{N}_])`, "giu"));
+      let cursor = 0;
+      let count = 0;
+      for (const match of matches) {
+        target.append(document.createTextNode(text.slice(cursor, match.index)));
+        const mark = document.createElement("mark");
+        mark.textContent = match[0];
+        target.append(mark);
+        cursor = match.index + match[0].length;
+        count++;
+      }
+      target.append(document.createTextNode(text.slice(cursor)));
+      return count;
+    }
+
+    function renderText(target, text, mention) {
+      target.replaceChildren();
+      return appendMentionHighlights(target, text, mention);
+    }
+
+    function findQuoteRange(abstract, quote) {
+      if (!quote || !quote.trim()) return null;
+      const exact = abstract.indexOf(quote);
+      if (exact >= 0) return [exact, exact + quote.length];
+      const trimmed = quote.trim();
+      const exactTrimmed = abstract.indexOf(trimmed);
+      if (exactTrimmed >= 0) return [exactTrimmed, exactTrimmed + trimmed.length];
+      const flexible = trimmed.split(/\s+/u).map((part) => part.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).join("\\s+");
+      const match = new RegExp(flexible, "u").exec(abstract);
+      return match ? [match.index, match.index + match[0].length] : null;
+    }
+
+    function renderAbstract(target, abstract, mention, quote) {
+      target.replaceChildren();
+      const range = evidenceMode ? findQuoteRange(abstract, quote) : null;
+      if (!range) {
+        appendMentionHighlights(target, abstract, mention);
+        return false;
+      }
+      const [start, end] = range;
+      appendMentionHighlights(target, abstract.slice(0, start), mention);
+      const span = document.createElement("span");
+      span.className = "evidence-quote";
+      appendMentionHighlights(span, abstract.slice(start, end), mention);
+      target.append(span);
+      appendMentionHighlights(target, abstract.slice(end), mention);
+      return true;
+    }
+
+    function updateProgress() {
+      const completed = review.items.filter((row) => row.verdict !== null).length;
+      element("progress").textContent = `已复核 ${completed} / ${cases.length}`;
+      const hasReviewer = Boolean(review.reviewer.trim());
+      const complete = completed === cases.length && hasReviewer;
+      element("download").textContent = complete ? "导出复核记录" : "下载草稿";
+      element("pending").disabled = completed === cases.length;
+      element("reviewer-hint").hidden = !(cases.length > 0 && completed === cases.length && !hasReviewer);
+    }
+
+    function renderSummary() {
+      const totals = { accept: 0, reject: 0, unsure: 0, pending: 0 };
+      const byType = new Map([...types].map((kind) => [kind, { ...totals }]));
+      for (const [index, { verdict }] of review.items.entries()) {
+        const state = verdict ?? "pending";
+        totals[state]++;
+        byType.get(cases[index].entity_type)[state]++;
+      }
+      const judged = totals.accept + totals.reject;
+      element("precision").textContent = judged ? `${(100 * totals.accept / judged).toFixed(1)}%（${totals.accept} / ${judged} 条明确判断）` : "暂无明确判断";
+      for (const button of filterButtons) {
+        const key = button.dataset.filter;
+        if (evidenceMode && key === "unsure") continue;
+        button.textContent = `${filters[key]} ${key === "all" ? cases.length : totals[key]}`;
+        button.setAttribute("aria-pressed", String(key === queueFilter));
+      }
+      const table = element("type-counts");
+      table.replaceChildren();
+      for (const [kind, counts] of byType) {
+        const row = table.insertRow();
+        const heading = document.createElement("th");
+        heading.scope = "row";
+        heading.textContent = kind;
+        row.append(heading);
+        for (const count of Object.values(counts)) row.insertCell().textContent = String(count);
+      }
+    }
+
+    function visiblePositions() {
+      return cases.map((_, index) => index).filter((index) =>
+        queueFilter === "all" || queueFilter === (review.items[index].verdict ?? "pending"));
+    }
+
+    function setFilter(value) {
+      queueFilter = value;
+      const visible = visiblePositions();
+      if (visible.length && !visible.includes(position)) position = visible[0];
+      render();
+    }
+
+    function goTo(index) {
+      if (!Number.isInteger(index) || index < 0 || index >= cases.length || index === position) return;
+      const queue = element("queue");
+      const focusInQueue = queue.contains(document.activeElement);
+      position = index;
+      render();
+      if (focusInQueue) queue.querySelector('[aria-current="true"]')?.focus();
+    }
+
+    function render() {
+      const hasCases = cases.length > 0;
+      element("workspace").hidden = !hasCases;
+      element("summary").hidden = !hasCases;
+      element("empty").hidden = hasCases;
+      element("empty").textContent = storageKey ? "本批没有待复核候选。" : "导入 blind_cases.json 开始复核。";
+      element("choose-review").disabled = !hasCases;
+      element("download").disabled = !hasCases;
+      if (!hasCases) return;
+      const visible = visiblePositions();
+      renderSummary();
+      const queue = element("queue");
+      const scrollTop = queue.scrollTop;
+      queue.replaceChildren();
+      if (!visible.length) {
+        const emptyQueue = document.createElement("p");
+        emptyQueue.className = "muted";
+        emptyQueue.textContent = "当前筛选没有候选。";
+        queue.append(emptyQueue);
+      }
+      let lastPaper = "";
+      for (const index of visible) {
+        const row = cases[index];
+        if (evidenceMode && row.paper_id !== lastPaper) {
+          lastPaper = row.paper_id;
+          const group = paperGroups.get(row.paper_id);
+          const divider = document.createElement("div");
+          divider.className = "paper-divider";
+          const rangeText = group.firstId === group.lastId ? group.firstId : `${group.firstId}–${group.lastId}`;
+          divider.textContent = `第 ${group.order} 篇 · ${rangeText}`;
+          queue.append(divider);
+        }
+        const button = document.createElement("button");
+        button.type = "button";
+        if (index === position) button.setAttribute("aria-current", "true");
+        const id = document.createElement("span");
+        id.className = "identifier";
+        id.textContent = row.id;
+        const term = document.createElement("span");
+        term.className = "term";
+        term.textContent = row.normalized_mention;
+        const badge = document.createElement("small");
+        badge.textContent = labels[review.items[index].verdict] ?? "待判";
+        button.append(id, term, badge);
+        button.addEventListener("click", () => goTo(index));
+        queue.append(button);
+      }
+      queue.scrollTop = scrollTop;
+      const row = cases[position];
+      const item = review.items[position];
+      if (evidenceMode) {
+        const group = paperGroups.get(row.paper_id);
+        const indexInPaper = group.indices.indexOf(position) + 1;
+        const completedInPaper = group.indices.filter((idx) => review.items[idx].verdict !== null).length;
+        const rangeText = group.firstId === group.lastId ? group.firstId : `${group.firstId}–${group.lastId}`;
+        element("paper-meta").textContent = `第 ${group.order} / ${paperGroups.size} 篇 · 本篇第 ${indexInPaper} / ${group.indices.length} 条（${rangeText}）· 本篇已判 ${completedInPaper} / ${group.indices.length}`;
+      }
+      element("candidate-meta").textContent = `${row.id} · ${row.entity_type}`;
+      element("mention").textContent = row.normalized_mention;
+      const submitted = item.verdict_as_submitted;
+      element("submitted").hidden = !submitted || submitted === labels[item.verdict];
+      element("submitted").textContent = element("submitted").hidden ? "" : `原复核判断 · ${submitted}`;
+      const quoteFound = renderAbstract(element("abstract"), row.abstract, row.normalized_mention, row.evidence_sentence);
+      if (evidenceMode) {
+        const evMatches = renderText(element("evidence"), row.evidence_sentence || "（无引文）", row.normalized_mention);
+        const evNote = element("evidence-match-note");
+        evNote.hidden = !row.evidence_sentence || evMatches > 0;
+        evNote.textContent = evNote.hidden ? "" : "引文中无连续字面匹配";
+        const absNote = element("abstract-quote-note");
+        absNote.hidden = !row.evidence_sentence || quoteFound;
+        absNote.textContent = absNote.hidden ? "" : "未在摘要中定位到完全一致引文";
+      }
+      element("notes").value = item.notes;
+      for (const button of choiceButtons) {
+        button.setAttribute("aria-pressed", String(button.dataset.verdict === item.verdict));
+      }
+      element("previous").disabled = !visible.some((index) => index < position);
+      element("next").disabled = !visible.some((index) => index > position);
+      updateProgress();
+    }
+
+    function applyVerdict(verdict) {
+      const item = review.items[position];
+      if (item.verdict !== verdict) delete item.verdict_as_submitted;
+      const nextVerdict = evidenceMode && item.verdict === verdict ? null : verdict;
+      item.verdict = nextVerdict;
+      if (evidenceMode && nextVerdict !== null && element("auto-next").checked) {
+        const nextIndex = visiblePositions().find((index) => index > position);
+        if (nextIndex !== undefined) position = nextIndex;
+      }
+      render();
+      saveDraft();
+    }
+
+    function markTentative() {
+      const item = review.items[position];
+      item.verdict = null;
+      if (!item.notes.trim()) item.notes = "待定：";
+      else if (!item.notes.trim().startsWith("待定")) item.notes = `待定：${item.notes}`;
+      render();
+      saveDraft();
+      const box = element("notes");
+      box.focus();
+      box.setSelectionRange(box.value.length, box.value.length);
+    }
+
+    function appendNote(phrase) {
+      const item = review.items[position];
+      const current = item.notes.trim();
+      if (!current) item.notes = phrase;
+      else if (!current.includes(phrase)) item.notes = `${current}；${phrase}`;
+      render();
+      saveDraft();
+    }
+
+    async function importFile(input, apply) {
+      const file = input.files[0];
+      if (!file) return;
+      input.value = "";
+      try { apply(JSON.parse(await file.text())); }
+      catch (error) { showStatus(error instanceof SyntaxError ? "文件不是有效的 JSON。" : error.message, true); }
+    }
+
+    element("choose-cases").addEventListener("click", () => element("case-file").click());
+    element("choose-review").addEventListener("click", () => element("review-file").click());
+    element("case-file").addEventListener("change", (event) => importFile(event.target, openCases));
+    element("review-file").addEventListener("change", (event) => {
+      const batch = storageKey;
+      return importFile(event.target, (value) => {
+        if (storageKey !== batch) throw new Error("候选批次已切换，请为当前批次重新导入复核记录。");
+        review = evidenceMode ? importEvidenceReview(value) : validReview(value, cases, storageKey);
+        element("reviewer").value = review.reviewer;
+        render();
+        saveDraft(false);
+      });
+    });
+    element("reviewer").addEventListener("input", (event) => {
+      review.reviewer = event.target.value;
+      updateProgress();
+      saveDraft();
+    });
+    element("notes").addEventListener("input", (event) => {
+      review.items[position].notes = event.target.value;
+      saveDraft();
+    });
+    for (const button of choiceButtons) {
+      button.addEventListener("click", () => applyVerdict(button.dataset.verdict));
+    }
+    element("mark-tentative").addEventListener("click", markTentative);
+    for (const button of quickNoteButtons) {
+      button.addEventListener("click", () => appendNote(button.dataset.note));
+    }
+    for (const button of filterButtons) button.addEventListener("click", () => setFilter(button.dataset.filter));
+    element("previous").addEventListener("click", () => goTo(visiblePositions().filter((index) => index < position).at(-1)));
+    element("next").addEventListener("click", () => goTo(visiblePositions().find((index) => index > position)));
+    element("pending").addEventListener("click", () => {
+      const following = review.items.findIndex((row, index) => index > position && row.verdict === null);
+      const target = following < 0 ? review.items.findIndex((row) => row.verdict === null) : following;
+      if (target >= 0) {
+        queueFilter = "pending";
+        position = target;
+        render();
+      }
+    });
+    element("download").addEventListener("click", () => {
+      const reviewer = review.reviewer.trim();
+      const ready = Boolean(reviewer && review.items.every((row) => row.verdict !== null));
+      const exportData = evidenceMode ? exportEvidenceReview(reviewer, ready) : { ...review, reviewer, candidate_scope: storageKey };
+      const url = URL.createObjectURL(new Blob([JSON.stringify(exportData, null, 2) + "\n"], { type: "application/json" }));
+      const link = document.createElement("a");
+      link.href = url;
+      const name = evidenceMode ? "evidence-review" : "lexicon-review";
+      link.download = ready ? `${name}.json` : `${name}.draft.json`;
+      document.body.append(link);
+      link.click();
+      link.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 2000);
+      dirty = false;
+      showStatus(ready ? "复核记录已导出。" : "草稿已下载。填写复核者并完成全部判断后可导出评分记录。");
+    });
+
+    if (evidenceMode) {
+      document.title = "语义证据盲审 · Academic KG";
+      element("page-title").textContent = "语义证据盲审";
+      element("instructions").textContent = "引文须同时支持候选的类型和名称选区；句中有明确依据可判「支持」，全称+括号缩写合并及并列省略不连续判「不支持」，只靠猜测先记「待定」。";
+      element("evidence-guide").hidden = false;
+      element("paper-meta").hidden = false;
+      element("mark-tentative").hidden = false;
+      element("quick-notes").hidden = false;
+      element("auto-next-wrap").hidden = false;
+      element("shortcuts-hint").hidden = false;
+      element("choose-cases").hidden = true;
+      element("evidence-panel").hidden = false;
+      element("precision-summary").hidden = true;
+      element("summary").querySelector("details").hidden = true;
+      for (const button of choiceButtons) {
+        const label = labels[button.dataset.verdict];
+        button.hidden = !label;
+        if (label) button.textContent = label;
+      }
+      element("summary").querySelector('[data-filter="unsure"]').hidden = true;
+
+      window.addEventListener("keydown", (event) => {
+        if (!cases.length || event.ctrlKey || event.metaKey || event.altKey) return;
+        const active = document.activeElement;
+        if (active && (active.tagName === "INPUT" || active.tagName === "TEXTAREA" || active.tagName === "SELECT" || active.isContentEditable)) return;
+        if (event.key === "1") { event.preventDefault(); applyVerdict("accept"); }
+        else if (event.key === "2") { event.preventDefault(); applyVerdict("reject"); }
+        else if (event.key === "0") { event.preventDefault(); markTentative(); }
+        else if (event.key === "ArrowLeft" || event.key === "[") { event.preventDefault(); element("previous").click(); }
+        else if (event.key === "ArrowRight" || event.key === "]") { event.preventDefault(); element("next").click(); }
+        else if (event.key === "n" || event.key === "N") { event.preventDefault(); element("pending").click(); }
+      });
+    }
+
+    window.addEventListener("beforeunload", (event) => {
+      if (dirty && cases.length) {
+        event.preventDefault();
+        event.returnValue = "";
+      }
+    });
+
+    if (embedded) {
+      try { openCases(embedded.cases, embedded.review); }
+      catch (error) { showStatus(error.message, true); }
+    }
+  </script>
+</body>
+</html>

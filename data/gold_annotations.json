@@ -1,0 +1,713 @@
+[
+  {
+    "paper_id": "e8d7b87f6e720aeca1a76b36105b93078429763f",
+    "entities": [
+      {
+        "type": "ResearchProblem",
+        "mention": "link prediction",
+        "evidence": "In this paper, we propose a novel knowledge graph completion framework to leverage a relation-specific attention mechanism integrated with an embedding translation strategy to improve the accuracy and contextual understanding of link prediction tasks."
+      },
+      {
+        "type": "Method",
+        "mention": "knowledge graph completion framework",
+        "evidence": "In this paper, we propose a novel knowledge graph completion framework to leverage a relation-specific attention mechanism integrated with an embedding translation strategy to improve the accuracy and contextual understanding of link prediction tasks."
+      },
+      {
+        "type": "Method",
+        "mention": "relation-specific attention mechanism",
+        "evidence": "In this paper, we propose a novel knowledge graph completion framework to leverage a relation-specific attention mechanism integrated with an embedding translation strategy to improve the accuracy and contextual understanding of link prediction tasks."
+      },
+      {
+        "type": "Method",
+        "mention": "embedding translation strategy",
+        "evidence": "In this paper, we propose a novel knowledge graph completion framework to leverage a relation-specific attention mechanism integrated with an embedding translation strategy to improve the accuracy and contextual understanding of link prediction tasks."
+      },
+      {
+        "type": "Method",
+        "mention": "K-means clustering",
+        "evidence": "Specifically, the proposed model employs K-means clustering and principal component analysis (PCA) to identify semantically consistent entity sets, and integrates attention-weighted multi-attribute embeddings to construct robust relational representations."
+      },
+      {
+        "type": "Method",
+        "mention": "principal component analysis",
+        "evidence": "Specifically, the proposed model employs K-means clustering and principal component analysis (PCA) to identify semantically consistent entity sets, and integrates attention-weighted multi-attribute embeddings to construct robust relational representations."
+      },
+      {
+        "type": "Method",
+        "mention": "QuatE",
+        "evidence": "Specifically, on WN18, the proposed method achieves the lowest mean rank (MR) of 144, with competitive results in mean reciprocal rank (MRR) (0.902), Hits@1 (89.0%), Hits@3 (90.4%), and Hits@10 (96.3%), closely rivaling state- of-the-art models like QuatE and ComplEx."
+      },
+      {
+        "type": "Method",
+        "mention": "ComplEx",
+        "evidence": "Specifically, on WN18, the proposed method achieves the lowest mean rank (MR) of 144, with competitive results in mean reciprocal rank (MRR) (0.902), Hits@1 (89.0%), Hits@3 (90.4%), and Hits@10 (96.3%), closely rivaling state- of-the-art models like QuatE and ComplEx."
+      },
+      {
+        "type": "Dataset",
+        "mention": "WN18",
+        "evidence": "Extensive experiments on two benchmark datasets, WN18 and FB15K, demonstrate the superiority of the proposed method."
+      },
+      {
+        "type": "Dataset",
+        "mention": "FB15K",
+        "evidence": "Extensive experiments on two benchmark datasets, WN18 and FB15K, demonstrate the superiority of the proposed method."
+      },
+      {
+        "type": "Metric",
+        "mention": "mean rank",
+        "evidence": "Specifically, on WN18, the proposed method achieves the lowest mean rank (MR) of 144, with competitive results in mean reciprocal rank (MRR) (0.902), Hits@1 (89.0%), Hits@3 (90.4%), and Hits@10 (96.3%), closely rivaling state- of-the-art models like QuatE and ComplEx."
+      },
+      {
+        "type": "Metric",
+        "mention": "mean reciprocal rank",
+        "evidence": "Specifically, on WN18, the proposed method achieves the lowest mean rank (MR) of 144, with competitive results in mean reciprocal rank (MRR) (0.902), Hits@1 (89.0%), Hits@3 (90.4%), and Hits@10 (96.3%), closely rivaling state- of-the-art models like QuatE and ComplEx."
+      },
+      {
+        "type": "Metric",
+        "mention": "Hits@1",
+        "evidence": "Specifically, on WN18, the proposed method achieves the lowest mean rank (MR) of 144, with competitive results in mean reciprocal rank (MRR) (0.902), Hits@1 (89.0%), Hits@3 (90.4%), and Hits@10 (96.3%), closely rivaling state- of-the-art models like QuatE and ComplEx."
+      },
+      {
+        "type": "Metric",
+        "mention": "Hits@10",
+        "evidence": "On FB15K, the proposed method again delivers the best Mean Rank of 21, along with strong scores in MRR (0.831), Hits@1 (72.2%), Hits@3 (88.4%), and the highest Hits@10 (92.5%) among all compared methods."
+      }
+    ],
+    "findings": [
+      {
+        "claim": "Specifically, on WN18, the proposed method achieves the lowest mean rank (MR) of 144, with competitive results in mean reciprocal rank (MRR) (0.902), Hits@1 (89.0%), Hits@3 (90.4%), and Hits@10 (96.3%), closely rivaling state- of-the-art models like QuatE and ComplEx.",
+        "evidence": "Specifically, on WN18, the proposed method achieves the lowest mean rank (MR) of 144, with competitive results in mean reciprocal rank (MRR) (0.902), Hits@1 (89.0%), Hits@3 (90.4%), and Hits@10 (96.3%), closely rivaling state- of-the-art models like QuatE and ComplEx.",
+        "direction": "outperforms",
+        "value": "144",
+        "metric": "mean rank"
+      },
+      {
+        "claim": "On FB15K, the proposed method again delivers the best Mean Rank of 21, along with strong scores in MRR (0.831), Hits@1 (72.2%), Hits@3 (88.4%), and the highest Hits@10 (92.5%) among all compared methods.",
+        "evidence": "On FB15K, the proposed method again delivers the best Mean Rank of 21, along with strong scores in MRR (0.831), Hits@1 (72.2%), Hits@3 (88.4%), and the highest Hits@10 (92.5%) among all compared methods.",
+        "direction": "outperforms",
+        "value": "21",
+        "metric": "mean rank"
+      }
+    ]
+  },
+  {
+    "paper_id": "b333b1c0b07e2b7a301e20460aabe370e7004e97",
+    "entities": [
+      {
+        "type": "ResearchProblem",
+        "mention": "scientific concept relations",
+        "evidence": "In light of this difficulty, we propose a hybrid approach to extract scientific concept relations from scholarly publications by: (a) utilizing syntactic rules as a form of distant supervision to link related scientific term pairs; and (b) training a classifier to further identify the relation type per pair."
+      },
+      {
+        "type": "Method",
+        "mention": "hybrid approach",
+        "evidence": "In light of this difficulty, we propose a hybrid approach to extract scientific concept relations from scholarly publications by: (a) utilizing syntactic rules as a form of distant supervision to link related scientific term pairs; and (b) training a classifier to further identify the relation type per pair."
+      },
+      {
+        "type": "Method",
+        "mention": "syntactic rules",
+        "evidence": "In light of this difficulty, we propose a hybrid approach to extract scientific concept relations from scholarly publications by: (a) utilizing syntactic rules as a form of distant supervision to link related scientific term pairs; and (b) training a classifier to further identify the relation type per pair."
+      },
+      {
+        "type": "Method",
+        "mention": "distant supervision",
+        "evidence": "Knowledge graphs have been successfully built from unstructured texts in general domains such as newswire by leveraging distant supervision relation signals from linked data repositories such as DBpedia."
+      },
+      {
+        "type": "Dataset",
+        "mention": "DBpedia",
+        "evidence": "Knowledge graphs have been successfully built from unstructured texts in general domains such as newswire by leveraging distant supervision relation signals from linked data repositories such as DBpedia."
+      },
+      {
+        "type": "Metric",
+        "mention": "F1",
+        "evidence": "Results on two benchmark datasets show that our hybrid system surpasses the state‐of‐the‐art with an overall 60% F1 score led by the nearly 15% precision boost in identifying related scientific concepts."
+      },
+      {
+        "type": "Metric",
+        "mention": "precision",
+        "evidence": "Results on two benchmark datasets show that our hybrid system surpasses the state‐of‐the‐art with an overall 60% F1 score led by the nearly 15% precision boost in identifying related scientific concepts."
+      },
+      {
+        "type": "Metric",
+        "mention": "recall",
+        "evidence": "Our system targets a high‐precision performance objective as opposed to high recall, aiming to reduce the noisy results albeit at the cost of extracting fewer relations when building scholarly knowledge graphs over massive‐scale publications."
+      }
+    ],
+    "findings": [
+      {
+        "claim": "Results on two benchmark datasets show that our hybrid system surpasses the state‐of‐the‐art with an overall 60% F1 score led by the nearly 15% precision boost in identifying related scientific concepts.",
+        "evidence": "Results on two benchmark datasets show that our hybrid system surpasses the state‐of‐the‐art with an overall 60% F1 score led by the nearly 15% precision boost in identifying related scientific concepts.",
+        "direction": "outperforms",
+        "value": "60",
+        "unit": "%",
+        "metric": "F1"
+      },
+      {
+        "claim": "We further achieved an overall F1 in the range 34.1% to 51.2%, on relation classification, per experimental dataset.",
+        "evidence": "We further achieved an overall F1 in the range 34.1% to 51.2%, on relation classification, per experimental dataset.",
+        "direction": "not_reported",
+        "metric": "F1"
+      }
+    ]
+  },
+  {
+    "paper_id": "85eadac98c2a758cdabd5c24492829a6bb6162dd",
+    "entities": [
+      {
+        "type": "ResearchProblem",
+        "mention": "Named Entity Recognition",
+        "evidence": "Named Entity Recognition (NER) in regional dialects is a critical yet underexplored area in Natural Language Processing (NLP), especially for low-resource languages like Bangla."
+      },
+      {
+        "type": "Dataset",
+        "mention": "ANCHOLIK-NER",
+        "evidence": "To fill this gap, we introduce ANCHOLIK-NER, the first benchmark dataset for NER in Bangla regional dialects, comprising 17,405 sentences and 101,817 words annotated with 10 entity tags across 5 regions."
+      },
+      {
+        "type": "Method",
+        "mention": "Bangla BERT",
+        "evidence": "We evaluate three transformer-based models—Bangla BERT, Bangla Bert Base, and BERT Base Multilingual Cased—on this dataset."
+      },
+      {
+        "type": "Method",
+        "mention": "BERT Base Multilingual Cased",
+        "evidence": "We evaluate three transformer-based models—Bangla BERT, Bangla Bert Base, and BERT Base Multilingual Cased—on this dataset."
+      },
+      {
+        "type": "Metric",
+        "mention": "F1-scores",
+        "evidence": "Bangla BERT achieved the highest performance overall, with F1-scores of 82.27% (Mymensingh), 81.48% (Barishal), 78.75% (Sylhet), 78.50% (Noakhali), and 75.31% (Chittagong)."
+      }
+    ],
+    "findings": [
+      {
+        "claim": "Bangla BERT achieved the highest performance overall, with F1-scores of 82.27% (Mymensingh), 81.48% (Barishal), 78.75% (Sylhet), 78.50% (Noakhali), and 75.31% (Chittagong).",
+        "evidence": "Bangla BERT achieved the highest performance overall, with F1-scores of 82.27% (Mymensingh), 81.48% (Barishal), 78.75% (Sylhet), 78.50% (Noakhali), and 75.31% (Chittagong).",
+        "direction": "outperforms",
+        "value": "82.27",
+        "unit": "%",
+        "metric": "F1-scores"
+      }
+    ]
+  },
+  {
+    "paper_id": "07a424f7e24e8207c4087bcb184a740df8fc77ec",
+    "entities": [
+      {
+        "type": "ResearchProblem",
+        "mention": "Knowledge graph completion",
+        "evidence": "Knowledge graph completion (KGC) aims to infer missing or incomplete parts in knowledge graph."
+      },
+      {
+        "type": "Method",
+        "mention": "Pre-Encoded Masked Language Model",
+        "evidence": "In this paper, we propose Pre-Encoded Masked Language Model (PEMLM) to efficiently solve KGC problem."
+      },
+      {
+        "type": "Dataset",
+        "mention": "WN18RR",
+        "evidence": "The experimental results demonstrate that our proposed strategy attains state-of-the-art performance on the WN18RR (MRR+5.4% and Hits@1+6.4%) and UMLS datasets."
+      },
+      {
+        "type": "Dataset",
+        "mention": "UMLS",
+        "evidence": "The experimental results demonstrate that our proposed strategy attains state-of-the-art performance on the WN18RR (MRR+5.4% and Hits@1+6.4%) and UMLS datasets."
+      },
+      {
+        "type": "Metric",
+        "mention": "MRR",
+        "evidence": "The experimental results demonstrate that our proposed strategy attains state-of-the-art performance on the WN18RR (MRR+5.4% and Hits@1+6.4%) and UMLS datasets."
+      },
+      {
+        "type": "Metric",
+        "mention": "Hits@1",
+        "evidence": "The experimental results demonstrate that our proposed strategy attains state-of-the-art performance on the WN18RR (MRR+5.4% and Hits@1+6.4%) and UMLS datasets."
+      }
+    ],
+    "findings": [
+      {
+        "claim": "The experimental results demonstrate that our proposed strategy attains state-of-the-art performance on the WN18RR (MRR+5.4% and Hits@1+6.4%) and UMLS datasets.",
+        "evidence": "The experimental results demonstrate that our proposed strategy attains state-of-the-art performance on the WN18RR (MRR+5.4% and Hits@1+6.4%) and UMLS datasets.",
+        "direction": "outperforms",
+        "value": "5.4",
+        "unit": "%",
+        "metric": "MRR"
+      },
+      {
+        "claim": "Compared to existing models, we have increased inference speed by 30x and reduced training memory by approximately 60%.",
+        "evidence": "Compared to existing models, we have increased inference speed by 30x and reduced training memory by approximately 60%.",
+        "direction": "increase",
+        "value": "30"
+      }
+    ]
+  },
+  {
+    "paper_id": "0605aa2706e5ebc1b87a5007ec356ff4f018ac02",
+    "entities": [
+      {
+        "type": "ResearchProblem",
+        "mention": "literature information extraction",
+        "evidence": "The experiments show that the large language models have more obvious advantages in literature information extraction, and the F1 value of Mistral fine-tuning model validation ROUGE-L reaches 0.9213, which is about 0.21 higher than the un-fine-tuning F1 value, and 0.13 higher than that of UIE."
+      },
+      {
+        "type": "Method",
+        "mention": "DeepSeek",
+        "evidence": "The experiments compare the large language models such as DeepSeek, Llama3, Mistral, Gemma, etc."
+      },
+      {
+        "type": "Method",
+        "mention": "Llama3",
+        "evidence": "The experiments compare the large language models such as DeepSeek, Llama3, Mistral, Gemma, etc."
+      },
+      {
+        "type": "Method",
+        "mention": "Mistral",
+        "evidence": "The experiments compare the large language models such as DeepSeek, Llama3, Mistral, Gemma, etc."
+      },
+      {
+        "type": "Method",
+        "mention": "Gemma",
+        "evidence": "The experiments compare the large language models such as DeepSeek, Llama3, Mistral, Gemma, etc."
+      },
+      {
+        "type": "Method",
+        "mention": "UIE",
+        "evidence": "Meanwhile, the UIE model and the Bert model are compared with the large language models."
+      },
+      {
+        "type": "Method",
+        "mention": "Bert",
+        "evidence": "Meanwhile, the UIE model and the Bert model are compared with the large language models."
+      },
+      {
+        "type": "Metric",
+        "mention": "F1",
+        "evidence": "The experiments show that the large language models have more obvious advantages in literature information extraction, and the F1 value of Mistral fine-tuning model validation ROUGE-L reaches 0.9213, which is about 0.21 higher than the un-fine-tuning F1 value, and 0.13 higher than that of UIE."
+      },
+      {
+        "type": "Metric",
+        "mention": "ROUGE-L",
+        "evidence": "The experiments show that the large language models have more obvious advantages in literature information extraction, and the F1 value of Mistral fine-tuning model validation ROUGE-L reaches 0.9213, which is about 0.21 higher than the un-fine-tuning F1 value, and 0.13 higher than that of UIE."
+      }
+    ],
+    "findings": [
+      {
+        "claim": "The experiments show that the large language models have more obvious advantages in literature information extraction, and the F1 value of Mistral fine-tuning model validation ROUGE-L reaches 0.9213, which is about 0.21 higher than the un-fine-tuning F1 value, and 0.13 higher than that of UIE.",
+        "evidence": "The experiments show that the large language models have more obvious advantages in literature information extraction, and the F1 value of Mistral fine-tuning model validation ROUGE-L reaches 0.9213, which is about 0.21 higher than the un-fine-tuning F1 value, and 0.13 higher than that of UIE.",
+        "direction": "increase",
+        "value": "0.9213",
+        "metric": "F1"
+      }
+    ]
+  },
+  {
+    "paper_id": "6fa9d890c1782aa5e54bad9af85acb5aceb27454",
+    "entities": [
+      {
+        "type": "ResearchProblem",
+        "mention": "information extraction",
+        "evidence": "In this paper, we present an information extraction workflow based on open-source Llama 2 models and test it on a dataset of 160 well documents."
+      },
+      {
+        "type": "Method",
+        "mention": "information extraction workflow",
+        "evidence": "In this paper, we present an information extraction workflow based on open-source Llama 2 models and test it on a dataset of 160 well documents."
+      },
+      {
+        "type": "Method",
+        "mention": "Llama 2",
+        "evidence": "In this paper, we present an information extraction workflow based on open-source Llama 2 models and test it on a dataset of 160 well documents."
+      },
+      {
+        "type": "Metric",
+        "mention": "accuracy",
+        "evidence": "The developed workflow achieves an overall accuracy of 100%, accounting for both text conversion and LLM analysis when applied to clean, PDF-based reports."
+      }
+    ],
+    "findings": [
+      {
+        "claim": "The developed workflow achieves an overall accuracy of 100%, accounting for both text conversion and LLM analysis when applied to clean, PDF-based reports.",
+        "evidence": "The developed workflow achieves an overall accuracy of 100%, accounting for both text conversion and LLM analysis when applied to clean, PDF-based reports.",
+        "direction": "not_reported",
+        "value": "100",
+        "unit": "%",
+        "metric": "accuracy"
+      },
+      {
+        "claim": "However, it struggles with unstructured image-based well records, where accuracy drops to 70%.",
+        "evidence": "However, it struggles with unstructured image-based well records, where accuracy drops to 70%.",
+        "direction": "decrease",
+        "value": "70",
+        "unit": "%",
+        "metric": "accuracy"
+      }
+    ]
+  },
+  {
+    "paper_id": "358a415efbe7977a2f63b8c9bce08a43e11c297d",
+    "entities": [
+      {
+        "type": "ResearchProblem",
+        "mention": "Relation Extraction",
+        "evidence": "We present a Relation Extraction model that automates identification of relationships between entity pairs."
+      },
+      {
+        "type": "Method",
+        "mention": "Relation Extraction model",
+        "evidence": "We present a Relation Extraction model that automates identification of relationships between entity pairs."
+      },
+      {
+        "type": "Method",
+        "mention": "dependency parse information",
+        "evidence": "We incorporate dependency parse information, relation-term attention, and specialized word embeddings in our model."
+      },
+      {
+        "type": "Method",
+        "mention": "relation-term attention",
+        "evidence": "We incorporate dependency parse information, relation-term attention, and specialized word embeddings in our model."
+      },
+      {
+        "type": "Method",
+        "mention": "specialized word embeddings",
+        "evidence": "We incorporate dependency parse information, relation-term attention, and specialized word embeddings in our model."
+      },
+      {
+        "type": "Metric",
+        "mention": "F1 score",
+        "evidence": "Application to a benchmark dataset results in an F1 score of 0.755, outperforming the 0.682 by a more traditional model."
+      }
+    ],
+    "findings": [
+      {
+        "claim": "Application to a benchmark dataset results in an F1 score of 0.755, outperforming the 0.682 by a more traditional model.",
+        "evidence": "Application to a benchmark dataset results in an F1 score of 0.755, outperforming the 0.682 by a more traditional model.",
+        "direction": "outperforms",
+        "value": "0.755",
+        "metric": "F1 score"
+      }
+    ]
+  },
+  {
+    "paper_id": "92f67092f29582178f2fd4428364a9846d59d8ce",
+    "entities": [
+      {
+        "type": "ResearchProblem",
+        "mention": "Optical Character Recognition",
+        "evidence": "Specifically, we investigate the capabilities of mLLMs in performing (1) Optical Character Recognition (OCR), (2) OCR Post-Correction, and (3) Named Entity Recognition (NER) tasks on a set of city directories published in German between 1754 and 1870."
+      },
+      {
+        "type": "ResearchProblem",
+        "mention": "Named Entity Recognition",
+        "evidence": "Specifically, we investigate the capabilities of mLLMs in performing (1) Optical Character Recognition (OCR), (2) OCR Post-Correction, and (3) Named Entity Recognition (NER) tasks on a set of city directories published in German between 1754 and 1870."
+      },
+      {
+        "type": "Method",
+        "mention": "multimodal Large Language Models",
+        "evidence": "We explore how multimodal Large Language Models (mLLMs) can help researchers transcribe historical documents, extract relevant historical information, and construct datasets from historical sources."
+      },
+      {
+        "type": "Method",
+        "mention": "multimodal post-correction",
+        "evidence": "Second, we are the first to introduce multimodal post-correction of OCR output using mLLMs."
+      },
+      {
+        "type": "Metric",
+        "mention": "transcription accuracy",
+        "evidence": "First, we benchmark the off-the-shelf transcription accuracy of both mLLMs and conventional OCR models."
+      },
+      {
+        "type": "Metric",
+        "mention": "CER",
+        "evidence": "We find that this novel approach leads to a drastic improvement in transcription accuracy and consistently produces highly accurate transcriptions (<1% CER), without any image pre-processing or model fine-tuning."
+      }
+    ],
+    "findings": [
+      {
+        "claim": "We find that the best-performing mLLM model significantly outperforms conventional state-of-the-art OCR models and other frontier mLLMs.",
+        "evidence": "We find that the best-performing mLLM model significantly outperforms conventional state-of-the-art OCR models and other frontier mLLMs.",
+        "direction": "outperforms"
+      },
+      {
+        "claim": "We find that this novel approach leads to a drastic improvement in transcription accuracy and consistently produces highly accurate transcriptions (<1% CER), without any image pre-processing or model fine-tuning.",
+        "evidence": "We find that this novel approach leads to a drastic improvement in transcription accuracy and consistently produces highly accurate transcriptions (<1% CER), without any image pre-processing or model fine-tuning.",
+        "direction": "increase",
+        "metric": "transcription accuracy"
+      }
+    ]
+  },
+  {
+    "paper_id": "37b274eb6fa68dede9f4aaad6dec1e2ea56095ce",
+    "entities": [
+      {
+        "type": "ResearchProblem",
+        "mention": "knowledge graph completion",
+        "evidence": "Inspired by this insight, this paper proposes a novel framework called Fact Embedding through Diffusion Model (FDM) to address the knowledge graph completion task."
+      },
+      {
+        "type": "Method",
+        "mention": "Fact Embedding through Diffusion Model",
+        "evidence": "Inspired by this insight, this paper proposes a novel framework called Fact Embedding through Diffusion Model (FDM) to address the knowledge graph completion task."
+      },
+      {
+        "type": "Method",
+        "mention": "Knowledge graph embedding",
+        "evidence": "Knowledge graph embedding (KGE) is an efficient and scalable method for knowledge graph completion tasks."
+      },
+      {
+        "type": "Method",
+        "mention": "Conditional Fact Denoiser",
+        "evidence": "Then, we introduce a Conditional Fact Denoiser to learn the reverse denoising diffusion process and generate the target fact embedding from noised data."
+      }
+    ],
+    "findings": [
+      {
+        "claim": "Extensive experiments demonstrate that FDM significantly outperforms existing state-of-the-art methods in three benchmark datasets.",
+        "evidence": "Extensive experiments demonstrate that FDM significantly outperforms existing state-of-the-art methods in three benchmark datasets.",
+        "direction": "outperforms"
+      }
+    ]
+  },
+  {
+    "paper_id": "d053e607bb31dc75f82db7e646dac2ce0a48e32d",
+    "entities": [
+      {
+        "type": "ResearchProblem",
+        "mention": "open information extraction",
+        "evidence": "In this paper, we argue that the redundancy and ambiguity of subject–predicate–object (SPO) triples in open information extraction systems has to be treated as an equally important step in order to ensure the quality and preciseness of generated triples."
+      },
+      {
+        "type": "Method",
+        "mention": "pipeline approach",
+        "evidence": "To this end, we propose a pipeline approach for information extraction from large corpora, encompassing a series of natural language processing tasks."
+      },
+      {
+        "type": "Dataset",
+        "mention": "CORD-19",
+        "evidence": "We manifest our methodology on a large medical dataset (CORD-19), relying on state-of-the-art tools to fulfil the aforementioned steps and extract triples that are subsequently mapped to a comprehensive ontology of biomedical concepts."
+      },
+      {
+        "type": "Metric",
+        "mention": "precision",
+        "evidence": "We evaluate the effectiveness of our information extraction method by comparing it in terms of precision, recall, and F1-score with state-of-the-art OIE engines and demonstrate its capabilities on a set of data exploration tasks."
+      },
+      {
+        "type": "Metric",
+        "mention": "recall",
+        "evidence": "We evaluate the effectiveness of our information extraction method by comparing it in terms of precision, recall, and F1-score with state-of-the-art OIE engines and demonstrate its capabilities on a set of data exploration tasks."
+      },
+      {
+        "type": "Metric",
+        "mention": "F1-score",
+        "evidence": "We evaluate the effectiveness of our information extraction method by comparing it in terms of precision, recall, and F1-score with state-of-the-art OIE engines and demonstrate its capabilities on a set of data exploration tasks."
+      }
+    ],
+    "findings": []
+  },
+  {
+    "paper_id": "c300c7cadc1536c5208da952bad5fe07748cbda2",
+    "entities": [
+      {
+        "type": "ResearchProblem",
+        "mention": "Scientific information extraction",
+        "evidence": "Scientific information extraction (SciIE) is critical for converting unstructured knowledge from scholarly articles into structured data (entities and relations)."
+      }
+    ],
+    "findings": []
+  },
+  {
+    "paper_id": "e99a259299d4d555ee4c354f2095ab4401369c82",
+    "entities": [
+      {
+        "type": "Dataset",
+        "mention": "SciREX",
+        "evidence": "In this paper, we introduce SciREX, a document level IE dataset that encompasses multiple IE tasks, including salient entity identification and document level N-ary relation identification from scientific articles."
+      },
+      {
+        "type": "ResearchProblem",
+        "mention": "salient entity identification",
+        "evidence": "In this paper, we introduce SciREX, a document level IE dataset that encompasses multiple IE tasks, including salient entity identification and document level N-ary relation identification from scientific articles."
+      },
+      {
+        "type": "ResearchProblem",
+        "mention": "document level N-ary relation identification",
+        "evidence": "In this paper, we introduce SciREX, a document level IE dataset that encompasses multiple IE tasks, including salient entity identification and document level N-ary relation identification from scientific articles."
+      },
+      {
+        "type": "Method",
+        "mention": "neural model",
+        "evidence": "We develop a neural model as a strong baseline that extends previous state-of-the-art IE models to document-level IE."
+      }
+    ],
+    "findings": [
+      {
+        "claim": "Analyzing the model performance shows a significant gap between human performance and current baselines, inviting the community to use our dataset as a challenge to develop document-level IE models.",
+        "evidence": "Analyzing the model performance shows a significant gap between human performance and current baselines, inviting the community to use our dataset as a challenge to develop document-level IE models.",
+        "direction": "not_reported"
+      }
+    ]
+  },
+  {
+    "paper_id": "5751a99eb4f50cf872ed32f895f505490ac21e3e",
+    "entities": [
+      {
+        "type": "Dataset",
+        "mention": "SciNLP",
+        "evidence": "To address this limitation, we introduce SciNLP - a specialized benchmark for full-text entity and relation extraction in the Natural Language Processing (NLP) domain."
+      },
+      {
+        "type": "ResearchProblem",
+        "mention": "entity and relation extraction",
+        "evidence": "To address this limitation, we introduce SciNLP - a specialized benchmark for full-text entity and relation extraction in the Natural Language Processing (NLP) domain."
+      }
+    ],
+    "findings": [
+      {
+        "claim": "Cross-comparisons with existing datasets show that SciNLP achieves significant performance improvements on certain baseline models.",
+        "evidence": "Cross-comparisons with existing datasets show that SciNLP achieves significant performance improvements on certain baseline models.",
+        "direction": "increase"
+      },
+      {
+        "claim": "Our KG has an average node degree of 3.3 per entity, indicating rich semantic topological information that enhances downstream applications.",
+        "evidence": "Our KG has an average node degree of 3.3 per entity, indicating rich semantic topological information that enhances downstream applications.",
+        "direction": "not_reported",
+        "value": "3.3"
+      }
+    ]
+  },
+  {
+    "paper_id": "dade7d991b7bf228d4aa79b4200f3647096c9836",
+    "entities": [
+      {
+        "type": "ResearchProblem",
+        "mention": "Relation Extraction",
+        "evidence": "Relation Extraction (RE) aims at recognizing the relation between pairs of entities mentioned in a text."
+      },
+      {
+        "type": "Method",
+        "mention": "PGA",
+        "evidence": "In this work, we propose a textual data augmentation framework called PGA for improving the performance of models for RE in the scientific domain."
+      },
+      {
+        "type": "Metric",
+        "mention": "F1 scores",
+        "evidence": "The PGA framework in the experiment improves the F1 scores of the three mainstream models for RE within the scientific domain."
+      }
+    ],
+    "findings": [
+      {
+        "claim": "The PGA framework in the experiment improves the F1 scores of the three mainstream models for RE within the scientific domain.",
+        "evidence": "The PGA framework in the experiment improves the F1 scores of the three mainstream models for RE within the scientific domain.",
+        "direction": "increase",
+        "metric": "F1 scores"
+      }
+    ]
+  },
+  {
+    "paper_id": "29a369d83a7d6a49f6a3259bee23bd4d95db0b16",
+    "entities": [
+      {
+        "type": "ResearchProblem",
+        "mention": "Relation Extraction",
+        "evidence": "Over the last five years, research on Relation Extraction (RE) witnessed extensive progress with many new dataset releases."
+      },
+      {
+        "type": "ResearchProblem",
+        "mention": "Relation Classification",
+        "evidence": "We present an empirical study on scientific Relation Classification across two datasets."
+      }
+    ],
+    "findings": [
+      {
+        "claim": "Despite large data overlap, our analysis reveals substantial discrepancies in annotation.",
+        "evidence": "Despite large data overlap, our analysis reveals substantial discrepancies in annotation.",
+        "direction": "not_reported"
+      },
+      {
+        "claim": "Annotation discrepancies strongly impact Relation Classification performance, explaining large drops in cross-dataset evaluations.",
+        "evidence": "Annotation discrepancies strongly impact Relation Classification performance, explaining large drops in cross-dataset evaluations.",
+        "direction": "decrease"
+      }
+    ]
+  },
+  {
+    "paper_id": "160ae9b2cf9c926d67a7b508d783a4f2c61f9cb8",
+    "entities": [
+      {
+        "type": "Dataset",
+        "mention": "Universal NER",
+        "evidence": "We introduce Universal NER (UNER), an open, community-driven project to develop gold-standard NER benchmarks in many languages."
+      },
+      {
+        "type": "ResearchProblem",
+        "mention": "NER",
+        "evidence": "We introduce Universal NER (UNER), an open, community-driven project to develop gold-standard NER benchmarks in many languages."
+      }
+    ],
+    "findings": []
+  },
+  {
+    "paper_id": "394044476228d5d8246bd94659187e13454ffa69",
+    "entities": [
+      {
+        "type": "Dataset",
+        "mention": "Named Clinical Entity Recognition Benchmark",
+        "evidence": "This technical report introduces a Named Clinical Entity Recognition Benchmark for evaluating language models in healthcare, addressing the crucial natural language processing (NLP) task of extracting structured information from clinical narratives to support applications like automated coding, clinical trial cohort identification, and clinical decision support."
+      },
+      {
+        "type": "Metric",
+        "mention": "F1-score",
+        "evidence": "Performance of models is primarily assessed using the F1-score, and it is complemented by various assessment modes to provide comprehensive insights into model performance."
+      }
+    ],
+    "findings": []
+  },
+  {
+    "paper_id": "3cfa0269f247e6da563df71e2cd09d6730ad150d",
+    "entities": [
+      {
+        "type": "ResearchProblem",
+        "mention": "Scientific Information Extraction",
+        "evidence": "Over the last few years, research on Scientific Information Extraction (SciIE) witnessed the release of several new systems and benchmarks."
+      },
+      {
+        "type": "Method",
+        "mention": "semi-supervised pipeline",
+        "evidence": "To close this gap in data availability and enable cross-modality IE, while alleviating labeling costs, we propose a semi-supervised pipeline for annotating entities in text, as well as entities and relations in tables, in an iterative procedure."
+      },
+      {
+        "type": "Method",
+        "mention": "ChatGPT",
+        "evidence": "Lastly, we explore the potential capability of large language models such as ChatGPT for the current task."
+      }
+    ],
+    "findings": []
+  },
+  {
+    "paper_id": "ed3682e646acb412823d60f0b7c736398ecb9b38",
+    "entities": [
+      {
+        "type": "ResearchProblem",
+        "mention": "Scientific information extraction",
+        "evidence": "Scientific information extraction (SciIE), which aims to automatically extract information from scientific literature, is becoming more important than ever."
+      },
+      {
+        "type": "Dataset",
+        "mention": "POLYIE",
+        "evidence": "To bridge this gap, we introduce POLYIE, a new SciIE dataset for polymer materials."
+      }
+    ],
+    "findings": []
+  },
+  {
+    "paper_id": "20610d311d4a6c8bc45310adfbc722b3a58bdcad",
+    "entities": [
+      {
+        "type": "ResearchProblem",
+        "mention": "Relation Extraction",
+        "evidence": "The dataset allows for training and evaluating Relation Extraction algorithms that aim for coarse-grained typing of scientific biological documents, enabling a high-level filter for engineers."
+      }
+    ],
+    "findings": []
+  }
+]

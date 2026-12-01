@@ -1,0 +1,605 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Academic KG · 行为测试复核</title>
+<style>
+  :root {
+    color-scheme: light;
+    font: 15px/1.6 "Source Sans 3", "Segoe UI", "Microsoft YaHei", sans-serif;
+    --ink: #1f2d2b;
+    --muted: #526460;
+    --line: #dce4de;
+    --soft: #f6f8f5;
+    --accent: #18584d;
+    --accent-soft: #e8f2ed;
+    --added: #fff0c8;
+    color: var(--ink);
+    background: #f1f3ee;
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  body, h1, h2, h3, p, blockquote { margin: 0; }
+  button, input, textarea, select { font: inherit; color: inherit; }
+  button, select { cursor: pointer; }
+  button:disabled { cursor: default; opacity: .52; }
+  a, summary { color: var(--accent); }
+  :focus-visible { outline: 2px solid #218273; outline-offset: 3px; }
+  main { max-width: 1680px; margin-inline: auto; padding: 25px clamp(12px, 2vw, 32px) 40px; }
+  .top {
+    display: flex; justify-content: space-between; gap: 20px 28px;
+    align-items: flex-end; flex-wrap: wrap; margin-bottom: 16px;
+  }
+  h1 { font-size: clamp(1.75rem, 3vw, 2.4rem); font-weight: 720; line-height: 1.2; letter-spacing: -.025em; }
+  .description { color: var(--muted); margin-top: 6px; }
+  .top-actions { display: flex; align-items: flex-end; gap: 10px; flex-wrap: wrap; }
+  .name { display: grid; gap: 3px; color: var(--muted); font-size: .87rem; }
+  .name input, select, textarea {
+    background: #fff; border: 1px solid #b9c7be; border-radius: 7px;
+    padding: 7px 10px; color: var(--ink); min-width: 0;
+  }
+  .name input { width: 155px; min-height: 40px; }
+  .button {
+    border: 1px solid #b9c7be; border-radius: 7px; min-height: 40px; padding: 7px 14px;
+    background: white; font-weight: 650; white-space: nowrap;
+  }
+  .button:not(:disabled):hover { background: var(--soft); }
+  .primary, .primary:not(:disabled):hover { color: white; border-color: var(--accent); background: var(--accent); }
+  .primary:not(:disabled):hover { background: #104a3f; }
+  .guide { border: 1px solid var(--line); border-radius: 9px; background: #fafbf8; margin-bottom: 16px; }
+  summary { cursor: pointer; font-weight: 650; padding: 9px 14px; }
+  .guide-body { padding: 4px 14px 14px; }
+  .rules { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 15px; margin-bottom: 10px; }
+  .rules h2 { font-size: .96rem; margin-bottom: 3px; }
+  .rules p, .guide-example { color: var(--muted); font-size: .92rem; }
+  .guide-example { border-top: 1px solid var(--line); padding-top: 9px; }
+  .workspace { display: grid; grid-template-columns: minmax(185px, 205px) minmax(0, 1fr); gap: 14px; align-items: start; }
+  .rail, .review, .reader { background: #fff; border: 1px solid var(--line); border-radius: 10px; min-width: 0; }
+  .rail { position: sticky; top: 12px; }
+  .progress-block { padding: 13px 14px 12px; border-bottom: 1px solid var(--line); }
+  .progress-heading { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; }
+  .progress-heading h2 { font-size: .94rem; }
+  #progress { color: var(--accent); font-weight: 700; font-variant-numeric: tabular-nums; }
+  progress { display: block; width: 100%; height: 6px; margin-top: 6px; color: var(--accent); accent-color: var(--accent); }
+  progress::-webkit-progress-bar { background: #e9eeea; border-radius: 12px; }
+  progress::-webkit-progress-value { background: var(--accent); border-radius: 12px; }
+  .paper-nav { display: grid; gap: 3px; padding: 7px; max-height: calc(100dvh - 105px); overflow: auto; }
+  .paper-button {
+    display: grid; grid-template-columns: 22px minmax(0, 1fr) auto; align-items: start; gap: 6px;
+    border: 1px solid transparent; border-radius: 7px; text-align: left;
+    font-size: .82rem; line-height: 1.35; padding: 7px 6px;
+    background: white; width: 100%; min-height: 46px;
+  }
+  .paper-button:hover { background: var(--soft); }
+  .paper-button[aria-current="true"] { background: var(--accent-soft); border-color: #c2d7cd; color: #174e43; }
+  .paper-number, .paper-count { color: var(--muted); font-variant-numeric: tabular-nums; }
+  .paper-number { text-align: center; }
+  .paper-count { min-width: 23px; text-align: right; }
+  .paper-count.done { color: var(--accent); font-weight: 700; }
+  .paper-title { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; overflow-wrap: anywhere; }
+  .paper-select { display: none; }
+  .review { padding: clamp(12px, 2vw, 21px); }
+  .article-header { display: flex; gap: 8px 14px; align-items: start; justify-content: space-between; margin-bottom: 12px; }
+  #article-title { font-size: clamp(1.15rem, 2vw, 1.45rem); line-height: 1.37; overflow-wrap: anywhere; }
+  #review-state {
+    color: var(--muted); background: var(--soft); border: 1px solid var(--line); border-radius: 5px;
+    padding: 2px 7px; white-space: nowrap; font-size: .81rem;
+  }
+  #review-state.done { color: var(--accent); background: var(--accent-soft); border-color: #c2d7cd; }
+  .variants { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 5px; padding: 4px; background: var(--soft); border: 1px solid var(--line); border-radius: 8px; }
+  .variant {
+    background: transparent; border: 1px solid transparent; border-radius: 6px; min-height: 36px;
+    color: var(--muted); padding: 4px 6px; font-weight: 650;
+  }
+  .variant:hover { color: var(--ink); }
+  .variant[aria-pressed="true"] { background: white; color: var(--accent); border-color: #bfd1c7; }
+  .variant.done::after { content: " ✓"; color: var(--accent); }
+  .change {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 5px 12px;
+    margin: 10px 0; padding: 8px 11px; background: var(--soft); border-radius: 7px;
+    color: var(--muted); font-size: .88rem;
+  }
+  .change-copy { flex: 1 1 240px; min-width: 0; }
+  .change blockquote { color: var(--ink); margin-top: 4px; overflow-wrap: anywhere; }
+  .raw-control { display: flex; align-items: center; gap: 5px; min-height: 26px; }
+  input[type="checkbox"], input[type="radio"] { accent-color: var(--accent); }
+  .reading-nav { display: flex; justify-content: center; align-items: center; gap: 8px 12px; flex-wrap: wrap; margin: 10px 0; }
+  .reading-nav .button { min-height: 35px; padding: 3px 10px; font-size: .87rem; }
+  #reading-position { min-width: 91px; text-align: center; color: var(--muted); font-variant-numeric: tabular-nums; }
+  .panels { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  .reader h3 { font-size: .91rem; padding: 7px 13px; border-bottom: 1px solid var(--line); }
+  .reader-variant h3 { color: var(--accent); background: #f1f7f3; border-radius: 9px 9px 0 0; }
+  .content {
+    min-height: clamp(335px, 44vh, 490px);
+    white-space: pre-wrap; overflow-wrap: anywhere; padding: 14px 16px 17px;
+    font: 1.105rem/1.65 "STIX Two Text", Georgia, serif;
+    outline-offset: -3px;
+  }
+  .reading-probe { position: fixed; top: 0; left: 0; visibility: hidden; pointer-events: none; }
+  .reader-end { font: .9rem/1.6 "Source Sans 3", "Segoe UI", "Microsoft YaHei", sans-serif; color: var(--muted); }
+  mark { background: var(--added); color: #493a18; border-radius: 2px; }
+  .expected { margin-top: 8px; border: 1px solid var(--line); border-radius: 7px; }
+  .expected summary { padding-block: 6px; font-size: .89rem; }
+  .entity-list { display: flex; flex-wrap: wrap; gap: 6px; padding: 1px 12px 10px; }
+  .entity { border-radius: 4px; padding: 2px 7px; background: var(--soft); font-size: .86rem; overflow-wrap: anywhere; }
+  .entity[data-type="Method"] { background: #e8edf8; color: #2d4c77; }
+  .entity[data-type="Dataset"] { background: var(--accent-soft); color: #18584d; }
+  .entity[data-type="Metric"] { background: #fbf1dd; color: #674a1d; }
+  fieldset { border: 0; padding: 0; margin: 11px 0 0; min-width: 0; }
+  legend { font-weight: 675; padding: 0; margin-bottom: 5px; }
+  .choices { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .choice {
+    display: flex; align-items: center; gap: 7px; border: 1px solid #c8d4cb; border-radius: 7px;
+    padding: 7px 10px; min-height: 40px; cursor: pointer; font-weight: 650;
+  }
+  .choice:hover { background: var(--soft); }
+  .choice:has(input:checked) { background: var(--accent-soft); border-color: #659482; color: var(--accent); }
+  .choice input { margin: 0; flex: none; }
+  .notes-field { display: grid; gap: 4px; margin-top: 9px; font-size: .87rem; color: var(--muted); }
+  textarea { width: 100%; resize: vertical; min-height: 47px; }
+  textarea::placeholder { color: #697975; }
+  .footer {
+    display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 6px 12px; margin-top: 9px;
+  }
+  .nav-actions { display: flex; flex-wrap: wrap; gap: 6px; }
+  #status, .text-button { font-size: .85rem; color: var(--muted); }
+  .text-button { border: 0; background: transparent; text-decoration: underline; text-underline-offset: 3px; padding: 6px; }
+  @media (max-width: 920px) {
+    .workspace { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+    .rail { position: static; }
+    .paper-nav { display: none; }
+    .progress-block { display: flex; align-items: center; gap: 10px; border-bottom: 0; padding-block: 8px; }
+    .progress-heading { flex: 0 0 auto; }
+    progress { margin: 0; }
+    .paper-select { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 8px; padding: 0 14px 10px; font-size: .87rem; }
+    .paper-select select { width: 100%; }
+  }
+  @media (max-width: 600px) {
+    main { padding-top: 16px; }
+    .top { gap: 12px; }
+    .rules, .panels { grid-template-columns: minmax(0, 1fr); }
+    .rules { gap: 7px; }
+    .content { min-height: clamp(228px, 35vh, 310px); padding-inline: 12px; }
+    .article-header { flex-wrap: wrap; }
+    .article-header h2 { flex-basis: 100%; }
+    .variants { gap: 2px; }
+    .variant { font-size: .83rem; }
+    .choice { align-items: flex-start; font-size: .86rem; }
+    .choice input { margin-top: .25rem; }
+  }
+  body {
+    background-color: #f4f7fb;
+    background-image: linear-gradient(#2856850c 1px, transparent 1px),
+                      linear-gradient(90deg, #2856850c 1px, transparent 1px);
+    background-size: 24px 24px;
+  }
+  .notes-field { margin-top: 20px; }
+  #notes {
+    min-height: 260px;
+    field-sizing: content;
+    padding: 16px 18px;
+    line-height: 1.7;
+    font-size: 1rem;
+  }
+</style>
+</head>
+<body>
+<main>
+  <header class="top">
+    <div>
+      <h1>行为测试复核</h1>
+      <p class="description">对照原文与变体，判断每篇去重后的实体集合是否发生变化。</p>
+    </div>
+    <div class="top-actions" id="top-actions" hidden>
+      <label class="name">复核人 <input id="reviewer" autocomplete="name"></label>
+      <button id="download" class="button" type="button">下载复核记录</button>
+    </div>
+  </header>
+
+  <p id="missing">请先生成包含源摘要和变体的行为复核页。</p>
+  <details class="guide" id="guide" hidden>
+    <summary>判断准则与注意事项</summary>
+    <div class="guide-body">
+      <div class="rules">
+        <section>
+          <h2>核对哪些实体</h2>
+          <p>Method 看明确指称的算法、模型或方法，任务名和泛称留空。Dataset 看具名数据集或基准，项目名要看摘要是否把它作为数据资源。Metric 看实际用于衡量或比较的具体量。</p>
+        </section>
+        <section>
+          <h2>什么时候选「实体集合相同」</h2>
+          <p>同篇同类同名的重复提及合为一项，全称和缩写按既有标注分别计。仅改变空白、出现位置或次数，且名称、类别与含义都保持一致时，选此项。</p>
+        </section>
+        <section>
+          <h2>什么时候选「有变化，需调整」</h2>
+          <p>变体导致实体新增、消失，或同一表述的含义或类别改变时，选此项。备注写明实体名、变化和原文依据，例如「新增句把 FooBench 用作评估基准，增加一项 Dataset」。</p>
+        </section>
+      </div>
+      <p class="guide-example">先对照两段文字，再展开参考标注核对。每个变体单独判断。填好复核人、完成全部项目后，下载复核记录。</p>
+    </div>
+  </details>
+
+  <div class="workspace" id="review-form" hidden>
+    <aside class="rail" aria-label="摘要与复核进度">
+      <div class="progress-block">
+        <div class="progress-heading"><h2>已复核</h2><span id="progress" role="status"></span></div>
+        <progress id="progress-bar" value="0" aria-label="总复核进度"></progress>
+      </div>
+      <nav id="paper-nav" class="paper-nav" aria-label="摘要列表"></nav>
+      <label class="paper-select">摘要 <select id="paper"></select></label>
+    </aside>
+
+    <article class="review">
+      <header class="article-header">
+        <h2 id="article-title"></h2>
+        <span id="review-state"></span>
+      </header>
+      <div id="variants" class="variants" role="group" aria-label="选择变体"></div>
+      <div class="change">
+        <div class="change-copy">
+          <p id="hint"></p>
+          <blockquote id="addition" hidden></blockquote>
+        </div>
+        <label class="raw-control" id="raw-control" hidden><input type="checkbox" id="show-raw"> 显示实际换行</label>
+      </div>
+
+      <nav class="reading-nav" aria-label="原文与变体同步翻页">
+        <button type="button" class="button" id="read-previous">← 上一页</button>
+        <span id="reading-position" role="status"></span>
+        <button type="button" class="button" id="read-next">下一页 →</button>
+      </nav>
+      <div class="panels">
+        <section class="reader"><h3 id="original-heading">原文</h3><div class="content" id="original" tabindex="0" role="region" aria-labelledby="original-heading"></div></section>
+        <section class="reader reader-variant"><h3 id="variant-heading">变体</h3><div class="content" id="transformed" tabindex="0" role="region" aria-labelledby="variant-heading"></div></section>
+      </div>
+      <details class="expected" id="expected" hidden>
+        <summary id="expected-title">参考标注</summary>
+        <div class="entity-list" id="expected-entities"></div>
+      </details>
+
+      <fieldset>
+        <legend>本项判断</legend>
+        <div class="choices">
+          <label class="choice"><input type="radio" name="assessment" value="same_set"> 实体集合相同</label>
+          <label class="choice"><input type="radio" name="assessment" value="needs_revision"> 有变化，需调整</label>
+        </div>
+      </fieldset>
+      <label class="notes-field">判断备注 <textarea id="notes" placeholder="有变化时，写下实体名称、变化和依据。"></textarea></label>
+      <footer class="footer">
+        <span id="status" role="status"></span>
+        <div class="nav-actions">
+          <button type="button" class="text-button" id="clear" hidden>清除判断</button>
+          <button type="button" class="button" id="previous">上一项</button>
+          <button type="button" class="button primary" id="next">下一待复核 →</button>
+        </div>
+      </footer>
+    </article>
+  </div>
+</main>
+<script>
+(() => {
+  const packet = /*PACKET*/null;
+  const byId = id => document.getElementById(id);
+  if (!packet?.variants.length) return;
+
+  const labels = {
+    whitespace: ["空白与换行", "原文的空格处插入了换行。默认按原排版对照，可切换查看实际换行。"],
+    irrelevant_sentence: ["添加无关句", "变体在末尾添加了下方这句。请判断它是否改变实体集合。"],
+    repeated_sentence: ["重复首句", "变体在末尾重复了下方这句。重复提及按篇去重。"],
+  };
+  const storageKey = "academic-kg.behavior:" + packet.draft_sha256;
+  let saved = { reviewer: "", assessments: {} };
+  try {
+    const restored = JSON.parse(localStorage.getItem(storageKey));
+    if (restored?.assessments) saved = restored;
+  } catch {}
+
+  const variantsFor = id => packet.variants.filter(variant => variant.source_paper_id === id);
+  const assessmentOf = id => saved.assessments[id]?.assessment || "";
+  const isJudged = id => ["same_set", "needs_revision"].includes(assessmentOf(id));
+  const papers = new Map(packet.sources.map(paper => [paper.paper_id, paper]));
+  const buttons = new Map();
+  const options = new Map();
+  const radioButtons = [...document.querySelectorAll('input[name="assessment"]')];
+  let active = packet.variants.find(variant => !isJudged(variant.variant_id)) ?? packet.variants[0];
+  let partButtons = new Map();
+  let nextPending;
+  let readingPages = [];
+  let readingIndex = 0;
+  const readingProbe = document.createElement("div");
+  readingProbe.className = "content reading-probe";
+  readingProbe.setAttribute("aria-hidden", "true");
+  document.body.append(readingProbe);
+
+  function updateProgress() {
+    const done = packet.variants.filter(variant => isJudged(variant.variant_id)).length;
+    byId("progress").textContent = done + " / " + packet.variants.length;
+    byId("progress-bar").value = done;
+    for (const [id, button] of buttons) {
+      const variants = variantsFor(id);
+      const count = variants.filter(variant => isJudged(variant.variant_id)).length;
+      const current = id === active.source_paper_id;
+      button.setAttribute("aria-current", String(current));
+      const suffix = count + "/" + variants.length;
+      const indicator = button.querySelector(".paper-count");
+      indicator.textContent = suffix;
+      indicator.classList.toggle("done", count === variants.length);
+      options.get(id).textContent = button.dataset.number + ". " + papers.get(id).title + "（" + suffix + "）";
+    }
+    for (const [id, button] of partButtons) {
+      const done = isJudged(id);
+      button.classList.toggle("done", done);
+      button.setAttribute("aria-pressed", String(active.variant_id === id));
+      button.setAttribute("aria-label", button.textContent + (done ? "，已复核" : "，待复核"));
+    }
+    const current = isJudged(active.variant_id);
+    byId("review-state").textContent = current ? "已复核" : "待复核";
+    byId("review-state").classList.toggle("done", current);
+    byId("clear").hidden = !current;
+    const index = packet.variants.indexOf(active);
+    byId("previous").disabled = index === 0;
+    const remaining = [...packet.variants.slice(index + 1), ...packet.variants.slice(0, index)];
+    nextPending = remaining.find(item => !isJudged(item.variant_id));
+    byId("next").disabled = !nextPending;
+    byId("next").textContent = done === packet.variants.length ? "全部复核完成" : "下一待复核 →";
+  }
+
+  function renderText() {
+    const original = papers.get(active.source_paper_id).abstract;
+    const whitespace = active.transformation === "whitespace";
+    const appended = !whitespace && active.abstract.startsWith(original)
+      ? active.abstract.slice(original.length) : "";
+    byId("hint").textContent = labels[active.transformation][1];
+    byId("raw-control").hidden = !whitespace;
+    byId("addition").hidden = !appended.trim();
+    byId("addition").textContent = appended.trim();
+    updateReadingPages();
+  }
+
+  function textRanges(text, fits) {
+    const ends = Array.from(text.matchAll(/\S+\s*|\s+/gu), word => word.index + word[0].length);
+    const ranges = [];
+    let start = 0;
+    let next = 0;
+    while (next < ends.length) {
+      let first = next + 1;
+      let last = ends.length - 1;
+      let boundary = next;
+      while (first <= last) {
+        const middle = Math.floor((first + last) / 2);
+        if (fits(text.slice(start, ends[middle]))) {
+          boundary = middle;
+          first = middle + 1;
+        } else {
+          last = middle - 1;
+        }
+      }
+      if (boundary < ends.length - 1) {
+        // Prefer complete sentences near the bottom of the page.
+        const minimum = boundary - Math.floor((boundary - next) / 4);
+        for (let candidate = boundary; candidate >= minimum; candidate -= 1) {
+          if (/[.!?]["'’”)\]]*\s*$/u.test(text.slice(start, ends[candidate]))) {
+            boundary = candidate;
+            break;
+          }
+        }
+      }
+      const end = ends[boundary];
+      ranges.push({ start, end });
+      start = end;
+      next = boundary + 1;
+    }
+    return ranges;
+  }
+
+  function updateReadingPages(keepPosition = false) {
+    const anchor = keepPosition ? readingPages[readingIndex]?.start ?? 0 : 0;
+    const original = papers.get(active.source_paper_id).abstract;
+    const whitespace = active.transformation === "whitespace";
+    const showRaw = whitespace && byId("show-raw").checked;
+    const transformed = whitespace && !showRaw ? active.abstract.replaceAll(" \n ", " ") : active.abstract;
+    const width = Math.min(byId("original").clientWidth, byId("transformed").clientWidth);
+    readingProbe.style.width = width + "px";
+    readingProbe.textContent = "";
+    const pageHeight = readingProbe.offsetHeight;
+    const fits = text => {
+      readingProbe.textContent = text;
+      return !pageHeight || readingProbe.offsetHeight <= pageHeight;
+    };
+    const withNewlines = text => text.replaceAll(" ", " \n ");
+
+    if (showRaw && transformed === withNewlines(original)) {
+      readingPages = textRanges(original, text => fits(text) && fits(withNewlines(text))).map(({ start, end }) => {
+        const text = original.slice(start, end);
+        return { start, original: text, transformed: withNewlines(text), addition: "" };
+      });
+    } else if (transformed.startsWith(original)) {
+      readingPages = textRanges(transformed, fits).map(({ start, end }) => {
+        const common = transformed.slice(start, Math.min(end, original.length));
+        return { start, original: common, transformed: common,
+                 addition: transformed.slice(Math.max(start, original.length), end) };
+      });
+    } else {
+      const sourcePages = textRanges(original, fits);
+      const variantPages = textRanges(transformed, fits);
+      readingPages = Array.from({ length: Math.max(sourcePages.length, variantPages.length) }, (_, i) => {
+        const source = sourcePages[i];
+        const variant = variantPages[i];
+        return {
+          start: source?.start ?? variant.start,
+          original: source ? original.slice(source.start, source.end) : "",
+          transformed: variant ? transformed.slice(variant.start, variant.end) : "",
+          addition: "",
+        };
+      });
+    }
+    readingProbe.textContent = "";
+    readingIndex = Math.max(0, readingPages.findLastIndex(page => page.start <= anchor));
+    renderReadingPage();
+  }
+
+  function renderReadingPage() {
+    const page = readingPages[readingIndex];
+    for (const side of ["original", "transformed"]) {
+      const panel = byId(side);
+      panel.textContent = page[side];
+      if (side === "transformed" && page.addition) {
+        const highlight = document.createElement("mark");
+        highlight.textContent = page.addition;
+        panel.append(highlight);
+      } else if (!page[side]) {
+        const end = document.createElement("span");
+        end.className = "reader-end";
+        end.textContent = "本侧正文已读完";
+        panel.append(end);
+      }
+    }
+    byId("reading-position").textContent = "第 " + (readingIndex + 1) + " / " + readingPages.length + " 页";
+    byId("read-previous").disabled = readingIndex === 0;
+    byId("read-next").disabled = readingIndex === readingPages.length - 1;
+  }
+
+  function renderReference() {
+    const reference = packet.references?.references[active.variant_id];
+    byId("expected").hidden = !reference;
+    if (!reference) return;
+    const entities = reference.entities.map(entity => {
+      const chip = document.createElement("span");
+      chip.className = "entity";
+      chip.dataset.type = entity.entity_type;
+      chip.textContent = entity.entity_type + " · " + entity.mention + "（" + entity.occurrences.length + " 处）";
+      return chip;
+    });
+    byId("expected-title").textContent = "参考标注（" + entities.length + " 个实体，按原标注换算）";
+    byId("expected-entities").replaceChildren(...(entities.length ? entities : ["源摘要的实体集合为空。"]));
+  }
+
+  function open(variant) {
+    if (!variant) return;
+    active = variant;
+    byId("paper").value = active.source_paper_id;
+    byId("article-title").textContent = papers.get(active.source_paper_id).title;
+    const expected = byId("expected");
+    expected.open = false;
+    const group = variantsFor(active.source_paper_id);
+    if (!partButtons.has(active.variant_id)) {
+      partButtons = new Map(group.map(item => {
+        const button = document.createElement("button");
+        button.type = "button";
+        button.className = "variant";
+        button.textContent = labels[item.transformation][0];
+        button.addEventListener("click", () => open(item));
+        return [item.variant_id, button];
+      }));
+      byId("variants").replaceChildren(...partButtons.values());
+    }
+    renderText();
+    renderReference();
+    for (const radio of radioButtons) radio.checked = radio.value === assessmentOf(active.variant_id);
+    byId("notes").value = saved.assessments[active.variant_id]?.notes || "";
+    updateProgress();
+  }
+
+  function openPaper(id) {
+    const variants = variantsFor(id);
+    open(variants.find(variant => !isJudged(variant.variant_id)) ?? variants[0]);
+  }
+
+  function persist() {
+    try {
+      localStorage.setItem(storageKey, JSON.stringify(saved));
+      byId("status").textContent = "已保存在此浏览器";
+    } catch {
+      byId("status").textContent = "浏览器无法自动保存，请下载复核记录。";
+    }
+  }
+
+  function saveReview() {
+    saved.assessments[active.variant_id] = {
+      assessment: radioButtons.find(radio => radio.checked)?.value || "",
+      notes: byId("notes").value,
+    };
+    persist();
+    updateProgress();
+  }
+
+  packet.sources.forEach((paper, i) => {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = "paper-button";
+    button.dataset.number = i + 1;
+    button.title = paper.title;
+    for (const [className, text] of [
+      ["paper-number", String(i + 1)], ["paper-title", paper.title], ["paper-count", ""],
+    ]) {
+      const span = document.createElement("span");
+      span.className = className;
+      span.textContent = text;
+      button.append(span);
+    }
+    button.addEventListener("click", () => openPaper(paper.paper_id));
+    buttons.set(paper.paper_id, button);
+    const option = document.createElement("option");
+    option.value = paper.paper_id;
+    options.set(paper.paper_id, option);
+  });
+  byId("paper-nav").replaceChildren(...buttons.values());
+  byId("paper").replaceChildren(...options.values());
+  byId("paper").addEventListener("change", event => openPaper(event.target.value));
+  byId("show-raw").addEventListener("change", () => updateReadingPages(true));
+  byId("read-previous").addEventListener("click", () => {
+    readingIndex -= 1;
+    renderReadingPage();
+  });
+  byId("read-next").addEventListener("click", () => {
+    readingIndex += 1;
+    renderReadingPage();
+  });
+  let resizeFrame;
+  window.addEventListener("resize", () => {
+    cancelAnimationFrame(resizeFrame);
+    resizeFrame = requestAnimationFrame(() => updateReadingPages(true));
+  });
+  byId("reviewer").value = saved.reviewer || "";
+  byId("reviewer").addEventListener("input", event => {
+    saved.reviewer = event.target.value.trim();
+    persist();
+  });
+  for (const radio of radioButtons) radio.addEventListener("change", saveReview);
+  byId("notes").addEventListener("input", saveReview);
+  byId("clear").addEventListener("click", () => {
+    for (const radio of radioButtons) radio.checked = false;
+    saveReview();
+    radioButtons[0].focus();
+  });
+  byId("previous").addEventListener("click", () => open(packet.variants[packet.variants.indexOf(active) - 1]));
+  byId("next").addEventListener("click", () => open(nextPending));
+  byId("download").addEventListener("click", () => {
+    const payload = {
+      behavior_draft_sha256: packet.draft_sha256,
+      source_gold_sha256: packet.references?.source_gold_sha256 ?? null,
+      reviewer: saved.reviewer,
+      review_date: new Date().toLocaleDateString("sv-SE", { timeZone: "Asia/Shanghai" }),
+      variants: packet.variants.map(item => ({
+        variant_id: item.variant_id,
+        source_sha256: item.source_sha256,
+        assessment: assessmentOf(item.variant_id),
+        notes: saved.assessments[item.variant_id]?.notes || "",
+      })),
+    };
+    const link = document.createElement("a");
+    const url = URL.createObjectURL(new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" }));
+    link.href = url;
+    link.download = "behavior.review.json";
+    link.click();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  });
+  byId("progress-bar").max = packet.variants.length;
+  byId("status").textContent = "选择判断后会自动保存";
+  for (const id of ["review-form", "top-actions", "guide"]) byId(id).hidden = false;
+  byId("missing").hidden = true;
+  open(active);
+})();
+</script>
+</body>
+</html>

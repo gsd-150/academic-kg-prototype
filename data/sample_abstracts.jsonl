@@ -1,0 +1,3 @@
+{"paper_id":"sample-001","title":"Ontology-Guided Scientific Relation Extraction","abstract":"We introduce an ontology-guided scientific relation extraction system. It improves F1 by 4.2 points over a lexical baseline.","source":"sample","year":2024}
+{"paper_id":"sample-002","title":"Knowledge-Graph Completion on FB15k-237","abstract":"Our knowledge-graph completion method is evaluated on FB15k-237. It achieves an MRR of 0.412, exceeding the comparator by 0.031.","source":"sample","year":2023}
+{"paper_id":"sample-003","title":"Provenance-Aware Literature Mining","abstract":"We present a provenance-aware literature-mining system. The system reports evidence coverage of 92% across extracted scientific claims.","source":"sample","year":2022}

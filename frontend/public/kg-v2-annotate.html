@@ -1,0 +1,1064 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Academic KG · 摘要盲标</title>
+<style>
+  :root {
+    color-scheme: light;
+    font: 15px/1.55 "Source Sans 3", "Segoe UI", "Microsoft YaHei", sans-serif;
+    color: #192c2e;
+    background: #f3f6f4;
+    --border: #d6e2dd;
+    --muted: #4d6363;
+    --accent: #16594b;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; }
+  [hidden] { display: none !important; }
+  main { max-width: 1240px; margin: auto; padding: 20px clamp(14px, 3vw, 36px) 48px; }
+  h1, h2, h3, p { margin: 0; }
+  h1 { font-size: clamp(1.45rem, 4vw, 1.95rem); }
+  h2 { font-size: clamp(1.18rem, 3vw, 1.5rem); line-height: 1.32; }
+  h3 { font-size: 1.04rem; }
+  button, select, input, textarea {
+    font: inherit;
+    color: inherit;
+    border: 1px solid #acbfb7;
+    border-radius: 7px;
+    background: white;
+    min-height: 38px;
+    padding: 6px 10px;
+  }
+  button { cursor: pointer; font-weight: 600; }
+  button:hover:not(:disabled) { filter: brightness(.95); }
+  button:disabled { opacity: .5; cursor: default; }
+  :focus-visible { outline: 2px solid #22785f; outline-offset: 3px; }
+  a { color: var(--accent); text-underline-offset: 3px; }
+  .primary { color: #fff; background: var(--accent); border-color: var(--accent); }
+  .muted, .save-state { color: var(--muted); font-size: .9rem; }
+  .save-state { text-align: right; margin-top: 3px; }
+  .page-top, .paper-nav, .panel-heading, .legend, .actions, .settings-fields, .paper-picker {
+    display: flex; flex-wrap: wrap; align-items: center; gap: 8px; min-width: 0;
+  }
+  .page-top, .panel-heading { justify-content: space-between; }
+  .page-top { column-gap: 24px; margin-bottom: 14px; }
+  .settings, .reader, .panel {
+    border: 1px solid var(--border); border-radius: 12px; background: #fff;
+  }
+  .settings { padding: 8px 13px; margin-bottom: 12px; }
+  summary { cursor: pointer; color: var(--accent); font-weight: 600; }
+  .settings-fields { padding: 8px 0 3px; gap: 10px 16px; }
+  .settings-fields label { display: grid; gap: 4px; }
+  .settings-fields .grow { flex: 1 1 260px; }
+  .paper-nav { margin: 14px 0 10px; scroll-margin-top: 10px; }
+  .paper-picker { gap: 5px; }
+  .paper-picker button { min-width: 41px; }
+  .paper-picker [aria-current="step"] { border: 2px solid var(--accent); padding: 5px 9px; }
+  .paper-picker .reviewed { color: var(--accent); background: #e5f3eb; }
+  #progress { margin-left: auto; color: var(--muted); font-size: .9rem; }
+  #paper-choice { max-width: min(100%, 270px); }
+  #status { min-height: 1.6em; margin: 2px 0 9px; color: #15564a; }
+  #status[data-error] { color: #9b331c; }
+  .workspace { display: grid; align-items: start; grid-template-columns: minmax(0, 1fr) minmax(260px, 300px); gap: 14px; }
+  .reader { min-width: 0; padding: clamp(14px, 2vw, 24px); }
+  #source { margin: 6px 0 10px; font-size: .9rem; }
+  .legend { margin: 0 0 8px; }
+  .legend .chip, .group-title, .picker-category {
+    color: var(--type-fg); background: var(--type-bg);
+  }
+  .chip { display: inline-flex; align-items: center; border-radius: 6px; padding: 2px 7px; font-size: .86rem; font-weight: 650; }
+  [data-type="Method"] { --type-bg: #dceaff; --type-fg: #174587; --type-line: #2d68c0; }
+  [data-type="Dataset"] { --type-bg: #d6f2e9; --type-fg: #145341; --type-line: #278466; }
+  [data-type="Metric"] { --type-bg: #ffedc0; --type-fg: #644005; --type-line: #a66714; }
+  .reader-note { margin: 6px 0 14px; }
+  #abstract {
+    border-top: 1px solid var(--border);
+    padding: 14px 0 0;
+    font: 1.16rem/1.88 Georgia, serif;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    user-select: text;
+  }
+  #abstract::selection, #abstract mark::selection { background: #bddaf7; color: #142c49; }
+  #abstract mark {
+    color: inherit;
+    background: var(--highlight-background, var(--type-bg));
+    text-decoration: underline 2px var(--type-line);
+    text-underline-offset: .18em;
+    cursor: pointer;
+    scroll-margin: 85px;
+  }
+  #abstract mark.active { outline: 2px solid var(--type-line); outline-offset: 2px; border-radius: 2px; }
+  #abstract mark:hover { color: var(--type-fg); }
+  .panel {
+    padding: 14px;
+    position: sticky;
+    top: 12px;
+    max-height: calc(100dvh - 24px);
+    overflow-y: auto;
+  }
+  .panel-heading { margin-bottom: 10px; }
+  .panel-heading button, .occurrence-button { min-height: 32px; padding: 3px 8px; font-size: .84rem; }
+  .selection-panel, .edit-panel {
+    padding: 10px; margin: 0 0 12px; border: 1px solid var(--border); border-radius: 8px; background: #f7faf8;
+  }
+  .selected-text { font-weight: 650; overflow-wrap: anywhere; }
+  .mini-actions { margin-top: 8px; }
+  .picker-category { border-color: var(--type-line); min-height: 33px; padding: 4px 8px; font-size: .88rem; }
+  .picker-category:disabled { opacity: .48; }
+  .entity-group { display: grid; gap: 4px; margin-top: 10px; }
+  .entity-group h4 { margin: 0; }
+  .entity-row { padding: 5px 0 7px; border-bottom: 1px solid #e9efeb; }
+  .entity-name { overflow-wrap: anywhere; text-align: left; border: 0; padding: 2px 1px; min-height: 26px; }
+  .locations { display: flex; gap: 4px; flex-wrap: wrap; margin-top: 4px; }
+  .occurrence-button.active { border-color: var(--type-line); background: var(--type-bg); color: var(--type-fg); }
+  .edit-choices { margin-bottom: 5px; }
+  .edit-choices button[aria-pressed="true"] { border-width: 2px; }
+  .edit-panel label { display: block; margin: 7px 0; }
+  .edit-panel select { margin-left: 6px; min-height: 34px; padding: 3px 6px; }
+  .danger { color: #932c27; border-color: #d6aaa4; min-height: 32px; }
+  .notes-label { display: block; margin: 14px 0 5px; font-weight: 600; }
+  #notes { display: block; width: 100%; min-height: 78px; resize: vertical; }
+  .review-controls { border-top: 1px solid var(--border); margin: 12px 0 0; padding-top: 10px; }
+  .review-controls label { display: flex; align-items: center; gap: 6px; }
+  .review-controls input { min-height: 0; width: 16px; height: 16px; accent-color: var(--accent); }
+  .review-controls button { margin-top: 7px; width: 100%; }
+  #selection-popup {
+    position: fixed; z-index: 2; display: flex; gap: 5px; align-items: center;
+    padding: 6px; background: white; border: 1px solid #95aca1;
+    border-radius: 9px; box-shadow: 0 4px 18px #17322629; max-width: calc(100vw - 16px);
+  }
+  @media (max-width: 760px) {
+    .workspace { grid-template-columns: minmax(0, 1fr); }
+    .panel { position: static; max-height: none; }
+    #progress { margin-left: 0; }
+    .save-state { text-align: left; }
+  }
+  body {
+    background-color: #f4f7fb;
+    background-image: linear-gradient(#2856850c 1px, transparent 1px),
+                      linear-gradient(90deg, #2856850c 1px, transparent 1px);
+    background-size: 24px 24px;
+  }
+  .workspace { gap: 20px; }
+  #edit-type button[aria-pressed="true"] { border-color: #145d99; color: #145d99; background: #e9f2fa; }
+  .notes-panel {
+    grid-column: 1 / -1;
+    width: 100%;
+    border: 1px dashed #829bb5;
+    padding: clamp(16px, 3vw, 28px);
+  }
+  .notes-panel #notes {
+    min-height: 280px;
+    field-sizing: content;
+    padding: 15px 17px;
+    line-height: 1.7;
+    font-size: 1rem;
+    margin: 8px 0 16px;
+  }
+</style>
+</head>
+<body>
+<main>
+  <header class="page-top">
+    <div>
+      <h1 id="workspace-title">论文摘要盲标</h1>
+      <p class="muted">选中原文后点类别。点彩色标注可改类或删除。</p>
+    </div>
+    <div>
+      <div class="actions">
+        <input id="load" type="file" accept=".json,application/json" hidden>
+        <button id="load-button" type="button">导入标注</button>
+        <button id="download" type="button" class="primary">下载标注</button>
+      </div>
+      <p class="save-state" id="save-state"></p>
+    </div>
+  </header>
+
+  <p id="missing" hidden>请使用项目的 prepare 命令生成含摘要的盲标页面。</p>
+  <div id="annotation-workspace">
+    <details class="settings" id="metadata">
+      <summary>填写标注人和日期</summary>
+      <div class="settings-fields">
+        <label>标注人 <input id="annotator" autocomplete="name"></label>
+        <label>日期 <input id="date" type="date"></label>
+        <label class="grow">AI 辅助说明 <input id="ai"></label>
+      </div>
+    </details>
+    <details class="settings">
+      <summary>标注规则</summary>
+      <p>Method 是明确命名的模型、算法或方法，任务名和泛称不标。Dataset 是明确命名的数据集或基准，语言、平台和软件项目需有原文依据。Metric 是明确写出的评价指标。</p>
+      <p>标记原文中的提及。重复提及请逐处标注，缩写和全称分开记录。</p>
+      <p id="formal-rules" hidden>摘要将名称作为具名数据资源时标 Dataset。只用来交代仓库、项目数量或实验规模时留空。Metric 保留说明衡量对象的名称，去掉数值和程度词。只从这页的英文摘要标注。</p>
+    </details>
+    <details class="settings" id="eligibility" hidden>
+      <summary>正式测试纳入核对</summary>
+      <p>先核对题名、来源版本、英文摘要是否完整，以及主要任务是否属于缺陷预测、自动化测试生成或程序缺陷定位。下方可打开原出处。</p>
+      <p>发现资格疑问时，在「边界争议与判断理由」注明并用「下一篇」暂时跳过。资格和标注均核对后再确认本篇，空标注也需要确认。</p>
+    </details>
+
+    <nav class="paper-nav" aria-label="摘要导航">
+      <button id="prev" type="button">上一篇</button>
+      <div class="paper-picker" id="paper-pages"></div>
+      <select id="paper-choice" aria-label="跳转到摘要" hidden></select>
+      <button id="next" type="button">下一篇</button>
+      <span id="progress"></span>
+    </nav>
+    <p id="status" role="status"></p>
+
+    <div class="workspace">
+      <article class="reader">
+        <h2 id="title"></h2>
+        <p id="source"></p>
+        <div class="legend" aria-label="标注类别图例">
+          <span class="chip" data-type="Method">Method · 方法</span>
+          <span class="chip" data-type="Dataset">Dataset · 数据集</span>
+          <span class="chip" data-type="Metric">Metric · 指标</span>
+        </div>
+        <p class="reader-note muted">可用 1 / 2 / 3 标注当前选词，对应上面三类。</p>
+        <div id="abstract" tabindex="0" role="region" aria-label="摘要原文，请选中实体名称"></div>
+      </article>
+
+      <aside class="panel" id="annotations-panel" aria-labelledby="annotations-heading">
+        <div class="panel-heading">
+          <h3 id="annotations-heading">本篇标注</h3>
+          <button id="undo" type="button" title="撤销本篇上一次标注操作">撤销</button>
+        </div>
+        <div class="selection-panel" id="selection-panel" hidden>
+          <p class="selected-text" id="selected-text"></p>
+          <div class="actions mini-actions" id="selection-actions"></div>
+        </div>
+        <div class="edit-panel" id="edit-panel" hidden>
+          <div class="actions edit-choices" id="edit-choices"></div>
+          <p class="selected-text" id="edit-mention"></p>
+          <div id="edit-type" class="actions" role="group" aria-label="修改此处类别"></div>
+          <div class="actions">
+            <button class="danger" id="remove" type="button">删除此处</button>
+            <button id="edit-close" type="button">关闭</button>
+          </div>
+        </div>
+        <div id="entities"></div>
+      </aside>
+      <section class="panel notes-panel">
+        <label class="notes-label" for="notes">边界争议与判断理由</label>
+        <textarea id="notes" placeholder="记录拿不准的名称、类别和理由"></textarea>
+        <div class="review-controls">
+          <label><input type="checkbox" id="reviewed"> <span id="reviewed-label">已核对本篇（含空标注）</span></label>
+          <button id="confirm-next" type="button" class="primary">确认并下一篇</button>
+        </div>
+      </section>
+    </div>
+  </div>
+</main>
+<div id="selection-popup" role="group" aria-label="标注选中的文字" hidden></div>
+
+<script>
+(() => {
+  "use strict";
+  const packet = /*PACKET*/null;
+  const byId = id => document.getElementById(id);
+  const types = ["Method", "Dataset", "Metric"];
+  const typeLabels = { Method: "方法", Dataset: "数据集", Metric: "指标" };
+  const abstract = byId("abstract");
+  const notes = byId("notes");
+  const popup = byId("selection-popup");
+  const selectionPanel = byId("selection-panel");
+  const editPanel = byId("edit-panel");
+
+  if (!packet?.sources.length) {
+    byId("missing").hidden = false;
+    byId("annotation-workspace").hidden = true;
+    byId("load-button").disabled = true;
+    byId("download").disabled = true;
+    return;
+  }
+
+  const sources = packet.sources.map(paper => ({
+    ...paper,
+    characters: Array.from(paper.abstract),
+  }));
+  const sourcesById = new Map(sources.map(paper => [paper.paper_id, paper]));
+  if (packet.title) {
+    byId("workspace-title").textContent = packet.title;
+    document.title = "Academic KG · " + packet.title;
+  }
+  if (packet.formal_test) {
+    byId("eligibility").hidden = false;
+    byId("formal-rules").hidden = false;
+    byId("reviewed-label").textContent = "纳入资格和标注均已核对（含空标注）";
+    byId("notes").placeholder = "记录资格疑问，或拿不准的名称、类别和理由";
+  }
+  const signatures = new Map(packet.gold.papers.map(paper => [paper.paper_id, paper.abstract_sha256]));
+  const scope = packet.review_scope ? "review:" + packet.review_scope + ":" : "";
+  const draftKey = entries => "academic-kg.annotation:" + scope + JSON.stringify([...entries].sort());
+  const storageKey = draftKey(signatures);
+  const previousStorageKey = sources.some(paper => paper.abstract_repair) ?
+    draftKey([...signatures].map(([id, hash]) => [
+      id, sourcesById.get(id).abstract_repair?.previous_abstract_sha256 ?? hash,
+    ])) : null;
+  const history = new Map();
+  let gold = packet.gold;
+  let index = firstUnreviewed();
+  let pendingSelection = null;
+  let activeOccurrence = null;
+  let annotations = [];
+  let savedValue = null;
+  let persisted = null;
+  let storageWorks = true;
+  let notesSaveTimer;
+  let idleNotesSave;
+  let notesDirty = false;
+  let composingNotes = false;
+
+  const currentPaper = () => sources[index];
+  const currentRecord = () => gold.papers.find(paper => paper.paper_id === currentPaper().paper_id);
+  const normalize = text => text.normalize("NFKC").replace(/\s+/g, " ").trim().toLowerCase();
+  const samePosition = (a, b) => a.start_char === b.start_char && a.end_char === b.end_char;
+  const occurrenceId = (type, span) => JSON.stringify([type, span.start_char, span.end_char]);
+  const isTextInput = target => target instanceof Element && !!target.closest("input, textarea, select, [contenteditable]");
+
+  function firstUnreviewed() {
+    const pending = new Set(gold.papers.filter(record => !record.reviewed).map(record => record.paper_id));
+    return Math.max(0, sources.findIndex(paper => pending.has(paper.paper_id)));
+  }
+
+  function message(text = "", error = false) {
+    const status = byId("status");
+    status.textContent = text;
+    status.toggleAttribute("data-error", error);
+  }
+
+  function localDate() {
+    const parts = new Intl.DateTimeFormat("en", {
+      timeZone: "Asia/Shanghai", year: "numeric", month: "2-digit", day: "2-digit",
+    }).formatToParts(new Date());
+    const value = type => parts.find(part => part.type === type).value;
+    return [value("year"), value("month"), value("day")].join("-");
+  }
+
+  function revisedPosition(offset, edits, endBoundary) {
+    let shift = 0;
+    for (const edit of edits) {
+      if (offset <= edit.start) break;
+      const replacementLength = Array.from(edit.after).length;
+      if (offset < edit.end) return edit.start + shift + (endBoundary ? replacementLength : 0);
+      shift += replacementLength - (edit.end - edit.start);
+    }
+    return offset + shift;
+  }
+
+  function migrateRecord(record, paper) {
+    const { edits } = paper.abstract_repair;
+    const previous = [...paper.characters];
+    for (const edit of edits) {
+      previous.splice(edit.start, Array.from(edit.after).length, ...edit.before);
+    }
+    const entities = new Map();
+    for (const entity of record.entities) {
+      for (const span of entity.occurrences) {
+        const { start_char: oldStart, end_char: oldEnd } = span;
+        if (![oldStart, oldEnd].every(Number.isInteger) || oldStart < 0 || oldStart >= oldEnd ||
+            oldEnd > previous.length || previous.slice(oldStart, oldEnd).join("") !== (span.source_mention ?? entity.mention)) {
+          throw new Error("旧草稿中有一处标注无法定位到原文。");
+        }
+        const start = revisedPosition(oldStart, edits, false);
+        const end = revisedPosition(oldEnd, edits, true);
+        const mention = paper.characters.slice(start, end).join("");
+        const sentence = paper.sentences.find(item => item.start_char <= start && end <= item.end_char);
+        if (!sentence || !mention.trim()) throw new Error("旧草稿中有一处标注无法对应到更新后的摘要。");
+
+        const key = JSON.stringify([entity.entity_type, normalize(mention)]);
+        const name = normalize(entity.mention) === normalize(mention) ? entity.mention : mention;
+        const revised = entities.get(key) ?? { ...entity, mention: name, occurrences: [] };
+        const notes = [revised.boundary_notes, entity.boundary_notes].filter(Boolean);
+        if (notes.length) revised.boundary_notes = [...new Set(notes)].join("\n");
+        const occurrence = {
+          ...span, start_char: start, end_char: end, source_mention: mention,
+          sentence_start: sentence.start_char, sentence_end: sentence.end_char,
+        };
+        if (!revised.occurrences.some(item => samePosition(item, occurrence))) revised.occurrences.push(occurrence);
+        entities.set(key, revised);
+      }
+    }
+    return { ...record, abstract_sha256: signatures.get(record.paper_id), entities: [...entities.values()] };
+  }
+
+  function checkedDraft(draft) {
+    if (!draft || draft.schema_version !== packet.gold.schema_version ||
+        !Array.isArray(draft.papers) || draft.papers.length !== signatures.size) {
+      throw new Error("请选择本页导出的标注 JSON。");
+    }
+    const seen = new Set();
+    const records = draft.papers.map(record => {
+      if (!record || seen.has(record.paper_id) || !signatures.has(record.paper_id)) {
+        throw new Error("JSON 中的论文或摘要版本与本页不同。");
+      }
+      if (!Array.isArray(record.entities)) throw new Error("JSON 缺少实体列表。");
+      for (const entity of record.entities) {
+        if (!entity || !types.includes(entity.entity_type) || typeof entity.mention !== "string" ||
+            !Array.isArray(entity.occurrences) || !entity.occurrences.length) {
+          throw new Error("JSON 中有无法识别的实体。");
+        }
+      }
+      seen.add(record.paper_id);
+      const paper = sourcesById.get(record.paper_id);
+      if (signatures.get(record.paper_id) !== record.abstract_sha256) {
+        if (paper.abstract_repair?.previous_abstract_sha256 !== record.abstract_sha256) {
+          throw new Error("JSON 中的论文或摘要版本与本页不同。");
+        }
+        record = migrateRecord(record, paper);
+      }
+      for (const entity of record.entities) {
+        for (const span of entity.occurrences) {
+          const start = span?.start_char;
+          const end = span?.end_char;
+          const sentence = paper.sentences.find(item =>
+            item.start_char === span?.sentence_start && item.end_char === span?.sentence_end);
+          if (![start, end].every(Number.isInteger) || !sentence ||
+              sentence.start_char > start || start >= end || end > sentence.end_char ||
+              paper.characters.slice(start, end).join("") !== (span.source_mention ?? entity.mention)) {
+            throw new Error("JSON 中有一处标注无法定位到原文。");
+          }
+        }
+      }
+      return record;
+    });
+    return { ...draft, papers: records };
+  }
+
+  function setMetadata() {
+    byId("annotator").value = gold.annotator || "";
+    byId("date").value = gold.annotation_date || localDate();
+    byId("ai").value = gold.ai_assistance || "";
+  }
+
+  function exportableGold() {
+    const annotator = byId("annotator").value.trim();
+    const date = byId("date").value;
+    return {
+      ...gold,
+      annotator,
+      annotation_date: date,
+      ai_assistance: byId("ai").value,
+      human_confirmed: !!(annotator && date && gold.papers.every(record => record.reviewed === true)),
+    };
+  }
+
+  function restoreDraft() {
+    try {
+      persisted = localStorage.getItem(storageKey);
+      const previous = !persisted && previousStorageKey ? localStorage.getItem(previousStorageKey) : null;
+      if (!persisted && !previous) return false;
+      const draft = JSON.parse(persisted ?? previous);
+      gold = checkedDraft(draft.gold);
+      if (Number.isInteger(draft.index) && draft.index >= 0 && draft.index < sources.length) {
+        index = draft.index;
+      }
+      return previous ? "migrated" : "restored";
+    } catch {
+      storageWorks = false;
+      return false;
+    }
+  }
+
+  function cancelNotesSave() {
+    clearTimeout(notesSaveTimer);
+    notesSaveTimer = undefined;
+    if (idleNotesSave !== undefined) {
+      cancelIdleCallback(idleNotesSave);
+      idleNotesSave = undefined;
+    }
+  }
+
+  function saveNotesIfDirty() {
+    if (notesDirty) saveDraft();
+  }
+
+  function scheduleNotesSave() {
+    cancelNotesSave();
+    if (!notesDirty || composingNotes) return;
+    notesSaveTimer = setTimeout(() => {
+      notesSaveTimer = undefined;
+      if (typeof requestIdleCallback !== "function" || typeof cancelIdleCallback !== "function") {
+        saveNotesIfDirty();
+        return;
+      }
+      idleNotesSave = requestIdleCallback(() => {
+        idleNotesSave = undefined;
+        saveNotesIfDirty();
+      }, { timeout: 1500 });
+    }, 750);
+  }
+
+  function saveDraft() {
+    cancelNotesSave();
+    const status = byId("save-state");
+    if (!storageWorks) {
+      status.textContent = "浏览器无法自动保存。请下载 JSON 保留进度。";
+      return;
+    }
+    const value = JSON.stringify({ gold: exportableGold(), index });
+    try {
+      const current = localStorage.getItem(storageKey);
+      if (current !== persisted && current !== value) {
+        status.textContent = "另一标签页已更新草稿。请下载保留本页进度。";
+        return;
+      }
+      if (current !== value) localStorage.setItem(storageKey, value);
+      persisted = value;
+      notesDirty = false;
+      status.textContent = "已保存在此浏览器";
+    } catch {
+      storageWorks = false;
+      status.textContent = "浏览器无法自动保存。请下载 JSON 保留进度。";
+    }
+  }
+
+  function updateMetadataLabel() {
+    byId("metadata").querySelector("summary").textContent =
+      byId("annotator").value.trim() && byId("date").value ? "标注人、日期与 AI 辅助说明" : "填写标注人和日期";
+  }
+
+  function makeButton(label, handler) {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.textContent = label;
+    if (handler) button.addEventListener("click", handler);
+    return button;
+  }
+
+  function renderNavigation() {
+    const progress = gold.papers.filter(record => record.reviewed).length;
+    byId("progress").textContent = "已核对 " + progress + " / " + sources.length + " 篇";
+    byId("prev").disabled = index === 0;
+    byId("next").disabled = index === sources.length - 1;
+    if (sources.length <= 10) {
+      byId("paper-pages").replaceChildren(...sources.map((paper, position) => {
+        const reviewed = gold.papers.find(record => record.paper_id === paper.paper_id).reviewed;
+        const button = makeButton((position + 1) + (reviewed ? " ✓" : ""), () => navigate(position));
+        button.title = paper.title;
+        button.setAttribute("aria-label", "第 " + (position + 1) + " 篇，" + (reviewed ? "已核对" : "待核对") + "，" + paper.title);
+        if (position === index) button.setAttribute("aria-current", "step");
+        button.classList.toggle("reviewed", !!reviewed);
+        return button;
+      }));
+    } else {
+      const choice = byId("paper-choice");
+      choice.hidden = false;
+      choice.replaceChildren(...sources.map((paper, position) => new Option(
+        (position + 1) + ". " + paper.title, String(position),
+      )));
+      choice.value = String(index);
+    }
+  }
+
+  function collectAnnotations() {
+    return currentRecord().entities.flatMap(entity => entity.occurrences.map(span => ({
+      entity, span, id: occurrenceId(entity.entity_type, span),
+    })));
+  }
+
+  function renderHighlights() {
+    const { characters, subscripts = [] } = currentPaper();
+    annotations = collectAnnotations();
+    const boundaries = new Set([0, characters.length]);
+    for (const { span } of annotations) {
+      boundaries.add(span.start_char);
+      boundaries.add(span.end_char);
+    }
+    for (const [start, end] of subscripts) {
+      boundaries.add(start);
+      boundaries.add(end);
+    }
+    const positions = [...boundaries].sort((a, b) => a - b);
+    const fragment = document.createDocumentFragment();
+    for (let i = 1; i < positions.length; i++) {
+      const start = positions[i - 1];
+      const end = positions[i];
+      const text = characters.slice(start, end).join("");
+      let content = document.createTextNode(text);
+      if (subscripts.some(([from, to]) => from <= start && end <= to)) {
+        const subscript = document.createElement("sub");
+        subscript.append(content);
+        content = subscript;
+      }
+      const covering = annotations.filter(({ span }) => span.start_char <= start && span.end_char >= end);
+      if (!covering.length) {
+        fragment.append(content);
+        continue;
+      }
+      const mark = document.createElement("mark");
+      const categories = types.filter(type => covering.some(item => item.entity.entity_type === type));
+      mark.append(content);
+      mark.dataset.type = categories[0];
+      mark.annotationIds = covering.map(item => item.id);
+      mark.title = categories.map(type => type + " · " + typeLabels[type]).join(" / ");
+      if (categories.length > 1) {
+        const colors = { Method: "#dceaff", Dataset: "#d6f2e9", Metric: "#ffedc0" };
+        const bands = categories.map((type, j) => {
+          const width = 100 / categories.length;
+          return colors[type] + " " + (j * width) + "% " + ((j + 1) * width) + "%";
+        });
+        mark.style.setProperty("--highlight-background", "linear-gradient(to bottom," + bands.join(",") + ")");
+      }
+      fragment.append(mark);
+    }
+    abstract.replaceChildren(fragment);
+  }
+
+  function renderList() {
+    const entities = byId("entities");
+    const record = currentRecord();
+    entities.replaceChildren();
+    if (!record.entities.length) {
+      const text = document.createElement("p");
+      text.className = "muted";
+      text.textContent = "本篇还没有标注。";
+      entities.append(text);
+    }
+    for (const type of types) {
+      const group = record.entities.filter(entity => entity.entity_type === type);
+      if (!group.length) continue;
+      const section = document.createElement("section");
+      section.className = "entity-group";
+      section.dataset.type = type;
+      const title = document.createElement("h4");
+      title.className = "chip group-title";
+      title.textContent = type + " · " + group.length + " 项";
+      section.append(title);
+      for (const entity of group) {
+        const row = document.createElement("div");
+        row.className = "entity-row";
+        const sorted = [...entity.occurrences].sort((a, b) => a.start_char - b.start_char);
+        const name = makeButton(entity.mention, () => locateAnnotation(occurrenceId(type, sorted[0])));
+        name.className = "entity-name";
+        name.title = "定位到原文";
+        row.append(name);
+        if (sorted.length > 1) {
+          const locations = document.createElement("div");
+          locations.className = "locations";
+          for (const [position, span] of sorted.entries()) {
+            const id = occurrenceId(type, span);
+            const location = makeButton("第 " + (position + 1) + " 处", () => locateAnnotation(id));
+            location.className = "occurrence-button";
+            location.annotationId = id;
+            locations.append(location);
+          }
+          row.append(locations);
+        }
+        section.append(row);
+      }
+      entities.append(section);
+    }
+    byId("undo").disabled = !(history.get(record.paper_id)?.length);
+    byId("reviewed").checked = record.reviewed;
+    if (packet.review_scope) {
+      const hasPending = gold.papers.some(item => !item.reviewed);
+      byId("confirm-next").hidden = !hasPending;
+      byId("confirm-next").textContent = "确认并跳至待复核";
+    } else {
+      byId("confirm-next").hidden = index === sources.length - 1 && record.reviewed;
+      byId("confirm-next").textContent = index === sources.length - 1 ? "确认本篇" : "确认并下一篇";
+    }
+  }
+
+  function showOccurrence(id, choices = [id]) {
+    activeOccurrence = { id, choices };
+    renderOccurrence();
+  }
+
+  function renderOccurrence() {
+    const currentId = activeOccurrence?.id;
+    for (const mark of abstract.querySelectorAll("mark")) {
+      mark.classList.toggle("active", mark.annotationIds.includes(currentId));
+    }
+    for (const button of byId("entities").querySelectorAll(".occurrence-button")) {
+      button.classList.toggle("active", button.annotationId === currentId);
+    }
+    const item = annotations.find(annotation => annotation.id === currentId);
+    editPanel.hidden = !item;
+    if (!item) return;
+    for (const button of byId("edit-type").children) {
+      button.setAttribute("aria-pressed", String(button.dataset.editType === item.entity.entity_type));
+    }
+    byId("edit-mention").textContent = item.span.source_mention ?? item.entity.mention;
+    const choices = activeOccurrence.choices
+      .map(id => annotations.find(annotation => annotation.id === id)).filter(Boolean);
+    byId("edit-choices").replaceChildren(...(choices.length < 2 ? [] : choices.map(choice => {
+      const button = makeButton(choice.entity.entity_type + " · " +
+        (choice.span.source_mention ?? choice.entity.mention), () => showOccurrence(choice.id, activeOccurrence.choices));
+      button.className = "picker-category";
+      button.dataset.type = choice.entity.entity_type;
+      button.setAttribute("aria-pressed", String(choice.id === currentId));
+      return button;
+    })));
+  }
+
+  function locateAnnotation(id) {
+    clearSelection();
+    showOccurrence(id);
+    const mark = [...abstract.querySelectorAll("mark")].find(item => item.annotationIds.includes(id));
+    mark?.scrollIntoView({ block: "center", behavior: "auto" });
+    message("已定位到原文中的标注。");
+  }
+
+  function renderPaper() {
+    const paper = currentPaper();
+    byId("title").textContent = paper.title;
+    const link = document.createElement("a");
+    link.textContent = paper.year ? paper.year + " · 查看来源" : "查看来源";
+    if (/^https?:\/\//i.test(paper.source_url || "")) {
+      link.href = paper.source_url;
+      link.target = "_blank";
+      link.rel = "noopener noreferrer";
+    }
+    byId("source").replaceChildren(link);
+    notes.value = currentRecord().boundary_notes || "";
+    renderHighlights();
+    renderList();
+    renderNavigation();
+    renderOccurrence();
+  }
+
+  function navigate(position) {
+    if (!Number.isInteger(position) || position < 0 || position >= sources.length || position === index) return;
+    clearSelection();
+    activeOccurrence = null;
+    index = position;
+    message();
+    renderPaper();
+    saveDraft();
+    document.querySelector(".paper-nav").scrollIntoView({ block: "start" });
+  }
+
+  function captureSelection() {
+    const selection = window.getSelection();
+    if (!selection?.rangeCount || selection.isCollapsed) return null;
+    const range = selection.getRangeAt(0);
+    if (!abstract.contains(range.startContainer) || !abstract.contains(range.endContainer)) return null;
+    const prefix = range.cloneRange();
+    prefix.selectNodeContents(abstract);
+    prefix.setEnd(range.startContainer, range.startOffset);
+    const start = Array.from(prefix.toString()).length;
+    const selected = range.toString();
+    const trimmed = selected.trim();
+    if (!trimmed) return null;
+    const startChar = start + Array.from(selected.slice(0, selected.indexOf(trimmed))).length;
+    const endChar = startChar + Array.from(trimmed).length;
+    const sentence = currentPaper().sentences.find(span => span.start_char <= startChar && span.end_char >= endChar);
+    return {
+      range: range.cloneRange(),
+      text: trimmed,
+      span: sentence ? {
+        start_char: startChar,
+        end_char: endChar,
+        sentence_start: sentence.start_char,
+        sentence_end: sentence.end_char,
+        source_mention: currentPaper().characters.slice(startChar, endChar).join(""),
+      } : null,
+    };
+  }
+
+  function positionPopup() {
+    if (popup.hidden || !pendingSelection) return;
+    const rect = pendingSelection.range.getBoundingClientRect();
+    if (rect.bottom < 0 || rect.top > innerHeight) {
+      popup.hidden = true;
+      return;
+    }
+    const width = popup.offsetWidth;
+    const height = popup.offsetHeight;
+    popup.style.left = Math.max(8, Math.min(rect.left, innerWidth - width - 8)) + "px";
+    const above = rect.top - height - 8;
+    const top = above < 8 && rect.bottom + height + 8 <= innerHeight ? rect.bottom + 8 : above;
+    popup.style.top = Math.max(8, top) + "px";
+  }
+
+  function updateSelection() {
+    if (isTextInput(document.activeElement)) return;
+    const captured = captureSelection();
+    if (!captured && pendingSelection && (
+      popup.contains(document.activeElement) || selectionPanel.contains(document.activeElement)
+    )) return;
+    const unchanged = captured && pendingSelection &&
+      captured.range.startContainer === pendingSelection.range.startContainer &&
+      captured.range.startOffset === pendingSelection.range.startOffset &&
+      captured.range.endContainer === pendingSelection.range.endContainer &&
+      captured.range.endOffset === pendingSelection.range.endOffset;
+    pendingSelection = captured;
+    popup.hidden = !captured?.span;
+    selectionPanel.hidden = !captured;
+    if (!captured) return;
+    byId("selected-text").textContent = captured.span ? captured.text : "请选择同一句里的名称。";
+    for (const button of document.querySelectorAll("[data-annotation-type]")) {
+      button.disabled = !captured.span || annotations.some(item =>
+        item.entity.entity_type === button.dataset.annotationType && samePosition(item.span, captured.span));
+    }
+    if (!unchanged || !popup.hidden) positionPopup();
+  }
+
+  function clearSelection() {
+    pendingSelection = null;
+    popup.hidden = true;
+    selectionPanel.hidden = true;
+    const selection = window.getSelection();
+    if (selection?.anchorNode && abstract.contains(selection.anchorNode)) selection.removeAllRanges();
+  }
+
+  function rememberAnnotationChange() {
+    const record = currentRecord();
+    const stack = history.get(record.paper_id) || [];
+    stack.push({ entities: structuredClone(record.entities), reviewed: record.reviewed });
+    if (stack.length > 50) stack.shift();
+    history.set(record.paper_id, stack);
+  }
+
+  function updateAfterEdit(text) {
+    currentRecord().reviewed = false;
+    clearSelection();
+    renderHighlights();
+    renderList();
+    renderNavigation();
+    renderOccurrence();
+    saveDraft();
+    message(text);
+  }
+
+  function insertOccurrence(record, type, mention, span, note = "") {
+    let entity = record.entities.find(item => item.entity_type === type && normalize(item.mention) === normalize(mention));
+    if (!entity) {
+      entity = { entity_type: type, mention, occurrences: [], boundary_notes: note };
+      record.entities.push(entity);
+    } else if (note && entity.boundary_notes !== note) {
+      entity.boundary_notes = [entity.boundary_notes, note].filter(Boolean).join("\n");
+    }
+    if (!entity.occurrences.some(item => samePosition(item, span))) entity.occurrences.push(span);
+  }
+
+  function addAnnotation(type) {
+    const selected = captureSelection() || pendingSelection;
+    if (!selected?.span) return;
+    const span = selected.span;
+    if (annotations.some(item => item.entity.entity_type === type && samePosition(item.span, span))) {
+      message("此处已标为 " + type + "。");
+      return;
+    }
+    rememberAnnotationChange();
+    insertOccurrence(currentRecord(), type, span.source_mention, span);
+    activeOccurrence = null;
+    updateAfterEdit("已标注 · " + type + " · " + span.source_mention);
+  }
+
+  function removeOccurrence(item) {
+    const record = currentRecord();
+    item.entity.occurrences = item.entity.occurrences.filter(span => span !== item.span);
+    if (!item.entity.occurrences.length) {
+      record.entities = record.entities.filter(entity => entity !== item.entity);
+    }
+  }
+
+  function editOccurrence(newType) {
+    const item = annotations.find(annotation => annotation.id === activeOccurrence?.id);
+    if (!item || item.entity.entity_type === newType) return;
+    rememberAnnotationChange();
+    removeOccurrence(item);
+    if (newType) {
+      const mention = item.span.source_mention ?? item.entity.mention;
+      const note = item.entity.occurrences.length ? "" : item.entity.boundary_notes;
+      insertOccurrence(currentRecord(), newType, mention, { ...item.span, source_mention: mention }, note);
+      const id = occurrenceId(newType, item.span);
+      activeOccurrence = { id, choices: [id] };
+      updateAfterEdit("已将此处改为 " + newType + "。");
+    } else {
+      activeOccurrence = null;
+      updateAfterEdit("已删除此处标注。可用「撤销」恢复。");
+    }
+  }
+
+  function undo() {
+    const record = currentRecord();
+    const previous = history.get(record.paper_id)?.pop();
+    if (!previous) return;
+    record.entities = previous.entities;
+    record.reviewed = previous.reviewed;
+    clearSelection();
+    activeOccurrence = null;
+    renderHighlights();
+    renderList();
+    renderNavigation();
+    renderOccurrence();
+    saveDraft();
+    message("已撤销上一次标注操作。");
+  }
+
+  function setReviewed(reviewed) {
+    currentRecord().reviewed = reviewed;
+    renderList();
+    renderNavigation();
+    saveDraft();
+  }
+
+  for (const container of [popup, byId("selection-actions")]) {
+    for (const [i, type] of types.entries()) {
+      const button = makeButton(typeLabels[type] + " " + (i + 1), () => addAnnotation(type));
+      button.setAttribute("aria-label", "标为 " + type + " " + typeLabels[type] + "（" + (i + 1) + "）");
+      button.className = "picker-category";
+      button.dataset.type = type;
+      button.dataset.annotationType = type;
+      container.append(button);
+    }
+    container.addEventListener("mousedown", event => {
+      if (event.target.closest("button")) event.preventDefault();
+    });
+  }
+
+  for (const type of types) {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.dataset.editType = type;
+    button.textContent = typeLabels[type];
+    button.addEventListener("click", () => editOccurrence(type));
+    byId("edit-type").append(button);
+  }
+  byId("remove").addEventListener("click", () => editOccurrence(null));
+  byId("edit-close").addEventListener("click", () => {
+    activeOccurrence = null;
+    renderOccurrence();
+  });
+  abstract.addEventListener("click", event => {
+    const mark = event.target.closest("mark");
+    if (!mark || captureSelection()) return;
+    clearSelection();
+    showOccurrence(mark.annotationIds[0], mark.annotationIds);
+    if (matchMedia("(max-width: 760px)").matches) editPanel.scrollIntoView({ block: "center" });
+    message("可在本篇标注面板修改或删除此处。");
+  });
+  document.addEventListener("selectionchange", updateSelection);
+  abstract.addEventListener("pointerup", updateSelection);
+  addEventListener("resize", positionPopup);
+  addEventListener("scroll", () => {
+    if (pendingSelection?.span) updateSelection();
+  }, { passive: true });
+  document.addEventListener("keydown", event => {
+    if (event.defaultPrevented || event.isComposing || isTextInput(event.target)) return;
+    if ((event.ctrlKey || event.metaKey) && !event.altKey && !event.shiftKey && event.key.toLowerCase() === "z") {
+      if (!history.get(currentRecord().paper_id)?.length) return;
+      event.preventDefault();
+      undo();
+      return;
+    }
+    if (event.ctrlKey || event.metaKey || event.altKey) return;
+    if (event.key === "Escape" && pendingSelection) clearSelection();
+    if (/^[1-3]$/.test(event.key) && (captureSelection()?.span || pendingSelection?.span)) {
+      event.preventDefault();
+      addAnnotation(types[Number(event.key) - 1]);
+    }
+  });
+
+  byId("prev").addEventListener("click", () => navigate(index - 1));
+  byId("next").addEventListener("click", () => navigate(index + 1));
+  byId("paper-choice").addEventListener("change", event => navigate(Number(event.target.value)));
+  byId("undo").addEventListener("click", undo);
+  notes.addEventListener("focus", () => {
+    if (pendingSelection) clearSelection();
+  });
+  notes.addEventListener("compositionstart", () => {
+    composingNotes = true;
+    cancelNotesSave();
+  });
+  notes.addEventListener("compositionend", () => {
+    composingNotes = false;
+    scheduleNotesSave();
+  });
+  notes.addEventListener("input", event => {
+    const record = currentRecord();
+    if ((record.boundary_notes || "") === notes.value) return;
+    record.boundary_notes = notes.value;
+    if (!notesDirty && storageWorks) byId("save-state").textContent = "备注待保存…";
+    notesDirty = true;
+    if (event.isComposing) cancelNotesSave();
+    else scheduleNotesSave();
+  });
+  notes.addEventListener("blur", () => {
+    composingNotes = false;
+    saveNotesIfDirty();
+  });
+  byId("reviewed").addEventListener("change", event => setReviewed(event.target.checked));
+  byId("confirm-next").addEventListener("click", () => {
+    setReviewed(true);
+    if (packet.review_scope) {
+      if (gold.papers.some(record => !record.reviewed)) navigate(firstUnreviewed());
+      else message("全部已核对，可以下载标注。");
+    } else if (index < sources.length - 1) {
+      navigate(index + 1);
+    } else {
+      message("本篇已核对。可下载当前标注。");
+    }
+  });
+  for (const id of ["annotator", "date", "ai"]) {
+    byId(id).addEventListener("input", () => {
+      updateMetadataLabel();
+      saveDraft();
+    });
+  }
+  document.addEventListener("visibilitychange", () => {
+    if (document.visibilityState === "hidden") saveNotesIfDirty();
+  });
+  addEventListener("pagehide", saveNotesIfDirty);
+
+  byId("download").addEventListener("click", () => {
+    const draft = exportableGold();
+    const json = JSON.stringify(draft, null, 2);
+    const url = URL.createObjectURL(new Blob([json], { type: "application/json" }));
+    const link = document.createElement("a");
+    link.href = url;
+    link.download = packet.download_name || "annotations.pilot.json";
+    link.click();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+    savedValue = JSON.stringify(draft);
+    saveDraft();
+    message(draft.human_confirmed ? "已下载标注。" : "已下载草稿，可用「导入标注」继续。");
+  });
+  byId("load-button").addEventListener("click", () => byId("load").click());
+  byId("load").addEventListener("change", async event => {
+    const file = event.target.files?.[0];
+    event.target.value = "";
+    if (!file) return;
+    try {
+      const draft = checkedDraft(JSON.parse((await file.text()).replace(/^\uFEFF/, "")));
+      const current = JSON.stringify(exportableGold());
+      if (current !== savedValue && current !== JSON.stringify(draft) &&
+          !window.confirm("导入会替换本页的标注。要继续吗？可先取消并下载当前草稿。")) return;
+      gold = draft;
+      index = firstUnreviewed();
+      history.clear();
+      clearSelection();
+      activeOccurrence = null;
+      setMetadata();
+      updateMetadataLabel();
+      renderPaper();
+      savedValue = JSON.stringify(exportableGold());
+      saveDraft();
+      message("已导入标注。");
+    } catch (error) {
+      message(error instanceof SyntaxError ? "无法读取 JSON，请选择标注草稿文件。" : error.message, true);
+    }
+  });
+
+  const restored = restoreDraft();
+  setMetadata();
+  updateMetadataLabel();
+  renderPaper();
+  if (!restored) savedValue = JSON.stringify(exportableGold());
+  byId("save-state").textContent = !storageWorks ? "请用下载 JSON 保留进度。" :
+    restored ? "已恢复此浏览器的草稿" : "修改后会自动保存到此浏览器";
+  if (restored === "migrated") {
+    saveDraft();
+    message("已恢复旧版草稿并更新标注位置。");
+  }
+})();
+</script>
+</body>
+</html>
