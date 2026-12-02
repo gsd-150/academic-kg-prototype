@@ -1,24 +1,13 @@
 # Academic Knowledge Graph Ontology
 
-This document describes the graph that the current implementation can emit. It
-is deliberately narrower than a general scientific ontology: only validated,
-abstract-supported assertions enter the accepted graph.
+The graph records what an extractor found in a paper’s abstract and which sentence it cited. A candidate enters the graph after it passes the extraction checks. You can follow its evidence link to judge whether the sentence supports the assigned label.
 
 ## Graph layers
 
-The graph has two layers:
+- **Content.** Papers, research problems, methods, datasets, metrics, and findings are connected by seven kinds of content relation.
+- **Provenance.** Extraction runs and evidence spans connect to that content through the `EXTRACTED`, `ACCEPTED`, and `SUPPORTED_BY` edges. These edges tell you which run accepted an item and where its evidence came from.
 
-- **Content ontology:** papers, research problems, methods, datasets, metrics,
-  findings, and the seven content relations that connect them.
-- **Provenance and control:** extraction runs, exact evidence spans, and the
-  `EXTRACTED`, `ACCEPTED`, and `SUPPORTED_BY` edges. These record where an
-  accepted content assertion came from; they do not add a new scientific
-  claim.
-
-Rejected candidates and raw provider traces stay in protected extraction
-records (stored extraction JSON and Git-ignored JSONL exports). Public graph
-nodes and API responses never carry them, and rejected candidates never
-receive content or `ACCEPTED` edges.
+Protected extraction records keep rejected candidates and raw provider traces in stored extraction JSON and Git-ignored JSONL exports. Public graph nodes and API responses omit both. Only accepted candidates receive content or `ACCEPTED` edges.
 
 ## Node labels and public properties
 

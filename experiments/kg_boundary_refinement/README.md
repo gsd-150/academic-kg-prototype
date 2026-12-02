@@ -1,10 +1,10 @@
-# Deterministic Boundary Checker & Guarded Refinement (`kg_boundary_refinement`)
+# Checking entity names extracted from abstracts
 
-Post-audit controlled extension over the archived `Academic KG v2` `E1` responses (`40` software-engineering abstracts, `204` reference entities).
+A quoted phrase can appear exactly as written in an abstract and still make a poor graph entry. For example, the model can join two names into one or label a number as a metric. This follow-up revisits the archived type-guided responses (`E1`) from 40 software engineering abstracts with 204 reference entities.
 
-## Motivation
+In the original `E3` evaluation, 209 of 215 raw candidates matched text in the abstract (97.21%). After filtering and deduplication, reviewers found that the text supported both the assigned type and the selected phrase for 114 of 193 retained candidates (59.07%). The two percentages count different sets of candidates.
 
-In the frozen `E3` baseline, `97.21%` of raw candidates matched verbatim spans in the abstract, yet only `59.07%` of deduplicated retained candidates had semantic support (`60.96%` micro-F1). Most remaining false positives fall into recurring structural boundary violations: merged parenthetical abbreviations, coordinated multi-entity spans, numeric-only metrics, generic suffix wrappers, or vague quality dimensions.
+The follow-up tests whether a checker can flag these errors and whether giving the model one chance to edit a flagged name recovers valid entities. The rules were developed after the audit, and the follow-up uses the same test abstracts.
 
 ## Method
 
