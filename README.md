@@ -1,13 +1,10 @@
-# Academic Knowledge Graph & Evidence-Grounded Entity Extraction
+# Extracting a Knowledge Graph from Paper Abstracts
 
-Research prototype and empirical evaluation suite for turning scientific abstracts into evidence-linked entity and finding graphs.
+This project extracts methods, datasets, and evaluation metrics from software engineering abstracts. Each extracted item points back to the sentence it came from, so you can open the graph and check the model’s reading against the paper.
 
-The repository includes two closely related components:
+A model can copy a name word for word and still give it the wrong type or include too many words. The experiments measure how often that happens and test two ways to improve the results: give the model clearer type definitions up front, or check its proposed names and let it revise them. The results below report both extraction accuracy and how often the quoted text supports the label.
 
-1. **Evidence-Grounded Extraction & Deterministic Boundary Checking (`backend/src/academic_kg/research_v2/`, `experiments/kg_boundary_refinement/`)**: evaluates prompt guidance, verbatim quote checks, semantic support auditing, and a deterministic boundary checker (`checker.py`) with guarded refinement on software-engineering abstracts.
-2. **Full-Stack Knowledge Graph Prototype (`backend/`, `frontend/`, `docker-compose.yml`)**: FastAPI + Neo4j (or in-memory repository) + React/Cytoscape.js interface comparing `rule`, `unconstrained_llm`, and `ontology_llm` extractors, plus a deterministic offline `mock` mode.
-
-> Scope note: this is a research prototype for abstract-level extraction and evidence auditing, not a production knowledge platform or scientific fact-checker.
+You can explore the graph in the local web app. The offline demo runs with sample responses and an in-memory store. The same app also supports live model calls and Neo4j.
 
 ## Architecture
 
