@@ -11,8 +11,7 @@ Protected extraction records keep rejected candidates and raw provider traces in
 
 ## Node labels and public properties
 
-Public graph responses always materialize optional properties as their value or
-`null`. All other listed properties are required.
+Every public graph response includes the optional properties listed below. An absent value appears as `null`. All other listed properties are required.
 
 ### `Paper`
 
@@ -32,16 +31,9 @@ Each entity label has the same required shape:
 - `entity_type`: exactly the node label.
 - `canonical_name`: normalized identity.
 
-Entity nodes are canonical and shared: every paper and run that accepts the
-same `(entity_type, canonical_name)` pair links to one node through its own
-content, `ACCEPTED`, and `SUPPORTED_BY` edges. Bare generic heads such as
-`method`, `model`, or `dataset` are the exception: they stay scoped to their
-source paper so unrelated works are never merged through a role word. Source
-mentions, extraction-local identifiers, and run ownership remain available in
-the typed extraction records served by `/extractions/{run_id}`.
+When two papers refer to the same `(entity_type, canonical_name)`, they share an entity node. Each paper and extraction run keeps its own content, `ACCEPTED`, and `SUPPORTED_BY` links. Generic words such as `method`, `model`, or `dataset` stay local to the paper that used them. Otherwise, two unrelated abstracts could end up connected just because both contained the word “model.”
 
-An entity is accepted only when it has at least one matching evidence span in
-the typed extraction.
+Each accepted entity needs at least one matching evidence span. To look up the original wording, local identifiers, or the run that produced them, use `/extractions/{run_id}`.
 
 ### `Finding`
 
@@ -71,8 +63,7 @@ Required:
 - `start_char`: nonnegative inclusive offset in the source abstract.
 - `end_char`: exclusive offset greater than `start_char`.
 
-Evidence alignment accepts a complete prepared sentence by exact or
-conservative whitespace-normalized matching. It does not invent missing text.
+To align a quote, the extractor looks for a complete prepared sentence. It accepts an exact match or a match after conservative whitespace normalization.
 
 ### `ExtractionRun`
 
@@ -84,9 +75,7 @@ Required:
 - `started_at`, `completed_at`: canonical ISO timestamps.
 - `accepted_count`, `rejected_count`: nonnegative counts for this paper.
 
-Raw provider responses, provider metadata, and rejection traces are protected
-storage fields. Public graph reads and API responses never expose them;
-provider output is trace data, never an accepted content assertion by itself.
+The protected run record holds the raw provider response, its metadata, and the rejection trace. The public graph and API expose the accepted records and the evidence behind them.
 
 ## Approved relation signatures
 

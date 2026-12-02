@@ -8,15 +8,14 @@ The follow-up tests whether a checker can flag these errors and whether giving t
 
 ## Method
 
-1. **Deterministic Checker (`checker.py`)**: pure standard-library Python implementing four rule groups validated on the 30-abstract dev split (`74/74` unit tests in `test_checker.py`):
-   - `C1`: adjacent-span verbatim evidence check (Variant B, single sentence or two adjacent sentences, plus word-boundary mention check).
-   - `C2`: surface-span hard violations (`M4_NUMERIC_ONLY`, `S3_PAREN_MERGE`, `S1_COORD_MERGE`).
-   - `C3`: generic suffix and metric/dataset boundaries (`M1_METRIC_GENERIC_SUFFIX`, `M1_METRIC_MODIFIER`, `D3_DATASET_GENERIC_SUFFIX`, `D3_DATASET_QUANTITY_SAMPLE`, plus soft warning `R9_GENERIC_SUFFIX`).
-   - `C4`: generic roles, vague evaluation dimensions, and generic task names (`R1_GENERIC_ROLE`, `M2_VAGUE_DIMENSION`, `R5_GENERIC_TASK`).
-2. **Guarded Refinement (`run_refinement.py`)**:
-   - `P0_det`: drops candidates triggering any hard violation while keeping `R9` soft warnings.
-   - `P1_refine`: sends only flagged candidates and their triggered rule codes (never gold labels) back to `deepseek-v4-flash` (`temperature=0`) for one `KEEP / TRIM / SPLIT / DROP` pass.
-   - **No-Regression Guard**: unflagged candidates are locked unchanged; every edited candidate must pass `C1` verbatim alignment and hard checks before admission.
+`checker.py` uses the Python standard library. Its four groups of rules were checked on the 30 development abstracts, and all 74 unit tests in `test_checker.py` passed.
+
+- `C1`: adjacent-span verbatim evidence check (Variant B, single sentence or two adjacent sentences, plus word-boundary mention check).
+- `C2`: surface-span hard violations (`M4_NUMERIC_ONLY`, `S3_PAREN_MERGE`, `S1_COORD_MERGE`).
+- `C3`: generic suffix and metric/dataset boundaries (`M1_METRIC_GENERIC_SUFFIX`, `M1_METRIC_MODIFIER`, `D3_DATASET_GENERIC_SUFFIX`, `D3_DATASET_QUANTITY_SAMPLE`, plus soft warning `R9_GENERIC_SUFFIX`).
+- `C4`: generic roles, vague evaluation dimensions, and generic task names (`R1_GENERIC_ROLE`, `M2_VAGUE_DIMENSION`, `R5_GENERIC_TASK`).
+
+`P0_det` drops names that break a hard rule. A soft warning (`R9`) alone leaves the name in place. In `P1_refine`, `run_refinement.py` sends the flagged names and rule codes to `deepseek-v4-flash` at `temperature=0`. The model sees no reference labels. It has one turn to keep, trim, split, or drop each name. Unflagged names stay as they are. Every proposed edit must pass the `C1` text check and all the hard rules.
 
 ## Archived Test Results (`results/test_summary_matrix.json`)
 
@@ -27,9 +26,9 @@ The follow-up tests whether a checker can flag these errors and whether giving t
 | `P0_det` | `76.92%` | `58.82%` | `66.67%` | `74.36%` (`116 / 156`) |
 | `P1_refine` | `72.41%` | `72.06%` | `72.24%` | `71.92%` (`146 / 203`) |
 
-- `P0_det - E3_varB`: `+4.63 pp` micro-F1 (95% paired bootstrap CI `[+1.57, +7.29]`).
-- `P1_refine - P0_det`: `+5.57 pp` micro-F1 (95% paired bootstrap CI `[-0.22, +12.44]`); the deterministic recheck rejected 16 invalid refinements, and retained edits recovered 28 true entities relative to `E3_varB`.
-- Dev-split check prior to running on test: `DEV E3_varB 46.91% -> DEV P0_det 52.09%` (`+5.18 pp`, `results/dev_summary_matrix.json`).
+On the development abstracts, filtering raised micro-F1 from 46.91% to 52.09%, a gain of 5.18 percentage points (`results/dev_summary_matrix.json`). On the test abstracts, the gain over adjacent-span matching was 4.63 points (95% paired bootstrap interval [+1.57, +7.29]).
+
+Giving the model one editing pass raised test micro-F1 by another 5.57 points over filtering alone (95% paired interval [−0.22, +12.44]). The checker rejected 16 edits. Among the accepted edits were 28 reference entities missing from the adjacent-span baseline.
 
 ## Running Checker Tests
 

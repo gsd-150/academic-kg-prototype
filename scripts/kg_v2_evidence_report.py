@@ -67,13 +67,12 @@ def render(output, formal_path=FORMAL, semantic_path=SEMANTIC, followup_path=FOL
 
     para("ACADEMIC KG / TECHNICAL REPORT", "tag")
     para("Evidence-grounded<br/>entity extraction", "title")
-    para("Software engineering abstracts support a focused test of what an extraction pipeline can justify "
-         "from its source text. The pipeline identifies methods, datasets, and metrics and retains the evidence "
-         "for each candidate.")
+    para("This study asks how often a model can extract a method, dataset, or metric from an abstract "
+         "and cite the sentence that supports its answer.")
     para("Frozen comparison", "sub")
-    para("The development set contained 30 abstracts. The frozen test set contained 40 abstracts and 204 "
-         "reference entities. Scoring deduplicates each entity within its paper and requires an exact match "
-         "for the normalized mention and type.")
+    para("The model was tested on 40 abstracts with 204 reference entities after development on 30 other "
+         "abstracts. Each name counts once per paper. To score a hit, the model must get both the "
+         "normalized name and its type right.")
     names = ("E0", "E1", "E2", "E3")
     labels = ("Basic prompt", "Type guidance", "Basic + quote check", "Guidance + quote check")
     table([["Configuration", "Precision", "Recall", "Micro-F1"]] + [
@@ -88,27 +87,28 @@ def render(output, formal_path=FORMAL, semantic_path=SEMANTIC, followup_path=FOL
     story.append(PageBreak())
     para("ACADEMIC KG / SEMANTIC AUDIT", "tag")
     para("Verbatim matches and<br/>semantic support", "title")
-    para("The audit reviewed the configuration-hidden union of 303 candidates. The rubric distinguishes a "
-         "named technique from a broad method family and checks whether the cited sentence supports the assigned type.")
+    para("The audit pooled 303 distinct candidates and hid which configuration produced each one. For "
+         "each name, the review asked whether the quoted sentence supported the assigned type. A broad "
+         "family of methods, for example, could be too vague to count as a named technique.")
     table([["Configuration", "Verbatim alignment", "Semantic support"]] + [
         [name, pct(semantic["conditions"][name]["evidence_alignment_rate"]),
          pct(semantic["conditions"][name]["semantic_support_rate"])] for name in names
     ], [176, 148, 148])
     para("The rates have different denominators", "sub")
-    para("For E3, 209 of 215 raw type-guided candidates had a verbatim match. The semantic audit found "
-         "support for 114 of the 193 deduplicated candidates retained under E3. Exact spans and semantic "
-         "support therefore answer distinct questions.")
-    para("The evaluation rubric was fixed prior to scoring. Deterministic checks and automated pre-screening "
-         "assisted the initial pass, and key boundary cases and disagreements were manually adjudicated. "
-         "Audit judgments agreed with the frozen gold match status on 291 of 303 candidates.")
+    para("E3 found the quoted words in the abstract for 209 of 215 raw candidates. After filtering and "
+         "removing duplicates, 193 candidates remained. For 114 of those, the text supported both the "
+         "label and the boundaries of the selected phrase.")
+    para("Scoring used a rubric agreed on before the review. Automated checks helped with the first "
+         "pass. Boundary cases and disagreements were then examined by hand. For 291 of 303 candidates, "
+         "the audit agreed with the original reference labels on whether the extraction was a match.")
     para("Evidence files: semantic-summary.json, semantic-audit.html and the review rubric.", "note")
 
     story.append(PageBreak())
     para("ACADEMIC KG / FOLLOW-UP EXPERIMENT", "tag")
-    para("A checker improves precision.<br/>Refinement recovers entities.", "title")
-    para("The follow-up applies a deterministic boundary checker to already archived responses. It compares "
-         "adjacent-span alignment, a hard check, and one round of targeted trimming or splitting with a "
-         "deterministic recheck.")
+    para("What changed when the model<br/>could edit a flagged name?", "title")
+    para("The follow-up reused the saved responses. First it allowed a name to match across adjacent "
+         "sentences. It then applied rules that flag questionable names and gave the model one chance to "
+         "edit them. Every edit had to pass the rules again.")
     follow_labels = {
         "E3_frozen": "Frozen E3", "E3_varB": "Adjacent-span alignment",
         "P0_det": "Deterministic checker", "P1_refine": "Checker + model refinement",
@@ -119,12 +119,13 @@ def render(output, formal_path=FORMAL, semantic_path=SEMANTIC, followup_path=FOL
         for name, label in follow_labels.items()
     ], [164, 67, 61, 61, 119])
     para("Where refinement helped", "sub")
-    para("The recheck rejected 16 invalid refinements. The retained output recovered 28 true entities against "
-         "the adjacent-span baseline. Across the reviewed candidates, the support count increased from 116 "
-         "with the checker to 146 with refinement, while the support fraction fell as the set grew.")
+    para("The checker rejected 16 proposed edits. Among the edits it accepted were 28 reference entities "
+         "missed by adjacent-span matching. The evidence supported 116 of 156 reviewed names after "
+         "filtering alone and 146 of 203 after editing. Editing recovered more supported names, although "
+         "they made up a smaller share of the total.")
     para(f"The F1 difference between refinement and the checker was {100 * refine['difference']:+.2f} points "
          f"(95% paired interval [{100 * rlo:+.2f}, {100 * rhi:+.2f}]). The extension reuses the 40-paper test "
-         "set after the audit. Independent abstracts and repeated generation would test transfer.", "note")
+         "set after the audit. Testing on new abstracts with repeated model runs would show how well the result holds up.", "note")
     para("Evidence files: refinement-tables.md and refinement-summary.json. The reproducibility archive "
          "includes the saved responses, review labels, and scoring entry points.", "note")
 

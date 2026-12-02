@@ -20,11 +20,11 @@ Abstract JSONL / Semantic Scholar
 
 See [docs/ontology.md](docs/ontology.md) for entity types, properties, and relation signatures, and [docs/kg_v2_evidence_report.pdf](docs/kg_v2_evidence_report.pdf) for the formatted technical summary.
 
-## Empirical Results (Software Engineering Abstracts)
+## Results on software engineering abstracts
 
-### 1. Frozen 2x2 Ablation & Semantic Evidence Audit (`data/kg_v2/`, 40 Test Abstracts, 204 Reference Entities)
+### What changes when the prompt defines the entity types?
 
-Evaluated with `deepseek-v4-flash` (`temperature=0`, thinking disabled, 10,000 paired bootstrap resamples) on deduplicated exact `(entity_type, normalized_mention)` matching:
+The test set contains 40 abstracts and 204 reference entities (`data/kg_v2/`). A prediction counts once per paper and must match both the normalized name and its type. All four runs used `deepseek-v4-flash` at `temperature=0` with thinking disabled. The paired bootstrap intervals use 10,000 resamples.
 
 | Configuration | Precision | Recall | Micro-F1 | Verbatim Alignment (raw) | Semantic Support (retained) |
 |---|---:|---:|---:|---:|---:|
@@ -33,12 +33,13 @@ Evaluated with `deepseek-v4-flash` (`temperature=0`, thinking disabled, 10,000 p
 | `E2` Basic + quote check | `41.67%` | `53.92%` | `47.01%` | `96.71%` | `39.02%` |
 | `E3` Guidance + quote check | `62.69%` | `59.31%` | `60.96%` | `97.21%` | `59.07%` |
 
-- Type guidance accounts for the primary F1 gain (`E3 - E0 = +11.48 pp`, 95% paired bootstrap CI `[+4.19, +18.59]`).
-- Verbatim alignment (`97.21%` of raw `E3` candidates) masks substantial semantic error: in a blinded rubric audit of the 303-candidate union across `E0-E3`, only `59.07%` (`114/193`) of deduplicated retained `E3` candidates had semantic support for both assigned type and span boundary.
+Defining the entity types in the prompt raised micro-F1 from 49.48% (`E0`) to 61.58% (`E1`). Adding the quote check brought it to 60.96% (`E3`). That left `E3` 11.48 percentage points ahead of `E0` (95% paired interval [+4.19, +18.59]).
 
-### 2. Post-Audit Deterministic Boundary Checker & Guarded Refinement (`experiments/kg_boundary_refinement/`)
+The audit looked at 303 distinct candidates without showing which configuration produced each one. For `E3`, the quoted text matched the abstract in 209 of 215 raw candidates (97.21%). Among the 193 distinct candidates that survived filtering, the text supported both the label and the selected phrase in 114 cases (59.07%).
 
-Applying a pure-Python boundary checker (`checker.py`, 74/74 unit tests) and one round of counterexample-guided refinement (`KEEP / TRIM / SPLIT / DROP`) protected by a no-regression guard and deterministic recheck on the archived `E1` responses:
+### Can a second pass fix the extracted names?
+
+The follow-up reused the archived `E1` responses. A Python checker flagged names with suspect wording or boundaries. The model could keep, trim, split, or drop each flagged name once. The checker then tested every edit before accepting it (`checker.py`, 74 unit tests).
 
 | Configuration | Precision | Recall | Micro-F1 | Semantic Support (reviewed) |
 |---|---:|---:|---:|---:|
@@ -47,10 +48,9 @@ Applying a pure-Python boundary checker (`checker.py`, 74/74 unit tests) and one
 | `P0_det` (`E3_varB` + deterministic hard rules) | `76.92%` | `58.82%` | `66.67%` | `74.36%` (`116 / 156`) |
 | `P1_refine` (checker + guarded 1-round refinement) | `72.41%` | `72.06%` | `72.24%` | `71.92%` (`146 / 203`) |
 
-- Deterministic filtering alone (`P0_det`) improves precision by `+14.11 pp` (`+4.63 pp` F1 over `E3_varB`, 95% CI `[+1.57, +7.29]`).
-- Guarded refinement (`P1_refine`) rejects 16 invalid model edits via deterministic recheck and recovers 28 true entities (`P1_refine - P0_det = +5.57 pp` F1, 95% CI `[-0.22, +12.44]`). Because `checker.py` encodes rules derived after inspecting the audit rubric, this extension is reported strictly as a post-audit controlled study rather than a replacement for the frozen `E3 = 60.96%` baseline.
+Filtering alone raised precision by 14.11 percentage points over the adjacent-span baseline (`E3_varB`). Micro-F1 rose by 4.63 points (95% paired interval [+1.57, +7.29]). Letting the model edit flagged names recovered 28 reference entities missing from the adjacent-span baseline. The checker rejected 16 proposed edits.
 
-See [experiments/kg_boundary_refinement/README.md](experiments/kg_boundary_refinement/README.md) for rule definitions and per-type metrics.
+Compared with filtering alone, editing raised micro-F1 by 5.57 points on these abstracts. The 95% paired interval [−0.22, +12.44] includes zero. The rules were written after the audit and tested on the same 40 papers. The original frozen `E3` score is 60.96%. [Rules and results by entity type](experiments/kg_boundary_refinement/README.md)
 
 ## Setup and Verification
 
@@ -145,6 +145,6 @@ Earlier prototype benchmarks on 20 Semantic Scholar abstracts (16 paired papers 
 ## Limitations
 
 - Extraction operates on abstracts only (no full text, tables, or figures).
-- Annotations in the 30-dev / 40-test corpus come from a single annotator pass with documented consistency revisions rather than multi-annotator adjudication, so inter-annotator agreement is not reported.
-- Exact surface matching penalizes benign span granularity differences and does not automatically merge abbreviations with full forms.
-- `P0_det` and `P1_refine` reuse the 40-paper test split after rubric auditing; independent held-out abstracts are required to test generalization.
+- One annotator labeled the 30 development and 40 test abstracts and documented revisions for consistency. The dataset therefore provides no estimate of agreement between annotators.
+- Exact matching treats an abbreviation and its full form as different names. It can also mark a reasonable choice of phrase length as an error.
+- Testing `P0_det` and `P1_refine` on a fresh set of abstracts would show how well the rules carry over.
